@@ -47,6 +47,8 @@ window.ELF_DAYS = {
     "headline": "Missione compiuta",
     "text": "Siamo tornati! Grazie per averci accompagnato fino a Vienna. Abbiamo provato a esercitarci tutta la notte… per fortuna stavate dormendo! Cercate vicino al pianoforte: forse abbiamo lasciato qualche traccia della nostra bravura musicale. A presto, agenti!",
     "emoji": "🏠",
-    "effect": "home"
+    "effect": "home",
+    "missionComplete": "melodie",
+    "missionName": "Missione 01 · Vienna – Campanello delle Melodie"
   }
 };
