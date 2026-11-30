@@ -1,4 +1,4 @@
-// Aggiungi o modifica una comunicazione per volta. Giorni 7–24 non ancora programmati.
+// Giorni 7–24 da programmare. Le comunicazioni si sbloccano per data.
 window.ELF_DAYS = {
   "1": {
     "place": "base",
@@ -17,24 +17,26 @@ window.ELF_DAYS = {
   "3": {
     "place": "vienna",
     "title": "Primo collegamento",
-    "headline": "Missione 01 • Vienna",
-    "text": "Agenti, ci ricevete? Siamo partiti nella notte e la nostra prima destinazione è Vienna, la città della musica. Dobbiamo ritrovare il Campanello delle Melodie! Conservate le tessere: ci servirà il vostro aiuto. Domani vi daremo altre notizie.",
+    "headline": "Missione 01 • In volo verso Vienna",
+    "text": "Agenti M e C, ci ricevete? Siamo partiti nella notte e stiamo raggiungendo Vienna, la città della musica. Babbo Natale ci ha incaricati di ritrovare il Campanello delle Melodie. Il nostro rilevatore magico ha captato un segnale! Il viaggio procede bene, anche se Rudy ha già mangiato tutte le provviste. Tenete pronta la centrale operativa. Domani avremo bisogno di voi! Passo e chiudo.",
     "emoji": "✈️",
-    "effect": "flight"
+    "effect": "flight",
+    "image": "vienna-volo.webp",
+    "imageAlt": "Lumi consulta la mappa e Rudy pilota un aereo rosso e verde sopra le Alpi innevate"
   },
   "4": {
     "place": "vienna",
-    "title": "Una nota stonata",
-    "headline": "Indizi musicali",
-    "text": "Abbiamo seguito una melodia tra le strade di Vienna. Rudy ha provato a cantare e un pupazzo di neve si è tappato le orecchie! Crediamo che il campanello sia vicino. Se vi va, inventate un ritmo battendo le mani.",
+    "title": "Il mistero delle note",
+    "headline": "Messaggio in codice da Vienna",
+    "text": "Tra le luci del mercatino di Natale abbiamo trovato uno scrigno chiuso accanto a uno spartito segreto di quattro battute. Non c’è una chiave: lo scrigno si apre soltanto se qualcuno suona la melodia giusta! Agenti, osservate bene lo spartito e provate insieme sul pianoforte magico. I tasti neri ci sono: scegliete con attenzione!",
     "emoji": "🎵",
-    "effect": "music"
+    "effect": "piano"
   },
   "5": {
     "place": "vienna",
     "title": "Il campanello ritrovato",
     "headline": "Primo tesoro recuperato!",
-    "text": "Il Campanello delle Melodie ha ripreso a suonare! Abbiamo scoperto che non serve essere perfetti: basta fare musica con gioia. Ora prepariamo le valigie per tornare alla base.",
+    "text": "Agenti, ce l’abbiamo fatta! Il Campanello delle Melodie ha ripreso a suonare. Abbiamo scoperto che non serve essere perfetti: basta fare musica con gioia. Babbo Natale sarà felicissimo! Ora prepariamo le valigie. Rudy sostiene di saper guidare una slitta. Lumi non è della stessa opinione. Ci vediamo presto!",
     "emoji": "🔔",
     "effect": "bell",
     "treasure": "melodie"
@@ -43,7 +45,8 @@ window.ELF_DAYS = {
     "place": "base",
     "title": "Ritorno alla base",
     "headline": "Missione compiuta",
-    "text": "Siamo tornati! Grazie per averci accompagnato durante la missione. Adesso ci riposiamo un pochino… o forse abbiamo già qualche marachella in mente!",
-    "emoji": "🏠"
+    "text": "Siamo tornati! Grazie per averci accompagnato fino a Vienna. Abbiamo provato a esercitarci tutta la notte… per fortuna stavate dormendo! Cercate vicino al pianoforte: forse abbiamo lasciato qualche traccia della nostra bravura musicale. A presto, agenti!",
+    "emoji": "🏠",
+    "effect": "home"
   }
 };
