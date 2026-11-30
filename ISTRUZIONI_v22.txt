@@ -1,7 +1,0 @@
-# Aggiornamento 2.2 – iPad
-
-Caricare i sei file index.html, app.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png nella cartella principale del repository gfantola/lumi-rudy-2026. Sostituire index.html e app.js esistenti. Non spostare le immagini WebP già nella root. Non sostituire messaggi.js o tracker.js.
-
-Dopo il deploy, aprire https://gfantola.github.io/lumi-rudy-2026/ in Safari sull’iPad, toccare Condividi → Aggiungi alla schermata Home (se presente, attivare Apri come app web), quindi Aggiungi. Aprire l’icona e accedere con il codice della tessera. Il codice resta sul dispositivo fino a Esci (salvo cancellazione dati o modalità privata). Non è autenticazione reale.
-
-Il layout orizzontale a due colonne è destinato ai dispositivi touch con viewport di almeno 900 px; le finestre più strette mantengono la disposizione verticale. L’anteprima resta disponibile con ?anteprima, ma non è una protezione dei contenuti. La data è quella italiana. Nessun service worker o cache offline persistente: per nuovi messaggi occorre una connessione e, se l’app è rimasta aperta, riaprirla/ricaricarla. Il QR resta invariato.
