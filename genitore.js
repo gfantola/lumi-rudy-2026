@@ -1,9 +1,9 @@
 // Navigation only; Firebase remains in posta.js.
-(()=>{const $=id=>document.getElementById(id), tabs=[$('tab-mail'),$('tab-preview')], panes=[$('parent-mail'),$('parent-preview')], frame=$('preview-frame'), date=$('preview-date'), status=$('preview-status');let loaded=false, started=false;
+(()=>{const $=id=>document.getElementById(id), tabs=[$('tab-mail'),$('tab-preview'),$('tab-print')], panes=[$('parent-mail'),$('parent-preview'),$('parent-print')], frame=$('preview-frame'), date=$('preview-date'), status=$('preview-status');let loaded=false, started=false;
 for(let i=1;i<=24;i++){let o=document.createElement('option');o.value=i;o.textContent=i+' dicembre';date.append(o)}
 const now=Number(new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',day:'numeric'}).format(new Date()));date.value=String(Math.max(1,Math.min(24,now||1)));
 function simulate(){if(!loaded)return;try{const d=frame.contentDocument, input=d.getElementById('pd'), button=d.getElementById('apply');if(!input||!button)throw Error('preview missing');input.value=date.value;button.click();status.textContent='Anteprima del '+date.value+' dicembre';}catch{status.textContent='Impossibile avviare l’anteprima. Usa il collegamento a schermo intero.'}}
 frame.addEventListener('load',()=>{if(!started)return;loaded=true;frame.hidden=false;simulate()});
 function switchTab(index){tabs.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1;panes[i].hidden=i!==index});if(index===1&&!started){started=true;status.textContent='Caricamento anteprima…';frame.src='index.html?anteprima';}}
-tabs.forEach((b,i)=>{b.onclick=()=>switchTab(i);b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?1:1-i;switchTab(n);tabs[n].focus()}}});$('preview-go').onclick=simulate;date.onchange=simulate;
+tabs.forEach((b,i)=>{b.onclick=()=>switchTab(i);b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;switchTab(n);tabs[n].focus()}}});$('print-login').onclick=()=>switchTab(0);$('preview-go').onclick=simulate;date.onchange=simulate;
 })();

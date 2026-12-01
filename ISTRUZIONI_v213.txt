@@ -1,0 +1,18 @@
+ELF MISSION CONTROL - v2.13 - MATERIALI PRIVATI
+
+Prerequisito: versione 2.12 già caricata (posta + anteprima).
+1. Sul repository GitHub caricare SOLO i cinque file HTML/CSS/JS di questo ZIP: posta-genitore.html, genitore.css, genitore.js, posta.js, materiali.js. Il file posta.js contiene solo un export aggiuntivo per condividere l'accesso Firebase del genitore. Nessun cambiamento alle missioni.
+2. In Firebase > Firestore Database > Regole, aggiungere il seguente blocco DENTRO match /databases/{database}/documents, allo stesso livello del match /messages/{messageId}. Non cancellare le regole già presenti. Pubblicare.
+
+    match /parentPrints/{document=**} {
+      allow read, write: if request.auth != null &&
+        request.auth.uid == 'eNvnYIaWF7S0CFGw4NeWsiQbCQm1';
+    }
+
+3. NON caricare i PDF o il pacchetto dei PDF su GitHub: sarebbe pubblico.
+4. Estrarre il pacchetto separato Lumi_Rudy_PDF_singoli_fino_al_12_dicembre.zip sul computer.
+5. Aprire https://gfantola.github.io/lumi-rudy-2026/posta-genitore.html e accedere alla posta come Lumi & Rudy. Selezionare Materiali > Carica PDF, scegliere tutti i 10 file estratti e attendere la conferma 10/10 PDF caricati.
+6. I file sono archiviati nello stesso Cloud Firestore, nella raccolta parentPrints, separata dai messaggi. Il solo UID genitore può accedere. Ogni PDF è caricato in blocchi da 384 KiB, limite per singolo file 6 MiB; non serve Firebase Storage. Ri-caricando un PDF con lo stesso nome si aggiorna il precedente.
+7. Per stampare: Prepara PDF > Apri / stampa, oppure Scarica. Su iPad utilizzare Condividi > Stampa nella visualizzazione PDF. Nessun secondo login.
+
+Test effettuati: sintassi JS, confronto visivo pixel dei PDF estratti rispetto al kit approvato, caricamento e ricostruzione del PDF più grande, navigazione e blocco dopo logout in Chromium con Firebase simulato. Da verificare collegamento reale, pubblicazione regole e stampa iPad.

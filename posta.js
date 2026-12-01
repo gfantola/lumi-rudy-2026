@@ -36,3 +36,6 @@ $('mail-compose').onsubmit=async e=>{e.preventDefault();if(!authorized||!allowed
 $('mail-signout').onclick=async()=>{try{if(auth)await sdk.u.signOut(auth);stop();connection('Dispositivo non autorizzato');feedback('Dispositivo disconnesso.')}catch{feedback('Disconnessione non riuscita. Riprova.',true)}};
 $('mail-refresh').onclick=async()=>{if(!allowed())return;deactivate();if(!admin)root.hidden=false;await activate()};
 if(admin){activate()}else if(preview){launch.disabled=true;launch.querySelector('small').textContent='Posta disattivata in anteprima';root.hidden=true}else{launch.onclick=()=>{if(!allowed())return;root.hidden=!root.hidden;if(!root.hidden){activate();root.scrollIntoView({block:'nearest',behavior:'smooth'})}};$('mail-close').onclick=()=>{root.hidden=true;launch.focus()};new MutationObserver(()=>{if(allowed())activate();else deactivate()}).observe(secure,{attributes:true,attributeFilter:['hidden']});if(allowed())activate()}
+
+// Accesso condiviso, solo per il modulo materiali del portale genitore.
+export async function getParentPrintContext(){if(!admin)throw Error('parent only');await ensure();return {sdk,auth,db,uid:roles.elves.uid};}
