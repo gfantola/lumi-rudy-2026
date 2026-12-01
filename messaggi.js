@@ -1,4 +1,4 @@
-// Giorni 7–24 da programmare. Le comunicazioni si sbloccano per data.
+// Giorni 13–24 da programmare.
 window.ELF_DAYS = {
   "1": {
     "place": "base",
@@ -50,5 +50,47 @@ window.ELF_DAYS = {
     "effect": "home",
     "missionComplete": "melodie",
     "missionName": "Missione 01 · Vienna – Campanello delle Melodie"
+  },
+  "7": {
+    "place": "base",
+    "title": "Il mistero del maestro Rudy",
+    "headline": "Abbiamo risolto il mistero!",
+    "text": "Agenti M e C, Rudy aveva trascritto le note partendo dall’ultima e arrivando alla prima! Provate a suonare lo spartito nell’ordine giusto. Scommettiamo che riconoscerete la melodia? P.S. Il maestro Rudy è ufficialmente in ferie. — Lumi",
+    "emoji": "🎼"
+  },
+  "8": {
+    "place": "base",
+    "title": "Posta speciale per Babbo Natale",
+    "headline": "Consegna delle letterine",
+    "text": "Oggi raccogliamo la posta per Babbo Natale! Lasciateci le vostre letterine entro questa sera. Quando sarete addormentati partiremo per consegnarle personalmente al Polo Nord.",
+    "emoji": "💌"
+  },
+  "9": {
+    "place": "polo",
+    "title": "Una giornata al Polo Nord",
+    "headline": "Consegna effettuata!",
+    "text": "Cari agenti M e C, abbiamo consegnato le vostre letterine direttamente a Babbo Natale! Ci fermeremo qui ancora un giorno per dare una mano con i preparativi. Domani mattina saremo di nuovo a casa. Ricordatevi di chiedere ai grandi di lasciarci una finestra aperta per rientrare! P.S. Rudy ha già mangiato sei biscotti di Babbo Natale.",
+    "emoji": "🎅"
+  },
+  "10": {
+    "place": "base",
+    "title": "Rientro movimentato",
+    "headline": "APRITECI!!!",
+    "text": "Letterine consegnate! Siamo tornati durante la notte, ma abbiamo trovato tutto chiuso. Brrr! Rudy giura di aver portato le chiavi. Lumi sostiene che quelle fossero le chiavi della slitta. Ci fate entrare?",
+    "emoji": "🥶"
+  },
+  "11": {
+    "place": "base",
+    "title": "Influenza elfica",
+    "headline": "Temporaneamente fuori servizio",
+    "text": "Dopo la notte al freddo siamo tutti e due a letto con la febbre. Il dottor Pan di Zenzero ci ha prescritto riposo, coperte e una generosa dose di buonumore. Oggi niente missioni: ci rimettiamo in forma!",
+    "emoji": "🤒"
+  },
+  "12": {
+    "place": "base",
+    "title": "Riabilitazione elfica",
+    "headline": "Operazione: recupero energie",
+    "text": "Stiamo molto meglio! Il dottor Pan di Zenzero ha autorizzato la nostra ginnastica elfica. Rudy ha già mangiato uno dei pesi di marshmallow. Lumi cerca di riportare ordine in palestra. Grazie per esservi presi cura di noi, agenti!",
+    "emoji": "🏋️"
   }
 };
