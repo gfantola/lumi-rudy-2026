@@ -1,19 +1,23 @@
+// v2.14: archivio Drive. Le autorizzazioni Drive proteggono i PDF anche se si conoscono gli URL.
 import {getParentPrintContext} from './posta.js?v=213';
-const $=id=>document.getElementById(id),list=$('print-list'), feedback=$('print-feedback'), files=$('print-files');
-const MAX=6*1024*1024, CHUNK=384*1024;let ctx, epoch=0, busy=false, authorized=false, urls=new Set();
-const node=(tag,text,cls)=>{let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
-function say(s='',error=false){feedback.textContent=s;feedback.classList.toggle('error',error)}
-function revoke(){for(const url of urls)URL.revokeObjectURL(url);urls.clear()}
-function valid(g=epoch){return authorized&&g===epoch&&ctx.auth.currentUser?.uid===ctx.uid}
-function controls(){files.disabled=busy||!authorized;$('print-refresh').disabled=busy||!authorized}
-function ref(id){return ctx.sdk.f.doc(ctx.db,'parentPrints',id)}
-function title(name){return name.replace(/^\d{2}[_ -]+/,'').replace(/\.pdf$/i,'').replace(/_/g,' ')}
-function day(name){let n=Number(name.match(/^(\d{2})[_ -]/)?.[1]);return n>=1&&n<=24?n:99}
-function bytesLabel(n){return n>=1024*1024?`${(n/1024/1024).toFixed(1).replace('.',',')} MB`:`${Math.ceil(n/1024)} KB`}
-async function load(){if(!valid())return;const g=epoch;say('Caricamento archivio…');try{const {f}=ctx.sdk;const snap=await f.getDocsFromServer(f.collection(ctx.db,'parentPrints'));if(!valid(g))return;revoke();list.replaceChildren();let docs=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.day-b.day||a.name.localeCompare(b.name,'it'));if(!docs.length)list.append(node('p','Archivio vuoto. Carica i PDF dal pacchetto dei materiali.','parent-notice'));let prev=null;for(const m of docs){if(m.day!==prev){list.append(node('h3',m.day===99?'Altri materiali':`${m.day} dicembre`,'print-group'));prev=m.day}const row=node('div',undefined,'print-row'), meta=node('div',undefined,'print-meta'), actions=node('div',undefined,'print-actions');meta.append(node('strong',m.title),node('small',`PDF · ${bytesLabel(m.size)}`));const button=node('button','Prepara PDF','mail-btn');button.type='button';button.onclick=()=>prepare(m,button,actions);actions.append(button);row.append(meta,actions);list.append(row)}say('')}catch(e){if(valid(g))say('Impossibile leggere l’archivio. Verifica di aver pubblicato le regole per parentPrints e di essere online.',true)}}
-async function prepare(m,button,actions){if(!valid())return;const g=epoch;button.disabled=true;button.textContent='Caricamento…';try{const {f}=ctx.sdk;if(!Number.isInteger(m.parts)||m.parts<1||m.parts>Math.ceil(MAX/CHUNK)||m.size>MAX)throw Error('invalid metadata');const snapshot=await f.getDocsFromServer(f.collection(ref(m.id),'chunks'));if(!valid(g))return;const chunks=snapshot.docs.map(d=>d.data()).sort((a,b)=>a.index-b.index);if(chunks.length!==m.parts||chunks.some((c,i)=>c.index!==i))throw Error('incomplete PDF');const data=chunks.map(c=>c.data.toUint8Array());if(data.reduce((n,x)=>n+x.length,0)!==m.size)throw Error('invalid size');const url=URL.createObjectURL(new Blob(data,{type:'application/pdf'}));urls.add(url);const open=node('a','Apri / stampa','mail-btn');open.href=url;open.target='_blank';open.rel='noopener';const download=node('a','Scarica','mail-quiet');download.href=url;download.download=m.name;actions.replaceChildren(open,download);say('PDF pronto. Aprilo per stamparlo oppure scaricalo.')}catch(e){if(valid(g)){button.disabled=false;button.textContent='Riprova';say('Non è stato possibile preparare il PDF.',true)}}}
-async function upload(file,g){const {f}=ctx.sdk;if(file.size<5||file.size>MAX||!file.name.toLowerCase().endsWith('.pdf'))throw Error('PDF non valido o superiore a 6 MB');const data=new Uint8Array(await file.arrayBuffer());if(!valid(g))throw Error('sessione terminata');if(String.fromCharCode(...data.slice(0,5))!=='%PDF-')throw Error('formato PDF non valido');const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(file.name.normalize('NFC')));const id=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');const doc=ref(id),old=await f.getDocFromServer(doc);if(!valid(g))throw Error('sessione terminata');const parts=Math.ceil(data.length/CHUNK),batch=f.writeBatch(ctx.db);for(let i=0;i<parts;i++){batch.set(f.doc(doc,'chunks',String(i).padStart(3,'0')),{index:i,data:f.Bytes.fromUint8Array(data.slice(i*CHUNK,(i+1)*CHUNK))})}const oldParts=old.exists()?old.data().parts:0;if(Number.isInteger(oldParts)&&oldParts<=Math.ceil(MAX/CHUNK)){for(let i=parts;i<oldParts;i++)batch.delete(f.doc(doc,'chunks',String(i).padStart(3,'0')))}batch.set(doc,{name:file.name,title:title(file.name),day:day(file.name),size:data.length,parts,updatedAt:f.serverTimestamp()});if(!valid(g))throw Error('sessione terminata');await batch.commit()}
-files.addEventListener('change',async()=>{if(!valid()||busy)return;const selected=Array.from(files.files),g=epoch;files.value='';if(!selected.length)return;busy=true;controls();let success=0,fail=[];for(let i=0;i<selected.length&&valid(g);i++){say(`Caricamento ${i+1}/${selected.length}: ${selected[i].name}`);try{await upload(selected[i],g);success++}catch(e){fail.push(`${selected[i].name}: ${e.code==='permission-denied'?'accesso negato, verifica le regole':e.message||'errore di caricamento'}`)}}if(valid(g)){await load();say(`${success}/${selected.length} PDF caricati.${fail.length?'\n'+fail.join('\n'):''}`,!!fail.length)}busy=false;controls()});
-$('print-refresh').onclick=load;
-$('tab-print').addEventListener('click',()=>{if(valid()&&!busy)load()});
-try{ctx=await getParentPrintContext();ctx.sdk.u.onAuthStateChanged(ctx.auth,user=>{++epoch;authorized=user?.uid===ctx.uid;revoke();list.replaceChildren();say('');$('print-lock').hidden=authorized;$('print-library').hidden=!authorized;controls();if(authorized&&!$('parent-print').hidden)load()})}catch(e){say('Connessione Firebase non disponibile. Ricarica la pagina dopo aver verificato Internet.',true)}
+const $=id=>document.getElementById(id);
+const folder='https://drive.google.com/drive/folders/13jbI670OGrJw7JR9y_eQchSxQpXuqH1z';
+// Etichette neutre: il repository pubblico non contiene titoli delle sorprese o PDF.
+const shortcuts=[
+['1 dicembre','1cMomU-bR0GpKYVEQfRZku6hl-Jm4cxrg'],
+['2 dicembre','1ODTu4yxybr9ZiBX8kD7w9OesQZSGDxN2'],
+['3 dicembre · Documento 1','1FOTlp_2FXHQQecRxgSQtwdu6dAOs0mjm'],
+['3 dicembre · Documento 2','1m6R96HiXTNrbP0hgV9Qjn7zkZSJELMfX'],
+['6 dicembre','1EuC6ueV7QrokSQ2wZRe3duoL9PKuC-au'],
+['7 dicembre','1-QjeZBJ62z8JZ7XCboWlwiyRxk1c2l0p'],
+['8 dicembre','1mQGbQHDj9v-dZzqJeFPJZxOwXnFiloiN'],
+['10 dicembre · A4 orizzontale','16Ih7H7eIybJ7_o9_Zp-tNtPE3XLOpg7W'],
+['11 dicembre','1Cj_aeJoXhExhIvJRjVrk0CkbepDo1wFC'],
+['12 dicembre','1-MK48YEASek6nXkcDrh4gIe6n6bAb3nb']];
+function el(tag,txt,cls){const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n}
+function link(txt,url,cls){const a=el('a',txt,cls);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function draw(authorized){$('print-library').hidden=!authorized;$('print-lock').hidden=authorized;$('print-folder').replaceChildren();$('print-list').replaceChildren();if(!authorized)return;
+ $('print-folder').append(el('div','Archivio completo · sempre aggiornato','print-folder-label'),link('Apri cartella Google Drive ↗',folder,'mail-btn'));
+ for(const [label,id] of shortcuts){const row=el('div',null,'print-row'),meta=el('div',null,'print-meta'),actions=el('div',null,'print-actions');meta.append(el('strong',label),el('small','PDF singolo'));actions.append(link('Apri / stampa ↗','https://drive.google.com/file/d/'+id+'/view','mail-btn'));row.append(meta,actions);$('print-list').append(row)}
+}
+try{const ctx=await getParentPrintContext();ctx.sdk.u.onAuthStateChanged(ctx.auth,user=>{draw(user?.uid===ctx.uid);$('print-feedback').textContent=''})}catch(e){draw(false);$('print-feedback').textContent='Connessione Firebase non disponibile. Ricarica la pagina dopo aver verificato Internet.'}
