@@ -1,6 +1,6 @@
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
-Versione del portale genitore: **2.14**. La centrale degli agenti resta alla versione 2.12 (contenuti narrativi v2.10). Progetto familiare, statico e senza backend proprietario.
+Versione della centrale e del portale genitore: **2.15**. Progetto familiare, statico e senza backend proprietario.
 
 ## Architettura
 
@@ -41,7 +41,7 @@ Il portale genitore non è linkato dalla centrale. GitHub Pages è pubblico: i b
 
 I due agenti inseriscono insieme i codici delle tessere. L'accesso giornaliero viene rinnovato secondo l'ora di Roma; il passato resta consultabile, il futuro è bloccato dall'interfaccia. I giorni senza comunicazioni mostrano uno stato di attesa. I codici delle tessere non sono le credenziali Firebase.
 
-Per aggiungere una giornata, modificare `messaggi.js` con una chiave numerica da 1 a 24 e i campi `place`, `title`, `headline`, `text`, `emoji`. A seconda del messaggio sono disponibili `effect`, `image`, `imageAlt`, `treasure`, `coords`, `locationName`. Per un nuovo minigioco o una nuova dinamica dei tesori occorre aggiornare anche `app.js` e, se necessario, il tracker. Non modificare la logica della posta per aggiungere una comunicazione narrativa.
+Per aggiungere una giornata, modificare `messaggi.js` con una chiave numerica da 1 a 24 e i campi `place`, `title`, `headline`, `text`, `emoji`. A seconda del messaggio sono disponibili `effect`, `image`, `imageAlt`, `treasure`, `coords`, `locationName`. Per un nuovo minigioco o una nuova dinamica dei tesori occorre aggiornare anche `app.js` e, se necessario, il tracker. Per più comunicazioni nello stesso giorno, aggiungere `communications: [{headline, text}, ...]` al giorno: il messaggio originale resta il primo, le frecce e il gesto laterale scorrono gli altri senza alterare mappa, immagine o missione. Non modificare la logica della posta per aggiungere una comunicazione narrativa.
 
 Sono implementati i messaggi fino al 12 dicembre; dal 13 al 24 le attività restano da sviluppare. Il registro segue tre tesori (`melodie`, `intesa`, `meraviglia`). Il pianoforte magico prevede inserimento di 17 note, riproduzione della sequenza inserita e verifica conclusiva con animazione. Il tracker usa cartografia Natural Earth (pubblico dominio), coordinate indicative, rotte scenografiche. Per nuove destinazioni usare `coords: [longitudine, latitudine]` e `locationName`, oppure registrare il luogo in `TRACKER_PLACES` in `tracker.js`.
 
@@ -49,7 +49,7 @@ Sono implementati i messaggi fino al 12 dicembre; dal 13 al 24 le attività rest
 
 La posta è reale, distinta dai messaggi narrativi. I due account autorizzati sono quelli degli agenti e degli elfi. Il genitore configura il dispositivo dei bambini la prima volta con la password Firebase degli agenti; il dispositivo conserva la sessione quando supportato dal browser. Il genitore accede con la propria password nell'area riservata. Le sessioni dei due ruoli usano app Firebase distinte; quella del genitore è di sessione.
 
-Configurazione: Firebase Authentication con email/password abilitato, due account con UID autorizzati, Firestore Standard in modalità produzione e dominio `gfantola.github.io` autorizzato. Le regole di `messages` devono consentire lettura e creazione soltanto ai due UID previsti, imporre mittente autenticato e destinatario corretto, consentire al solo destinatario la conferma di lettura e impedire cancellazioni e modifiche ai testi. Tutte le altre raccolte devono restare negate salvo necessità esplicite. Non allentare le regole per risolvere problemi di accesso.
+Configurazione: Firebase Authentication con email/password abilitato, due account con UID autorizzati, Firestore Standard in modalità produzione e dominio `gfantola.github.io` autorizzato. Le regole di `messages` devono consentire lettura e creazione soltanto ai due UID previsti, imporre mittente autenticato e destinatario corretto, consentire al solo destinatario la conferma di lettura e impedire modifiche ai testi. La cancellazione è consentita soltanto all’account elfi dopo la configurazione mirata descritta sotto. Tutte le altre raccolte devono restare negate salvo necessità esplicite. Non allentare le regole per risolvere problemi di accesso.
 
 ## Portale genitore
 
@@ -61,7 +61,7 @@ I PDF singoli sono conservati in una cartella Drive privata, non pubblicati su G
 
 Per sostituire un PDF, aggiornare i byte del file Drive esistente mantenendone l'ID. Per aggiungerne uno, caricarlo nella cartella privata, nominando il file con il giorno iniziale (`DD_...pdf`). Non creare link pubblici o modificare la condivisione a “chiunque abbia il link”. Il genitore può stampare dalla visualizzazione PDF di Drive o dal menu Condividi/Stampa su iPad. I documenti mantengono il proprio formato di pagina.
 
-La raccolta sperimentale `parentPrints` della v2.13 non è più utilizzata: non occorre aggiungerne le regole, non serve Firebase Storage e non è richiesto un nuovo servizio a pagamento. Se tali regole erano già state pubblicate, si può rimuovere soltanto quel blocco dopo aver verificato che nessun materiale debba essere recuperato. Non cambiare le regole di `messages`.
+La raccolta sperimentale `parentPrints` della v2.13 non è più utilizzata: non occorre aggiungerne le regole, non serve Firebase Storage e non è richiesto un nuovo servizio a pagamento. Se tali regole erano già state pubblicate, si può rimuovere soltanto quel blocco dopo aver verificato che nessun materiale debba essere recuperato. Non cambiare le regole di `messages` salvo la specifica eccezione di cancellazione v2.15 descritta sotto.
 
 ## Test dopo ogni aggiornamento
 
@@ -80,3 +80,29 @@ La raccolta sperimentale `parentPrints` della v2.13 non è più utilizzata: non 
 - v2.12: portale genitore con posta e anteprima.
 - v2.13: scheda materiali, archivio Firestore sperimentale.
 - v2.14: archivio privato Drive, collegamenti rapidi, README aggiornato. Nessuna modifica alle missioni o alla posta.
+
+## Posta v2.15 — configurazione Firebase e collaudo
+
+L’invio è abilitato nella data reale italiana quando `ELF_DAYS` indica una destinazione diversa dalla base (3–5 e 9 dicembre per il calendario attuale). L’archivio e l’accesso persistente rimangono disponibili. L’anteprima non invia posta. Il blocco calendario è narrativo, non una regola di sicurezza del server. Il genitore può forzare l’invio in modalità test condivisa; disattivarla al termine.
+
+Per rendere operative eliminazione e modalità test, in Firebase Console → Firestore Database → Regole, conservare le regole esistenti di lettura, creazione e modifica. All’interno del blocco esistente `match /messages/{...}` aggiungere una sola eccezione per l’UID degli elfi, senza modificare gli altri permessi:
+
+```firestore
+allow delete: if request.auth != null && request.auth.uid == 'eNvnYIaWF7S0CFGw4NeWsiQbCQm1' && (resource.data.sender == request.auth.uid || resource.data.recipient == request.auth.uid);
+```
+
+All’interno di `match /databases/{database}/documents` aggiungere questo blocco separato (non nella raccolta messages):
+
+```firestore
+match /mailSettings/control {
+  allow read: if request.auth != null && request.auth.uid in ['xtlu9MwDJgeptMA771yruCdIQGU2', 'eNvnYIaWF7S0CFGw4NeWsiQbCQm1'];
+  allow create, update: if request.auth != null && request.auth.uid == 'eNvnYIaWF7S0CFGw4NeWsiQbCQm1' && request.resource.data.keys().hasOnly(['testMode']) && request.resource.data.testMode is bool;
+  allow delete: if false;
+}
+```
+
+Pubblicare le regole e verificare con i due account. Il pulsante Elimina messaggio richiede conferma ed elimina il documento condiviso; non eseguire cancellazioni massive. Eliminare soltanto i messaggi riconosciuti come test e disattivare la modalità test. Non pubblicare password o credenziali di servizio.
+
+Avvisi: il contatore interno segue i messaggi non letti; il pulsante Attiva avvisi abilita un breve suono per nuovi messaggi durante l’uso dell’app (dopo interazione). Il bollino Home usa la Badging API quando disponibile e autorizzata; non è una notifica push e non si aggiorna ad app chiusa. Nessun servizio a pagamento attivato. Web Push in background richiede un componente di invio separato e resta da implementare. Verificare su iPad reale, anche dopo logout/riapertura.
+
+- v2.15: bacheca giornaliera multipla, comunicazione riservata del 3 dicembre, posta durante le trasferte, archivio, comandi genitore e avvisi locali. Regole Firebase da pubblicare separatamente.
