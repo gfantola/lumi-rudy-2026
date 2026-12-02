@@ -163,4 +163,21 @@ Per Firebase, riusare i due account esistenti senza modificare le regole della p
 5. Spartiti a battute riordinabili, chiavi parziali e collegamento con lo spartito segretissimo.
 6. Ulteriori giochi soltanto dopo collaudo del flusso comune.
 
-Non pubblicare questo ramo in Pages prima dell'integrazione e del collaudo. Aggiornare le versioni visibili quando le funzionalità raggiungono il sito effettivo.
+Non collegare i moduli alla centrale prima dell'integrazione e del collaudo. È consentito pubblicare soltanto un laboratorio separato, con dati fittizi, senza collegamenti dalla centrale. Aggiornare le versioni visibili quando le funzionalità raggiungono il sito effettivo.
+
+
+## Laboratorio mini missioni v0.1
+
+`mini-missioni/lab.html` è il collaudo autonomo per desktop/iPad. Usa date simulate di dicembre (Roma) e lo storage locale separato `lumi-rudy:mini-missioni:lab:v01`. Nessun collegamento Firebase, nessuna scrittura nei progressi ufficiali, nessuna soluzione reale. Il laboratorio può essere raggiunto direttamente via Pages quando pubblicato; non è linkato dalla centrale.
+
+- Bricks: 32 blocchi, controllo con tocco/trascinamento, pulsanti o frecce della tastiera; rilancio illimitato conservando i blocchi liberati durante la sessione. La variante da 40 blocchi è configurabile.
+- Memory: 20 carte (10 coppie), variante 30 supportata; simboli natalizi provvisori. Nessun limite ai tentativi.
+- Prova di catena: 5 dicembre ore 14 Bricks → frammento A; 6 dicembre ore 14 Memory → frammento B; dal 7 dicembre ore 14, entrambi necessari per la chiave di quattro simboli. Non è il calendario ufficiale.
+- Verificare che alle 13:59 il gioco non appaia, alle 14:00 compaia, dopo il completamento il premio resti nell'archivio anche ricaricando e la chiave sia bloccata senza entrambi i frammenti. Verificare anche la rotazione dell'iPad, il controllo touch e l'uscita dal gioco. L'azzeramento cancella solo la prova locale. Un gioco interrotto prima del completamento riparte dall'inizio.
+- Cinque controlli logici sulle funzioni pure di Bricks e Memory eseguiti durante lo sviluppo; nessun test reale di interfaccia Safari/desktop ancora eseguito.
+
+### Percorsi narrativi da configurare
+
+Percorso musicale: Bricks, Memory, Pac-Man e Tetris possono consegnare frammenti numerati della chiave di riordinamento delle battute. Le ricompense e la sequenza finale saranno dati privati, non file pubblici. Percorso avventure: immagini, puzzle, indizi geografici e messaggi. Non tutte le missioni devono essere concatenate; non bloccare le comunicazioni quotidiane e le tre missioni speciali se manca una mini missione. Nessuna sparatoria o combattimento; Space Invaders escluso. Difficoltà progressiva, recupero senza penalità definitive, collaborazione tra agenti. Pac-Man e Tetris restano da sviluppare.
+
+Integrazione ufficiale con Firebase e gestione genitore ancora da implementare. Il laboratorio non costituisce un controllo di sicurezza.
