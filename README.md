@@ -1,5 +1,6 @@
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
+
 Versione della centrale e del portale genitore: **2.15**. Progetto familiare, statico e senza backend proprietario.
 
 ## Architettura
