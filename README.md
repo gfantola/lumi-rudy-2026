@@ -1,6 +1,6 @@
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
-Versione della centrale e del portale genitore: **2.15**. Progetto familiare, statico e senza backend proprietario.
+Versione della centrale: **2.15**. Portale genitore: **2.16**. Progetto familiare, statico e senza backend proprietario.
 
 ## Architettura
 
@@ -112,3 +112,7 @@ Correzione v2.15: l’anteprima genitore carica la centrale con un parametro ant
 Test del 2 dicembre 2026: invio abilitato eccezionalmente per l’intera giornata italiana, su entrambe le caselle. Dal 3 dicembre torna automaticamente il calendario delle trasferte (3–5 dicembre operativi, 6–8 sospesi). Gli avvisi sonori sono predisposti per l’attivazione automatica alla prima interazione reale; il bollino Home richiede l’autorizzazione del sistema, richiesta quando supportata. Non si tratta di push ad app chiusa. Nessuna modifica alle regole Firebase.
 
 Fine collaudo del 2 dicembre: invio nuovamente sospeso alla base, eccezione rimossa; avvisi automatici invariati. Comandi genitore per cancellazione e modalità test non esposti, nessuna nuova regola Firebase necessaria. Per ripulire le prove, eliminare esclusivamente la raccolta `messages` dalla console Firestore; non toccare Authentication o altre raccolte. La raccolta si ricrea al primo invio autorizzato.
+
+
+## v2.16 — Collaudo Wimbledon Pong
+Dal solo portale genitore, pulsante **Test Wimbledon Pong**: apre il prototipo 3.0 in una pagina separata. Il test usa `lumi-rudy:wimbledon-pong:test:v3` in localStorage e non comunica con Firebase. Nessuna modifica alla centrale, calendario, posta o notifiche. La pagina è pubblica come il resto di GitHub Pages, ma non è linkata dalla centrale degli agenti. Vedi `README-pong.md`.

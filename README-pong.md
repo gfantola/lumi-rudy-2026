@@ -1,0 +1,28 @@
+# Wimbledon Pong – Lumi & Rudy 2026
+
+Versione 3.0 – 2 dicembre 2026. Prototipo autonomo, non ancora pubblicato.
+
+## Avvio
+Aprire `wimbledon-pong.html` in un browser moderno. Non richiede librerie esterne. Per il collaudo su iPad, servire il file via HTTPS e aprirlo in Safari in orizzontale. La modalità fullscreen dipende dal supporto del browser; in alternativa usare la visualizzazione a tutto schermo disponibile tramite l'aggiunta alla schermata Home, se supportata.
+
+## Regole
+Due agenti cooperano: 12, 20, 30 rinvii consecutivi. Un rinvio vale un punto; la perdita della pallina azzera solo il livello corrente. Nessun limite ai tentativi. Pulsanti touch simultanei ai lati; W/S e frecce su/giù su desktop. P o Esc per la pausa (il browser può intercettare Esc in fullscreen).
+
+| Livello | Obiettivo | Velocità iniziale | Aumento | Limite |
+|---|---:|---:|---:|---:|
+| Riscaldamento | 12 | 235 | 4,5% | 390 |
+| Semifinale | 20 | 295 | 2,7% | 490 |
+| Finale | 30 | 365 | 2,2% | 610 |
+
+Le velocità sono in unità virtuali al secondo e provvisorie fino al collaudo con i giocatori.
+
+## Persistenza e integrazione
+Il prototipo usa localStorage (chiave `lumi-rudy:wimbledon-pong:test:v3`) per livelli completati e audio, se disponibile. Non salva il numero parziale di palleggi. Non contiene accessi, credenziali, Firebase o chiamate di rete.
+
+Al completamento di ciascun livello emette su `window` l'evento `lumi-rudy:pong-progress`, con `detail: { completed, missionComplete, mode: 'prototype' }`. L'evento è soltanto un punto di integrazione locale, non una verifica di autorizzazione o una prova affidabile di completamento. Il portale dovrà gestire accessi, giorno di sblocco, modalità genitore e registrazione della missione con le proprie regole. Non considerare i progressi del prototipo come progressi ufficiali.
+
+## Verifiche
+Sintassi JavaScript, riferimenti HTML, interfaccia in Chromium con viewport 1024×768 e touch emulato (campo 79% della larghezza dell'arena), conto alla rovescia, pausa/ripresa, movimento simultaneo tramite eventi puntatore sintetici, passaggio 12/20/30 e azzeramento del solo livello corrente: verificati. Le transizioni sono state testate con una copia strumentata, non con una partita manuale completa. Nessun errore JavaScript durante il test. La navigazione ai file/URL di prova è bloccata nell'ambiente di verifica: la persistenza reale tra ricaricamenti non è stata verificata. Restano da verificare Safari/iPad reali, fullscreen, audio e bilanciamento della difficoltà.
+
+## Collaudo online
+La copia `wimbledon-pong-test.html` è collegata solo dal portale genitore. Il salvataggio è locale, con chiave dedicata ai test; nessuna scrittura Firebase. GitHub Pages è pubblico: il collegamento non costituisce autenticazione.
