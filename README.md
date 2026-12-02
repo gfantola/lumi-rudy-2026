@@ -108,3 +108,5 @@ Avvisi: il contatore interno segue i messaggi non letti; il pulsante Attiva avvi
 - v2.15: bacheca giornaliera multipla, comunicazione riservata del 3 dicembre, posta durante le trasferte, archivio, comandi genitore e avvisi locali. Regole Firebase da pubblicare separatamente.
 
 Correzione v2.15: l’anteprima genitore carica la centrale con un parametro anti-cache e mostra la versione effettivamente caricata e il numero di comunicazioni, quando multiplo.
+
+Test del 2 dicembre 2026: invio abilitato eccezionalmente per l’intera giornata italiana, su entrambe le caselle. Dal 3 dicembre torna automaticamente il calendario delle trasferte (3–5 dicembre operativi, 6–8 sospesi). Gli avvisi sonori sono predisposti per l’attivazione automatica alla prima interazione reale; il bollino Home richiede l’autorizzazione del sistema, richiesta quando supportata. Non si tratta di push ad app chiusa. Nessuna modifica alle regole Firebase.
