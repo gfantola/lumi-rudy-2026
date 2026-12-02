@@ -107,3 +107,5 @@ Pubblicare le regole e verificare con i due account. Il pulsante Elimina messagg
 Avvisi: il contatore interno segue i messaggi non letti; il pulsante Attiva avvisi abilita un breve suono per nuovi messaggi durante l’uso dell’app (dopo interazione). Il bollino Home usa la Badging API quando disponibile e autorizzata; non è una notifica push e non si aggiorna ad app chiusa. Nessun servizio a pagamento attivato. Web Push in background richiede un componente di invio separato e resta da implementare. Verificare su iPad reale, anche dopo logout/riapertura.
 
 - v2.15: bacheca giornaliera multipla, comunicazione riservata del 3 dicembre, posta durante le trasferte, archivio, comandi genitore e avvisi locali. Regole Firebase da pubblicare separatamente.
+
+Correzione v2.15: l’anteprima genitore carica la centrale con un parametro anti-cache e mostra la versione effettivamente caricata e il numero di comunicazioni, quando multiplo.
