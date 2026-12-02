@@ -120,3 +120,47 @@ Dal solo portale genitore, pulsante **Test Wimbledon Pong**: apre il prototipo 3
 
 ## v2.17 — Area genitore
 Nuovo indirizzo del portale: `genitore.html`. Il precedente indirizzo rimane disponibile per compatibilità. Nessuna modifica alle funzionalità.
+
+
+## Mini missioni — fase 1, ramo di sviluppo
+
+Questa base non è ancora integrata nella centrale o nel portale genitore. Versioni pubblicate, posta, tre tesori, missioni speciali e prototipo Pong invariati.
+
+### Organizzazione
+
+- Le tre missioni speciali restano nel calendario e mantengono il proprio registro dei tesori.
+- Le mini missioni sono aggiuntive, non obbligatoriamente quotidiane, con data e ora di Roma configurabili (default previsto 14:00 nell'editor). Una missione già disponibile resta recuperabile nei giorni successivi.
+- Una missione ha un ID stabile, titolo, descrizione, tipo di gioco, data di attivazione, flag di abilitazione e prerequisiti. Gli indizi si raccolgono in un archivio separato dai tre tesori.
+- Le missioni concatenate sono dipendenze fra missioni, non un terzo contenitore nell'interfaccia. Uno spartito può richiedere più frammenti, senza rivelarne preventivamente l'uso o il contenuto.
+- Gli agenti condividono un unico progresso; l'anteprima genitore non produce progressi reali né notifiche.
+
+### Motore
+
+`mini-missioni/engine.mjs`: validazione del catalogo, controllo temporale e prerequisiti, stati hidden/locked/available/completed, registro dei moduli gioco. I moduli restituiscono una funzione di pulizia (eventi, timer, audio, animazioni) e notificano il completamento al massimo una volta per sessione. Le date del Natale 2026 usano offset +01:00, evitando ambiguità fra dispositivi.
+
+`mini-missioni/engine.test.mjs`: test deterministici, eseguibili con `node mini-missioni/engine.test.mjs`. Nessuna dipendenza esterna. La logica degli stessi 14 test è stata eseguita prima dei commit; l'esecuzione Node dal checkout e i test Safari/iPad restano da fare.
+
+### Integrazione prevista (non ancora attiva)
+
+| Componente | Responsabilità |
+| --- | --- |
+| Catalogo pubblico agli agenti autorizzati | Solo metadati delle missioni effettivamente pubblicate, niente soluzioni |
+| Pianificazione genitore | Bozze, date, difficoltà e pubblicazione, riservate agli elfi |
+| Motore e registro | Regole di disponibilità e ciclo di vita dei giochi |
+| Moduli giochi | Bricks, Memory, eventuali arcade, spartiti; indipendenti fra loro |
+| Progresso | Stato persistente condiviso dei due agenti; completamenti idempotenti |
+| Premi e archivio | Messaggi, immagini, codici, frammenti musicali; separati dai metadati |
+| Anteprima | Dati e progressi isolati; nessun invio o scrittura reale |
+
+Per Firebase, riusare i due account esistenti senza modificare le regole della posta. Definire e verificare regole dedicate: solo gli elfi scrivono pianificazione e premi; gli agenti possono leggere esclusivamente i documenti autorizzati dal server (con orario server e prerequisiti, usando query compatibili con le regole). I progressi scritti dal client sono sufficienti per la dinamica familiare, ma non dimostrano che un gioco sia stato realmente superato: per verifica anti-manomissione servirebbe un backend affidabile. Non mettere chiavi, immagini segrete o soluzioni nei file pubblici di GitHub Pages; non confondere occultamento UI e autorizzazione. Non attivare raccolte o regole permissive per anticipare l'integrazione.
+
+### Sequenza di implementazione
+
+1. Motore indipendente e contratto dei moduli (questa fase).
+2. Adattatore Firebase, regole mirate, Area Genitore e sezione agenti; prova di attivazione programmata e anteprima isolata con entrambi gli account.
+3. Bricks come primo modulo completo, con premio recuperabile anche dopo ricarica.
+4. Memory (20 carte, poi variante 30), archivio indizi e test iPad.
+5. Spartiti a battute riordinabili, chiavi parziali e collegamento con lo spartito segretissimo.
+6. Ulteriori giochi soltanto dopo collaudo del flusso comune.
+
+Non pubblicare questo ramo in Pages prima dell'integrazione e del collaudo. Aggiornare le versioni visibili quando le funzionalità raggiungono il sito effettivo.
