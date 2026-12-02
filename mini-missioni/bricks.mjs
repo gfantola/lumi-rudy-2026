@@ -1,0 +1,75 @@
+export function createBricksState(rows=4,cols=8) {
+ const W=640,H=380; const bricks=[];
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)bricks.push({x:16+c*76,y:36+r*25,w:70,h:19,live:true,row:r});
+ return {W,H,bricks,paddle:320,paddleW:116,ball:{x:320,y:337,vx:150,vy:-240},ready:true,won:false,misses:0};
+}
+
+export function stepBricks(s,dt) {
+ if(s.ready||s.won)return;
+ const b=s.ball,r=7,py=352;
+ const ox=b.x,oy=b.y;b.x+=b.vx*dt;b.y+=b.vy*dt;
+ if(b.x<r){b.x=r;b.vx=Math.abs(b.vx);}if(b.x>s.W-r){b.x=s.W-r;b.vx=-Math.abs(b.vx);}
+ if(b.y<r){b.y=r;b.vy=Math.abs(b.vy);}
+ if(b.vy>0&&oy+r<=py&&b.y+r>=py&&Math.abs(b.x-s.paddle)<=s.paddleW/2+r){
+   b.y=py-r;const t=Math.max(-1,Math.min(1,(b.x-s.paddle)/(s.paddleW/2)));
+   const speed=Math.min(440,Math.hypot(b.vx,b.vy)+4);const a=t*1.04;b.vx=speed*Math.sin(a);b.vy=-speed*Math.cos(a);
+   if(Math.abs(b.vx)<35)b.vx=(t<0?-1:1)*35;
+ }
+ for(const k of s.bricks){
+   if(!k.live||b.x+r<k.x||b.x-r>k.x+k.w||b.y+r<k.y||b.y-r>k.y+k.h)continue;
+   k.live=false;
+   if(oy+r<=k.y||oy-r>=k.y+k.h)b.vy=-b.vy;
+   else if(ox+r<=k.x||ox-r>=k.x+k.w)b.vx=-b.vx;
+   else b.vy=-b.vy;
+   break;
+ }
+ if(s.bricks.every(k=>!k.live)){s.won=true;return;}
+ if(b.y>s.H+r){s.ready=true;s.misses++;b.x=s.paddle;b.y=337;b.vx=150;b.vy=-240;}
+}
+
+export function mountBricks({root,onComplete,config={}}) {
+ const s=createBricksState(config.rows===5?5:4);
+ root.innerHTML='<p class="game-tip">Libera tutti i blocchi di ghiaccio. Trascina la racchetta o usa i pulsanti. Se la sfera cade, i blocchi già liberati restano tali.</p><div class="game-status" aria-live="polite"></div><canvas class="bricks-canvas" width="640" height="380" aria-label="Campo di Bricks"></canvas><div class="controls"><button type="button" data-dir="-1" aria-label="Sinistra">◀</button><button type="button" data-launch>Inizia</button><button type="button" data-dir="1" aria-label="Destra">▶</button></div>';
+ const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d'),status=root.querySelector('.game-status'),launch=root.querySelector('[data-launch]');
+ let stopped=false,raf=0,last=0,held=0,drag=null,previous=-1;const ac=new AbortController(),signal=ac.signal;
+ const listen=(el,name,fn,opts={})=>el.addEventListener(name,fn,{...opts,signal});
+ function move(x){s.paddle=Math.max(s.paddleW/2,Math.min(s.W-s.paddleW/2,x));if(s.ready)s.ball.x=s.paddle;}
+ function start(){if(s.won)return;s.ready=false;launch.textContent='In gioco';launch.disabled=true;}
+ function render(){
+  ctx.fillStyle='#102c2e';ctx.fillRect(0,0,s.W,s.H);
+  ctx.strokeStyle='#5e9187';ctx.lineWidth=1;ctx.strokeRect(1,1,s.W-2,s.H-2);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 17px system-ui';ctx.fillStyle='#d5c899';ctx.fillText('✦  TRASMISSIONE CIFRATA  ✦',320,17);
+  for(const k of s.bricks){
+   if(k.live){ctx.fillStyle=['#a4d8db','#83bdc9','#6aa6ba','#4b879e','#b4d7e2'][k.row];ctx.fillRect(k.x,k.y,k.w,k.h);ctx.strokeStyle='#d4f0ef';ctx.strokeRect(k.x+.5,k.y+.5,k.w-1,k.h-1);ctx.fillStyle='#ffffff80';ctx.fillRect(k.x+4,k.y+3,k.w-8,2);}
+   else{ctx.strokeStyle='#ffffff12';ctx.strokeRect(k.x+.5,k.y+.5,k.w-1,k.h-1);}
+  }
+  ctx.fillStyle='#d7bd75';ctx.fillRect(s.paddle-s.paddleW/2,352,s.paddleW,11);
+  ctx.beginPath();ctx.arc(s.ball.x,s.ball.y,7,0,Math.PI*2);ctx.fillStyle='#fff5cd';ctx.fill();
+  const remaining=s.bricks.filter(k=>k.live).length;
+  if(remaining!==previous){status.textContent='Blocchi da liberare: '+remaining;previous=remaining;}
+  if(s.won){status.textContent='Trasmissione recuperata!';launch.textContent='Completato';launch.disabled=true;}
+  else if(s.ready){launch.textContent=s.misses?'Rilancia':'Inizia';launch.disabled=false;ctx.fillStyle='#d8e6e1';ctx.font='16px system-ui';ctx.fillText(s.misses?'Nessun problema! Rilancia la sfera.':'Pronti, agenti?',320,250);}
+ }
+ function frame(t){
+   if(stopped)return;let dt=last?Math.min(.04,(t-last)/1000):0;last=t;
+   if(held)move(s.paddle+held*425*dt);
+   while(dt>0){const step=Math.min(dt,1/120);stepBricks(s,step);dt-=step;}
+   render();if(s.won){onComplete({blocks:s.bricks.length});return;}raf=requestAnimationFrame(frame);
+ }
+ const coord=e=>{const rect=canvas.getBoundingClientRect();return (e.clientX-rect.left)*s.W/rect.width;};
+ listen(canvas,'pointerdown',e=>{if(drag!==null)return;drag=e.pointerId;canvas.setPointerCapture(e.pointerId);move(coord(e));});
+ listen(canvas,'pointermove',e=>{if(e.pointerId===drag)move(coord(e));});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])listen(canvas,type,e=>{if(e.pointerId===drag)drag=null;});
+ for(const button of root.querySelectorAll('[data-dir]')){
+  listen(button,'pointerdown',e=>{button.setPointerCapture(e.pointerId);held=Number(button.dataset.dir);});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])listen(button,type,()=>{held=0;});
+  listen(button,'click',e=>{if(e.detail===0)move(s.paddle+Number(button.dataset.dir)*42);});
+ }
+ listen(launch,'click',start);
+ listen(window,'keydown',e=>{if(e.target instanceof HTMLElement&&['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();held=e.key==='ArrowLeft'?-1:1;}if(e.code==='Space'&&e.target?.tagName!=='BUTTON'){e.preventDefault();start();}});
+ listen(window,'keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')held=0;});
+ listen(window,'blur',()=>{held=0;drag=null;});
+ listen(document,'visibilitychange',()=>{held=0;drag=null;last=0;});
+ raf=requestAnimationFrame(frame);
+ return ()=>{stopped=true;cancelAnimationFrame(raf);ac.abort();root.replaceChildren();};
+}
