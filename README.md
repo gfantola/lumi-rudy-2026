@@ -1,6 +1,6 @@
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
-Versione della centrale: **2.15**. Portale genitore: **2.16**. Progetto familiare, statico e senza backend proprietario.
+Versione della centrale: **2.15**. Portale genitore: **2.17**. Progetto familiare, statico e senza backend proprietario.
 
 ## Architettura
 
@@ -12,7 +12,7 @@ Versione della centrale: **2.15**. Portale genitore: **2.16**. Progetto familiar
 | Materiali da stampare | Google Drive, cartella privata del genitore |
 
 - Centrale: https://gfantola.github.io/lumi-rudy-2026/
-- Portale genitore: https://gfantola.github.io/lumi-rudy-2026/posta-genitore.html
+- Portale genitore: https://gfantola.github.io/lumi-rudy-2026/genitore.html
 
 Il portale genitore non è linkato dalla centrale. GitHub Pages è pubblico: i blocchi di calendario, i codici scenografici e la visibilità dell'interfaccia **non costituiscono controllo di accesso**. Firebase e Google Drive applicano i rispettivi permessi sui dati privati. Non pubblicare nel repository PDF, kit genitori, password, token o chiavi di servizio. La configurazione web Firebase è pubblica per natura; le regole del database sono indispensabili.
 
@@ -33,7 +33,7 @@ Il portale genitore non è linkato dalla centrale. GitHub Pages è pubblico: i b
 | `app.js` | Accesso congiunto, calendario, registro tesori, minigiochi e anteprima |
 | `tracker.js` | Elf Tracker e rotte scenografiche |
 | `posta.js`, `posta.css` | Corrispondenza reale e autenticazione |
-| `posta-genitore.html`, `genitore.js`, `genitore.css` | Portale genitore e navigazione |
+| `genitore.html`, `genitore.js`, `genitore.css` | Portale genitore e navigazione |
 | `materiali.js` | Collegamenti privati Drive, visibili nel portale dopo autenticazione |
 | `assets/` e risorse grafiche | Immagini e icone del sito |
 
@@ -116,3 +116,7 @@ Fine collaudo del 2 dicembre: invio nuovamente sospeso alla base, eccezione rimo
 
 ## v2.16 — Collaudo Wimbledon Pong
 Dal solo portale genitore, pulsante **Test Wimbledon Pong**: apre il prototipo 3.0 in una pagina separata. Il test usa `lumi-rudy:wimbledon-pong:test:v3` in localStorage e non comunica con Firebase. Nessuna modifica alla centrale, calendario, posta o notifiche. La pagina è pubblica come il resto di GitHub Pages, ma non è linkata dalla centrale degli agenti. Vedi `README-pong.md`.
+
+
+## v2.17 — Area genitore
+Nuovo indirizzo del portale: `genitore.html`. Il precedente indirizzo rimane disponibile per compatibilità. Nessuna modifica alle funzionalità.
