@@ -22,7 +22,8 @@ window.ELF_DAYS = {
     "emoji": "✈️",
     "effect": "flight",
     "image": "vienna-volo.webp",
-    "imageAlt": "Lumi consulta la mappa e Rudy pilota un aereo rosso e verde sopra le Alpi innevate"
+    "imageAlt": "Lumi consulta la mappa e Rudy pilota un aereo rosso e verde sopra le Alpi innevate",
+    "communications": [{ "headline": "Comunicazione riservata", "text": "Agenti M e C, prima di partire abbiamo consegnato ai vostri genitori una busta riservata contenente il codice segreto per attivare la posta. Chiedete loro l’autorizzazione. Da oggi potrete scriverci quando siamo in missione. Tenete d’occhio la posta: potremmo avere bisogno del vostro aiuto!" }]
   },
   "4": {
     "place": "vienna",
