@@ -110,3 +110,5 @@ Avvisi: il contatore interno segue i messaggi non letti; il pulsante Attiva avvi
 Correzione v2.15: l’anteprima genitore carica la centrale con un parametro anti-cache e mostra la versione effettivamente caricata e il numero di comunicazioni, quando multiplo.
 
 Test del 2 dicembre 2026: invio abilitato eccezionalmente per l’intera giornata italiana, su entrambe le caselle. Dal 3 dicembre torna automaticamente il calendario delle trasferte (3–5 dicembre operativi, 6–8 sospesi). Gli avvisi sonori sono predisposti per l’attivazione automatica alla prima interazione reale; il bollino Home richiede l’autorizzazione del sistema, richiesta quando supportata. Non si tratta di push ad app chiusa. Nessuna modifica alle regole Firebase.
+
+Fine collaudo del 2 dicembre: invio nuovamente sospeso alla base, eccezione rimossa; avvisi automatici invariati. Comandi genitore per cancellazione e modalità test non esposti, nessuna nuova regola Firebase necessaria. Per ripulire le prove, eliminare esclusivamente la raccolta `messages` dalla console Firestore; non toccare Authentication o altre raccolte. La raccolta si ricrea al primo invio autorizzato.
