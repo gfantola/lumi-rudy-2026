@@ -1,5 +1,5 @@
 // v2.14: archivio Drive. Le autorizzazioni Drive proteggono i PDF anche se si conoscono gli URL.
-import {getParentPrintContext} from './posta.js?v=2152';
+import {getParentPrintContext} from './posta.js?v=2153';
 const $=id=>document.getElementById(id);
 const folder='https://drive.google.com/drive/folders/13jbI670OGrJw7JR9y_eQchSxQpXuqH1z';
 // Etichette neutre: il repository pubblico non contiene titoli delle sorprese o PDF.
