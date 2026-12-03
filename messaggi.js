@@ -55,8 +55,8 @@ window.ELF_DAYS = {
   "7": {
     "place": "base",
     "title": "Il mistero del maestro Rudy",
-    "headline": "Abbiamo risolto il mistero!",
-    "text": "Agenti M e C, Rudy aveva trascritto le note partendo dall’ultima e arrivando alla prima! Provate a suonare lo spartito nell’ordine giusto. Scommettiamo che riconoscerete la melodia? P.S. Il maestro Rudy è ufficialmente in ferie. — Lumi",
+    "headline": "Quattro frammenti, una melodia",
+    "text": "Agenti M e C, Rudy ha combinato un altro pasticcio: le battute del nostro spartito sono finite tutte in disordine! Per fortuna a Vienna è stata ritrovata una trasmissione cifrata. Custodite bene gli indizi: dopo le 14 vi aspetta una mini missione musicale. Uno di voi controlli l’ordine delle battute e l’altro le disponga; poi scambiatevi i ruoli alla tastiera. P.S. Il maestro Rudy sostiene che fosse musica sperimentale! — Lumi",
     "emoji": "🎼"
   },
   "8": {
