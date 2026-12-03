@@ -43,10 +43,11 @@ function isAvailable(id){const c=context(),m=catalog.find(m=>m.id===id);return c
 function setup(){if(dialog)return;dialog=node('dialog');dialog.id='mini-dialog';dialog.setAttribute('aria-labelledby','mini-dialog-title');const header=node('div',undefined,'mini-dialog-head');const group=node('div');group.append(node('div','Centro di Controllo','eyebrow'));headline=node('h2','');headline.id='mini-dialog-title';group.append(headline);closeButton=button('Chiudi ✕',close);header.append(group,closeButton);subhead=node('p','','mini-muted');body=node('div');body.id='mini-game-body';dialog.append(header,subhead,body);document.body.append(dialog);dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('close',()=>{if(!dialog.open&&cleanup){cleanup();cleanup=null;}});}
 function close(){if(cleanup){cleanup();cleanup=null;}session=null;if(dialog?.open)dialog.close();body?.replaceChildren();}
 function open(title,subtitle){setup();close();headline.textContent=title;subhead.textContent=subtitle;try{dialog.showModal();return true;}catch{return false;}}
-function reward(id){if(id==='muro-ghiaccio')return ['Chiave musicale','C → A → D → B'];if(id==='archivio-polo')return ['Scheda del magazzino','⭐ Cercate lo scaffale con la stella dorata: vi aspetta una sorpresa da sistemare.'];if(id==='magazzino-regali')return ['Frammento musicale Ω','Due battute di uno spartito ancora sconosciuto. Conservate questo documento: servirà più avanti.'];if(id==='labirinto-biscotti')return ['Frammento musicale Δ','Un altro documento musicale: due battute recuperate nel labirinto. Conservatele insieme alle altre.'];return ['Messaggio decifrato','Due mani possono suonare; due agenti che si ascoltano fanno musica insieme.'];}
+function reward(id){if(id==='muro-ghiaccio')return ['Chiave musicale','C → A → D → B'];if(id==='archivio-polo')return ['Planimetria del magazzino','Il documento musicale è custodito nello scaffale contrassegnato dalla stella dorata. Il 12 dicembre usate questa planimetria per scegliere lo scaffale giusto.'];if(id==='magazzino-regali')return ['Frammento musicale Ω','Due battute di uno spartito ancora sconosciuto. Conservate questo documento: servirà più avanti.'];if(id==='labirinto-biscotti')return ['Frammento musicale Δ','Un altro documento musicale: due battute recuperate nel labirinto. Conservatele insieme alle altre.'];return ['Messaggio decifrato','Due mani possono suonare; due agenti che si ascoltano fanno musica insieme.'];}
 function showReward(id){
  const c=context(),m=catalog.find(x=>x.id===id);if(!c.active||!m||missionState(m,completed,time(c))!=='completed')return;
  const [title,message]=reward(id);if(!open(title,'Indizio conservato nell’archivio condiviso.'))return;session={id,mode:'reward'};
+ if(id==='archivio-polo'){body.append(warehouseDocument());body.append(button('Torna alla centrale',close));return;}
  body.append(node('div',message,'mini-reward-big'),node('p',id==='muro-ghiaccio'?'Non sappiamo ancora a cosa serva. Conservate la chiave!':id==='archivio-polo'?'La vostra memoria di squadra ha salvato l’archivio! Conservate questa scheda.':id==='magazzino-regali'?'Sullo scaffale dorato avete trovato un documento musicale. Grazie per aver aiutato gli elfi a rimettere ordine!':id==='labirinto-biscotti'?'Avete ritrovato il secondo documento musicale! Chissà quale melodia nasconde.':'Una nuova trasmissione è stata decifrata grazie alla vostra collaborazione.'));
  if(musicalRewards[id])body.append(makeStaff(...musicalRewards[id]));
  body.append(button('Torna alla centrale',close));
@@ -64,9 +65,10 @@ function freeMenu(game){
  levels.forEach((entry,i)=>{const level=i+1,b=button('Livello '+level+' · '+entry.name+(level<n?' ✓':level>n?' · Bloccato':''),()=>startArcade(game,level),'mini-button');b.disabled=level>n;grid.append(b);});
  body.append(grid);
 }
-function startArcade(game,level=null){
+function startArcade(game,level=null,verified=false){
  const free=level!==null,id=gameMissions[game],c=context(),levels=LEVELS[game];
  if(!c.active||(!free&&!isAvailable(id))||(free&&(!canFree(game)||!Number.isInteger(level)||level<1||level>levels.length||level>unlockedLevel(game,freeProgress))))return;
+ if(!free&&game==='tetris'&&!verified){startWarehouse();return;}
  const subtitle=free?'Livello '+level+' · '+levels[level-1].name:game==='bricks'?'Agenti M e C, alternatevi ai comandi a ogni rilancio. Chi osserva può aiutare chi gioca!':game==='memory'?'Agenti M e C, alternatevi a ogni tentativo. Aiutatevi a ricordare dove avete visto le immagini!':game==='tetris'?'Uno sposta, l’altro ruota e posa. Completate cinque scaffali e scambiatevi i ruoli ogni cinque regali.':'Un agente guida, l’altro osserva e suggerisce la strada. Scambiatevi quando volete!';
  if(!open(gameTitle(game),subtitle))return;
  session={id,mode:free?'free':'mission'};
@@ -80,6 +82,39 @@ function startArcade(game,level=null){
   else body.append(node('p','Avete superato tutti i livelli di questo gioco!'));
   body.append(button('Rigioca',()=>startArcade(game,level)),button('Tutti i livelli',()=>freeMenu(game)));
  }});
+}
+const shelves=[{id:'A',symbol:'●',label:'Cerchio'},{id:'B',symbol:'▲',label:'Triangolo'},{id:'C',symbol:'◆',label:'Rombo'},{id:'D',symbol:'★',label:'Stella dorata'},{id:'E',symbol:'■',label:'Quadrato'},{id:'F',symbol:'♥',label:'Cuore'}];
+function shelfGrid(action=null){
+ const grid=node('div',undefined,'warehouse-grid');
+ for(const shelf of shelves){
+  const card=action?button('',()=>action(shelf.id),'warehouse-shelf'):node('div',undefined,'warehouse-shelf');
+  const icon=node('span',shelf.symbol,'warehouse-symbol'+(shelf.id==='D'?' gold':''));
+  icon.setAttribute('aria-hidden','true');
+  const packages=node('span',undefined,'warehouse-packages');packages.setAttribute('aria-hidden','true');
+  for(let i=0;i<6;i++)packages.append(node('i'));
+  card.append(node('strong','Scaffale '+shelf.id),packages,icon,node('span',shelf.label,'warehouse-label'));
+  if(action)card.setAttribute('aria-label','Scaffale '+shelf.id+', '+shelf.label);
+  grid.append(card);
+ }
+ return grid;
+}
+function warehouseDocument(){
+ const paper=node('article',undefined,'warehouse-document');
+ paper.append(node('div','POLO NORD · DOCUMENTO RISERVATO','warehouse-meta'),node('h3','Planimetria del magazzino'),shelfGrid(),node('p','Il documento musicale è custodito nello scaffale contrassegnato dalla stella dorata.','warehouse-instruction'),node('p','Il 12 dicembre consultate questa scheda prima di scegliere lo scaffale.','warehouse-note'));
+ return paper;
+}
+function startWarehouse(){
+ if(!isAvailable('magazzino-regali')||!open('Il magazzino di Babbo Natale','Prima di sistemare i regali, individuate lo scaffale indicato nel documento recuperato.'))return;
+ session={id:'magazzino-regali',mode:'mission'};
+ const feedback=node('p','','warehouse-feedback');feedback.setAttribute('role','status');
+ const documentPanel=node('div');documentPanel.hidden=true;
+ const consult=button('Consulta la planimetria recuperata',()=>{documentPanel.hidden=!documentPanel.hidden;consult.textContent=documentPanel.hidden?'Consulta la planimetria recuperata':'Chiudi la planimetria';});
+ documentPanel.append(warehouseDocument());
+ body.append(node('p','Un agente consulti il documento, l’altro scelga lo scaffale corretto.'),consult,documentPanel,shelfGrid(id=>{
+  if(!isAvailable('magazzino-regali'))return;
+  if(id==='D'){startArcade('tetris',null,true);return;}
+  feedback.textContent='Questo non è lo scaffale giusto. Controllate il simbolo nella planimetria e riprovate.';
+ }),feedback);
 }
 function svg(tag,attrs={},text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==undefined)e.textContent=text;return e;}
 function makeStaff(label,bars){
@@ -117,7 +152,7 @@ function startScore(){
  function draw(){choices.replaceChildren();for(const id of ['A','B','C','D']){const b=button('',()=>{chosen.push(id);feedback.textContent='';draw();},'mini-score-card');b.append(makeStaff(id,cards[id]));b.disabled=chosen.includes(id);b.setAttribute('aria-label','Aggiungi frammento '+id);choices.append(b);}result.textContent=chosen.length?chosen.join(' → '):'Scegliete il primo frammento';check.disabled=chosen.length!==4;}
  body.append(key,choices,result,button('Cancella ordine',()=>{chosen=[];draw();}),check,feedback);draw();
 }
-function resetPreview(){if(!preview||!confirm('Azzerare solo le mini missioni di anteprima?'))return;close();window.ElfAgentLab?.close();completed.clear();persist();freeProgress={};saveFree();signature='';sync();}
+function resetPreview(){if(!preview||!confirm('Azzerare solo le mini missioni di anteprima?'))return;close();window.ElfAgentLab?.close();completed.clear();persist();freeProgress={};saveFree();signature='';window.ElfNavigation?.resetPreview?.();sync();}
 const missionVisuals={
  bricks:{icon:'❄',short:'Liberate la trasmissione congelata.'},
  score:{icon:'♫',short:'Riordinate e suonate lo spartito.'},
@@ -151,7 +186,7 @@ function documentPreview(id){
 }
 function makeDocument(m){
  const [title]=reward(m.id),b=button('',()=>showReward(m.id),'document-card');
- const day=Number(m.unlockAt.slice(8,10));
+ b.dataset.documentId=m.id;const day=Number(m.unlockAt.slice(8,10));
  b.append(node('span',documentTypes[m.id]+' · '+day+' DIC','document-meta'),documentPreview(m.id),node('strong',title),node('span','Apri documento ›','document-action'));
  return b;
 }
@@ -176,7 +211,7 @@ function sync(){
  const archiveCount=$('mini-doc-count');if(archiveCount)archiveCount.textContent=docs.length+' '+(docs.length===1?'documento':'documenti');
  for(const {mission:m,state} of active){
   const locked=state==='locked'||(m.game==='score'&&!c.keyboard);
-  const card=node('article',undefined,'mini-card '+(locked?'mission-wait':'mission-ready'));
+  const card=node('article',undefined,'mini-card '+(locked?'mission-wait':'mission-ready'));card.dataset.missionId=m.id;card.dataset.available=String(!locked);
   const top=node('div',undefined,'mission-card-top'),visual=missionVisuals[m.game]||{icon:'✦',short:m.description};
   const symbol=node('span',visual.icon,'mission-symbol');symbol.setAttribute('aria-hidden','true');
   top.append(symbol,node('span',locked?'In attesa':'Disponibile','mini-state'));
