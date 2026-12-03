@@ -1,4 +1,4 @@
-// Giorni 13–24 da programmare.
+// Calendario narrativo 1–24 dicembre 2026.
 window.ELF_DAYS = {
   "1": {
     "place": "base",
@@ -93,5 +93,97 @@ window.ELF_DAYS = {
     "headline": "Operazione: recupero energie",
     "text": "Stiamo molto meglio! Il dottor Pan di Zenzero ha autorizzato la nostra ginnastica elfica. Rudy ha già mangiato uno dei pesi di marshmallow. Lumi cerca di riportare ordine in palestra. Grazie per esservi presi cura di noi, agenti!",
     "emoji": "🏋️"
+  },
+  "13": {
+    "place": "base",
+    "title": "Un giorno di riposo",
+    "headline": "La squadra si prepara",
+    "text": "Agenti, anche le squadre speciali hanno bisogno di riposo. Oggi ricarichiamo le energie. Rudy ha trovato un biglietto con una pallina disegnata sopra: chissà che cosa significa!",
+    "emoji": "🎾"
+  },
+  "14": {
+    "place": "newyork",
+    "title": "Oltreoceano",
+    "headline": "Missione 02 • Destinazione New York",
+    "text": "Siamo arrivati nella Grande Mela! Un segnale della Sfera dell’Intesa proviene dai campi di Flushing Meadows, dove si gioca lo US Open. Oggi esploriamo la città; domani serviranno due racchette e due agenti pronti a fare squadra!",
+    "emoji": "✈️"
+  },
+  "15": {
+    "place": "newyork",
+    "title": "La Sfera dell’Intesa",
+    "headline": "Non giocate l’uno contro l’altro!",
+    "text": "Abbiamo trovato la sfera. Per risvegliarla servono tre serie di palleggi consecutivi: 12, 20 e 30. Uno controlla una racchetta, l’altro quella opposta. Vincete soltanto se tenete la pallina in gioco insieme!",
+    "emoji": "🎾",
+    "effect": "special-pong",
+    "treasure": "intesa"
+  },
+  "16": {
+    "place": "newyork",
+    "title": "Ultimo giorno a New York",
+    "headline": "Due racchette, una squadra",
+    "text": "La nostra avventura americana sta per finire. Se la sfera non si è ancora risvegliata, tornate alla sfida di ieri: la centrale conserva il collegamento. Rudy ha comprato una racchetta gigante. Non entra in valigia!",
+    "emoji": "🗽"
+  },
+  "17": {
+    "place": "base",
+    "title": "Rientro dagli Stati Uniti",
+    "headline": "Di nuovo a casa!",
+    "text": "Siamo tornati alla base. Grazie per averci accompagnato fin qui! Oggi ci godiamo un po’ di tranquillità. Pensate a una volta in cui qualcuno vi ha aiutato senza che glielo chiedeste.",
+    "emoji": "🏠",
+    "missionComplete": "intesa",
+    "missionName": "Missione 02 · New York – Sfera dell’Intesa"
+  },
+  "18": {
+    "place": "base",
+    "title": "Una pista misteriosa",
+    "headline": "Un messaggio da molto lontano",
+    "text": "Una nuova trasmissione è arrivata dal Polo Nord. Ci sono lanterne, una mappa e un simbolo che non riconosciamo. Rudy dice che è un biscotto, ma Lumi ha qualche dubbio. Tenete gli occhi aperti!",
+    "emoji": "🏮"
+  },
+  "19": {
+    "place": "base",
+    "title": "Preparativi per l’Oriente",
+    "headline": "Si parte ancora!",
+    "text": "Domani raggiungeremo un luogo molto lontano, dove abbiamo captato un segnale dell’ultimo tesoro. Le valigie sono quasi pronte. Rudy ha portato cinque sciarpe e nemmeno un paio di calzini.",
+    "emoji": "🧳"
+  },
+  "20": {
+    "place": "kyoto",
+    "title": "Lanterne di Kyoto",
+    "headline": "Missione 03 • Giappone",
+    "text": "Agenti, siamo a Kyoto! Tra le lanterne e i giardini abbiamo scoperto una traccia della Stella della Meraviglia. La magia sembra rispondere a chi osserva con attenzione e si fida del compagno. Domani vi chiederemo aiuto.",
+    "emoji": "🏮"
+  },
+  "21": {
+    "place": "kyoto",
+    "title": "Il sentiero delle lanterne",
+    "headline": "La prova della fiducia",
+    "text": "La Stella è nascosta alla fine di un sentiero. Per raggiungerla dovrete ricordare insieme la sequenza delle lanterne. Un agente osserva e guida, l’altro ricostruisce il percorso. Poi invertite i ruoli. Ogni aiuto conta!",
+    "emoji": "⭐",
+    "effect": "special-lanterns",
+    "treasure": "meraviglia"
+  },
+  "22": {
+    "place": "betlemme",
+    "title": "Una sosta speciale",
+    "headline": "La meraviglia del Natale",
+    "text": "Sulla strada del ritorno ci siamo fermati a Betlemme, il luogo della nascita di Gesù. Una stella guidò i Magi fino a lui. Qui ci siamo ricordati che il Natale parla di un dono, di accoglienza e di amore. Oggi non vi chiediamo di vincere: provate a fare un piccolo gesto gentile per qualcuno, senza aspettarvi nulla in cambio.",
+    "emoji": "🌟"
+  },
+  "23": {
+    "place": "base",
+    "title": "Tutti a casa",
+    "headline": "L’ultimo segreto",
+    "text": "Siamo tornati! Quante avventure abbiamo vissuto insieme. Custodite i frammenti musicali: stiamo preparando una sorpresa per la vigilia. E forse è arrivato il momento di capire perché i vostri codici sono così speciali.",
+    "emoji": "🏠",
+    "missionComplete": "meraviglia",
+    "missionName": "Missione 03 · Kyoto e Betlemme – Stella della Meraviglia"
+  },
+  "24": {
+    "place": "base",
+    "title": "La vigilia di Natale",
+    "headline": "Due agenti, una squadra",
+    "text": "Oggi è la vigilia! Abbiamo scoperto tantissime cose con voi: ascoltare, fidarsi, aiutarsi e donare. Grazie per ogni gesto di cura e per tutte le volte che avete scelto di fare squadra.",
+    "emoji": "🎄"
   }
 };
