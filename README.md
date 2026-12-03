@@ -1,6 +1,6 @@
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
-Versione della centrale: **2.15**. Portale genitore: **2.18**. Progetto familiare, statico e senza backend proprietario.
+Versione della centrale: **2.19**. Portale genitore: **2.18**. Progetto familiare, statico e senza backend proprietario.
 
 ## Architettura
 
@@ -184,3 +184,14 @@ Integrazione ufficiale con Firebase e gestione genitore ancora da implementare. 
 
 ## v2.18 — Wimbledon Pong 3.1
 Aggiornato solo il campo grafico del prototipo test, con corridoi del doppio, rete e rettangoli di servizio. Il link dell'Area Genitore usa il nuovo parametro anti-cache. Nessuna modifica alla centrale ufficiale, alla posta, alle missioni, a Firebase, alle regole o ai progressi locali di Pong. Il genitore ha confermato la giocabilità della 3.0 su iPad; la nuova grafica resta da verificare visivamente sul dispositivo.
+
+
+## v2.19 — Laboratorio degli agenti e Tastiera delle Melodie
+Dopo la soluzione effettiva dello spartito di Vienna (dal 4 dicembre), la squadra acquisisce uno strumento permanente nel Centro di Controllo, separato dal pianoforte-enigma e dai tre tesori. Il Campanello delle Melodie conserva la funzione narrativa. L'apertura dello scrigno annuncia anche il dono della tastiera. Il Laboratorio non è mostrato prima dello sblocco; nessun archivio individuale o nuovo login.
+- `agent-lab.js`, `agent-lab.css`: tastiera sintetizzata polifonica Do3–Do6 (37 tasti inclusi gli estremi), modalità a due ottave Do3–Do5 (25 tasti), multitouch, etichette facoltative, registrazione e riascolto della sessione. Dialog a schermo intero, ottimizzato per orientamento orizzontale. La registrazione resta in memoria durante la pagina, non è ancora esportabile né persistente.
+- Lo sblocco usa la scoperta `melodie` registrata dal pianoforte esistente. Le chiavi di prova e reali rimangono separate; il progresso è locale al dispositivo, non sincronizzato Firebase. Nessuna modifica alle regole, alla posta, alle tessere o alla fisica dei giochi.
+- Test richiesti: anteprima del 3 (laboratorio assente), 4 prima e dopo lo spartito, ritorno ai giorni precedenti, chiusura/riapertura della tastiera, multitouch simultaneo su iPad, cambio ottave, registrazione, riascolto, ricarica e nuovo accesso; verificare isolamento dell'anteprima.
+- I giochi futuri compariranno nel Laboratorio soltanto dopo acquisizione; modalità libera separata da quella missione. Nessuna mini missione attivata in questa versione.
+
+### Linea narrativa concordata
+Due agenti, due codici personali complementari, un unico Centro di Controllo, progressi e archivio condivisi. La morale si scopre mediante ruoli complementari e aiuto reciproco, non tramite classifiche o documenti personali. Vienna: ascoltarsi; Pong: coordinarsi; enigmi: fidarsi; malattia degli elfi: prendersi cura; Betlemme: donare. Il significato dei codici va lasciato emergere gradualmente, senza rivelarlo oggi. Le mini missioni possono sbloccare strumenti, documenti o indizi; non tutte devono restituire frammenti dello spartito. Nessuna violenza. Date successive da concordare e premi reali da conservare privatamente, non nel repository pubblico.
