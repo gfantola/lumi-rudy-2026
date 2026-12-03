@@ -1,11 +1,14 @@
 import {buildCatalog,missionState,visibleMissions,createGameRegistry} from './engine.mjs?v=220';
-import {mountBricks} from './bricks.mjs?v=220';
+import {mountBricks} from './bricks.mjs?v=221';
+import {mountMemory} from './memory.mjs?v=221';
+import {LEVELS,unlockedLevel,finishLevel} from './free-levels.mjs?v=221';
 
 const catalog=buildCatalog([
  {id:'muro-ghiaccio',game:'bricks',title:'Muro di ghiaccio',description:'Una trasmissione è rimasta congelata. Liberate tutti i blocchi e custodite ciò che troverete.',unlockAt:'2026-12-05T14:00+01:00',enabled:true},
- {id:'spartito-rudy',game:'score',title:'Il mistero del maestro Rudy',description:'Ricostruite lo spartito con la chiave recuperata e suonatelo insieme.',unlockAt:'2026-12-07T14:00+01:00',enabled:true,requires:['muro-ghiaccio']}
+ {id:'spartito-rudy',game:'score',title:'Il mistero del maestro Rudy',description:'Ricostruite lo spartito con la chiave recuperata e suonatelo insieme.',unlockAt:'2026-12-07T14:00+01:00',enabled:true,requires:['muro-ghiaccio']},
+ {id:'archivio-polo',game:'memory',title:'L’archivio del Polo Nord',description:'Rudy ha mescolato le schede del magazzino. Ritrovate tutte le coppie, alternandovi a ogni turno: ricordare insieme è più facile!',unlockAt:'2026-12-09T14:00+01:00',enabled:true}
 ]);
-const registry=createGameRegistry();registry.register('bricks',mountBricks);
+const registry=createGameRegistry();registry.register('bricks',mountBricks);registry.register('memory',mountMemory);
 const KEY_ORDER=['C','A','D','B'];
 // Public-domain melody (Jingle Bells), first eight bars of the refrain.
 // Each card holds two bars; rhythm is printed, validation checks pitch order only.
@@ -18,6 +21,9 @@ const cards={
 const $=id=>document.getElementById(id);
 const preview=new URLSearchParams(location.search).has('anteprima');
 const storage='elf-mini-missions-v1:'+ (preview?'preview':'real');
+const freeStorage='elf-free-levels-v1:'+(preview?'preview':'real');
+let freeProgress={};try{const saved=JSON.parse(localStorage.getItem(freeStorage)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))freeProgress=saved;}catch{}
+function saveFree(){try{localStorage.setItem(freeStorage,JSON.stringify(freeProgress));}catch{}}
 let completed=new Set(),session=null,dialog,body,closeButton,headline,subhead,cleanup=null,signature='',lastView='';
 try{const saved=JSON.parse(localStorage.getItem(storage)||'[]');if(Array.isArray(saved)){completed=new Set(saved.filter(id=>catalog.some(m=>m.id===id)));if(!completed.has('muro-ghiaccio'))completed.delete('spartito-rudy');}}catch{}
 function persist(){try{localStorage.setItem(storage,JSON.stringify([...completed]));}catch{const s=$('mini-feedback');if(s)s.textContent='Il dispositivo non consente il salvataggio dei progressi.';}}
@@ -29,17 +35,41 @@ function isAvailable(id){const c=context(),m=catalog.find(m=>m.id===id);return c
 function setup(){if(dialog)return;dialog=node('dialog');dialog.id='mini-dialog';dialog.setAttribute('aria-labelledby','mini-dialog-title');const header=node('div',undefined,'mini-dialog-head');const group=node('div');group.append(node('div','Centro di Controllo','eyebrow'));headline=node('h2','');headline.id='mini-dialog-title';group.append(headline);closeButton=button('Chiudi ✕',close);header.append(group,closeButton);subhead=node('p','','mini-muted');body=node('div');body.id='mini-game-body';dialog.append(header,subhead,body);document.body.append(dialog);dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('close',()=>{if(!dialog.open&&cleanup){cleanup();cleanup=null;}});}
 function close(){if(cleanup){cleanup();cleanup=null;}session=null;if(dialog?.open)dialog.close();body?.replaceChildren();}
 function open(title,subtitle){setup();close();headline.textContent=title;subhead.textContent=subtitle;try{dialog.showModal();return true;}catch{return false;}}
-function reward(id){if(id==='muro-ghiaccio')return ['Chiave musicale','C → A → D → B'];return ['Messaggio decifrato','Due mani possono suonare; due agenti che si ascoltano fanno musica insieme.'];}
+function reward(id){if(id==='muro-ghiaccio')return ['Chiave musicale','C → A → D → B'];if(id==='archivio-polo')return ['Scheda del magazzino','⭐ Cercate lo scaffale con la stella dorata: vi aspetta una sorpresa da sistemare.'];return ['Messaggio decifrato','Due mani possono suonare; due agenti che si ascoltano fanno musica insieme.'];}
 function showReward(id){
  const [title,message]=reward(id);if(!open(title,'Indizio conservato nell’archivio condiviso.'))return;session={id,mode:'reward'};
- body.append(node('div',message,'mini-reward-big'),node('p',id==='muro-ghiaccio'?'Non sappiamo ancora a cosa serva. Conservate la chiave!':'Una nuova trasmissione è stata decifrata grazie alla vostra collaborazione.'));
+ body.append(node('div',message,'mini-reward-big'),node('p',id==='muro-ghiaccio'?'Non sappiamo ancora a cosa serva. Conservate la chiave!':id==='archivio-polo'?'La vostra memoria di squadra ha salvato l’archivio! Conservate questa scheda.':'Una nuova trasmissione è stata decifrata grazie alla vostra collaborazione.'));
  body.append(button('Torna alla centrale',close));
 }
 function complete(id){if(!isAvailable(id))return;completed.add(id);persist();signature='';sync();showReward(id);}
-function startBricks(free=false){const c=context();if(!c.active||(!free&&!isAvailable('muro-ghiaccio'))||(free&&(!completed.has('muro-ghiaccio')||time(c)<Date.parse(catalog[0].unlockAt))))return;
- if(!open('Muro di ghiaccio',free?'Allenamento libero · nessuna ricompensa':'Agenti M e C, alternatevi ai comandi a ogni rilancio. Chi osserva può aiutare chi gioca!'))return;
- session={id:'muro-ghiaccio',mode:free?'free':'mission'};
- cleanup=registry.mount('bricks',{root:body,config:{rows:4},onComplete(){if(free){if(cleanup){cleanup();cleanup=null;}body.append(node('p','Tutti i blocchi liberati!','mini-reward-big'),button('Rigioca',()=>startBricks(true)));}else complete('muro-ghiaccio');}});
+const gameMissions={bricks:'muro-ghiaccio',memory:'archivio-polo'};
+function canFree(game){const c=context(),id=gameMissions[game],m=catalog.find(x=>x.id===id);return Boolean(c.active&&m&&completed.has(id)&&time(c)>=Date.parse(m.unlockAt));}
+function gameTitle(game){return game==='bricks'?'Bricks · Muro di ghiaccio':'Memory · Archivio del Polo Nord';}
+function freeMenu(game){
+ if(!canFree(game)||!open(gameTitle(game),'Allenamento libero · livelli di squadra · nessuna penalità narrativa'))return;
+ session={id:gameMissions[game],mode:'free'};
+ const n=unlockedLevel(game,freeProgress),levels=LEVELS[game];
+ body.append(node('p','Livelli superati: '+Math.min(n-1,levels.length)+' / '+levels.length,'mini-key'));
+ const grid=node('div',undefined,'free-level-grid');
+ levels.forEach((entry,i)=>{const level=i+1,b=button('Livello '+level+' · '+entry.name+(level<n?' ✓':level>n?' · Bloccato':''),()=>startArcade(game,level),'mini-button');b.disabled=level>n;grid.append(b);});
+ body.append(grid);
+}
+function startArcade(game,level=null){
+ const free=level!==null,id=gameMissions[game],c=context(),levels=LEVELS[game];
+ if(!c.active||(!free&&!isAvailable(id))||(free&&(!canFree(game)||!Number.isInteger(level)||level<1||level>levels.length||level>unlockedLevel(game,freeProgress))))return;
+ const subtitle=free?'Livello '+level+' · '+levels[level-1].name:game==='bricks'?'Agenti M e C, alternatevi ai comandi a ogni rilancio. Chi osserva può aiutare chi gioca!':'Agenti M e C, alternatevi a ogni tentativo. Aiutatevi a ricordare dove avete visto le immagini!';
+ if(!open(gameTitle(game),subtitle))return;
+ session={id,mode:free?'free':'mission'};
+ const config=free?levels[level-1].config:game==='bricks'?{rows:4}:{pairs:10,revealMs:1000};
+ cleanup=registry.mount(game,{root:body,config,onComplete(){
+  if(!free){complete(id);return;}
+  if(!canFree(game))return;freeProgress=finishLevel(game,level,freeProgress);saveFree();
+  if(cleanup){cleanup();cleanup=null;}
+  body.append(node('p','Livello '+level+' completato!','mini-reward-big'));
+  if(level<levels.length)body.append(button('Livello successivo →',()=>startArcade(game,level+1)));
+  else body.append(node('p','Avete superato tutti i livelli di questo gioco!'));
+  body.append(button('Rigioca',()=>startArcade(game,level)),button('Tutti i livelli',()=>freeMenu(game)));
+ }});
 }
 function svg(tag,attrs={},text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==undefined)e.textContent=text;return e;}
 function makeStaff(label,bars){
@@ -77,13 +107,13 @@ function startScore(){
  function draw(){choices.replaceChildren();for(const id of ['A','B','C','D']){const b=button('',()=>{chosen.push(id);feedback.textContent='';draw();},'mini-score-card');b.append(makeStaff(id,cards[id]));b.disabled=chosen.includes(id);b.setAttribute('aria-label','Aggiungi frammento '+id);choices.append(b);}result.textContent=chosen.length?chosen.join(' → '):'Scegliete il primo frammento';check.disabled=chosen.length!==4;}
  body.append(key,choices,result,button('Cancella ordine',()=>{chosen=[];draw();}),check,feedback);draw();
 }
-function resetPreview(){if(!preview||!confirm('Azzerare solo le mini missioni di anteprima?'))return;close();window.ElfAgentLab?.close();completed.clear();persist();signature='';sync();}
+function resetPreview(){if(!preview||!confirm('Azzerare solo le mini missioni di anteprima?'))return;close();window.ElfAgentLab?.close();completed.clear();persist();freeProgress={};saveFree();signature='';sync();}
 function sync(){
  const c=context(),t=time(c);
- if(!c.active){close();window.ElfAgentLab?.setBricks(false);if($('mini-section'))$('mini-section').hidden=true;if($('mini-archive'))$('mini-archive').hidden=true;signature='';return;}
+ if(!c.active){close();window.ElfAgentLab?.setBricks(false);window.ElfAgentLab?.setMemory(false);if($('mini-section'))$('mini-section').hidden=true;if($('mini-archive'))$('mini-archive').hidden=true;signature='';return;}
  const items=visibleMissions(catalog,completed,t);
  const acquired=items.some(x=>x.mission.id==='muro-ghiaccio'&&x.state==='completed');
- window.ElfAgentLab?.setBricks(acquired);
+ window.ElfAgentLab?.setBricks(acquired);window.ElfAgentLab?.setMemory(items.some(x=>x.mission.id==='archivio-polo'&&x.state==='completed'));
  const key=JSON.stringify([items.map(x=>[x.mission.id,x.state]),c.keyboard,preview]);
  if(key===signature)return;signature=key;
  const section=$('mini-section'),list=$('mini-list'),archive=$('mini-archive'),rewards=$('mini-rewards');
@@ -93,15 +123,15 @@ function sync(){
   const card=node('article',undefined,'mini-card');const locked=state==='locked'||(m.game==='score'&&!c.keyboard&&state!=='completed');
   card.append(node('strong',m.title),node('p',m.description,'mini-muted'),node('span',state==='completed'?'Completata':locked?'In attesa di un indizio':'Disponibile','mini-state'));
   if(state==='completed'){card.append(button('Rivedi ricompensa',()=>showReward(m.id)));const [title,message]=reward(m.id);const r=node('div',undefined,'mini-reward');r.append(node('strong',title),node('p',message));rewards.append(r);}
-  else if(!locked)card.append(button('Avvia mini missione',()=>m.game==='bricks'?startBricks():startScore()));
+  else if(!locked)card.append(button('Avvia mini missione',()=>m.game==='score'?startScore():startArcade(m.game)));
   else card.append(node('p',m.game==='score'&&!c.keyboard?'Occorre anche la Tastiera delle Melodie di Vienna.':'Recuperate prima la chiave nel Muro di ghiaccio.','mini-muted'));
   list.append(card);
  }
  archive.hidden=!rewards.children.length;
- if(session?.mode==='mission'&&!isAvailable(session.id))close();
+ if(session?.mode==='mission'&&!isAvailable(session.id))close();if(session?.mode==='free'&&!canFree(Object.keys(gameMissions).find(k=>gameMissions[k]===session.id)))close();
 }
 window.ElfMiniMissions={sync,close};
-$('free-bricks-open').onclick=()=>startBricks(true);
+$('free-bricks-open').onclick=()=>freeMenu('bricks');if($('free-memory-open'))$('free-memory-open').onclick=()=>freeMenu('memory');
 $('mini-preview-time')?.addEventListener('change',()=>{close();window.ElfAgentLab?.close();signature='';sync();});
 $('mini-preview-reset')?.addEventListener('click',resetPreview);
 window.addEventListener('elf-mini-context',sync);
