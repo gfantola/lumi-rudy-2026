@@ -1,0 +1,19 @@
+/* Permanent agent laboratory; independent from Vienna puzzle styles. */
+#agent-lab{margin:12px 0 18px;padding:14px 16px;border:1px solid #ffffff25;border-radius:16px;background:#173d3c;color:#f9edcf}
+#agent-lab h2{margin:3px 0 10px;font-size:1.2rem;color:#f9edcf}
+#agent-lab .lab-tool{display:flex;width:100%;align-items:center;gap:12px;text-align:left;min-height:60px;padding:12px;border:1px solid #c9ab665f;border-radius:12px;background:#234b45;color:#fff0ca;font:inherit;cursor:pointer}
+#agent-lab .lab-tool strong,#agent-lab .lab-tool small{display:block}#agent-lab .lab-tool small{font-size:.78rem;color:#c0d5c3}
+#free-keyboard-dialog{box-sizing:border-box;position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;overflow:auto;padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#102c2e;color:#fff0ca;border:0}
+#free-keyboard-dialog::backdrop{background:#102c2e}
+#free-keyboard-dialog[open]{display:flex;flex-direction:column;gap:10px}
+.free-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.free-top h2{margin:4px 0;color:#fff0ca;font-size:clamp(20px,3vw,32px)}
+.free-tools{display:flex;gap:8px;flex-wrap:wrap}.free-control{min-height:44px;background:#28504a;color:#fff0ca;border:1px solid #b5c5a5;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}.free-control:disabled{opacity:.5}.free-control[aria-pressed=true]{border-color:#e2c36e}
+.free-hint{margin:0;color:#c4d6c6;font-size:.85rem}
+.free-keyboard{position:relative;flex:1;min-height:155px;max-height:440px;margin:6px 0;width:100%;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.free-key{position:absolute;top:0;padding:0;touch-action:none;cursor:pointer;min-width:0!important;min-height:0!important;font:inherit;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-sizing:border-box}
+.free-key.white{width:calc(100% / var(--white-count));height:100%;background:linear-gradient(#fffdf1,#e8e3d4);border:1px solid #5b625b;border-radius:0 0 5px 5px;color:#294440}
+.free-key.black{width:calc(65% / var(--white-count));height:60%;transform:translateX(-50%);z-index:2;background:linear-gradient(#293336,#131b1c);border:1px solid #0b1112;border-radius:0 0 4px 4px;color:#f9edcf}
+.free-key span{display:none;position:absolute;bottom:8px;left:0;right:0;font-size:clamp(8px,1.3vw,14px);pointer-events:none}
+.with-labels .free-key span{display:block}.free-key.white.pressed{background:#e5c76f}.free-key.black.pressed{background:#a27e36}
+@media(orientation:portrait){.free-keyboard{flex:none;height:clamp(180px,35vh,300px)}}
+@media(max-height:500px) and (orientation:landscape){#free-keyboard-dialog[open]{gap:5px}.free-hint{font-size:.72rem}.free-control{min-height:36px;padding:4px 8px}.free-top h2{font-size:20px}.free-keyboard{min-height:115px}}
