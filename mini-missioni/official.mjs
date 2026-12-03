@@ -45,6 +45,7 @@ function close(){if(cleanup){cleanup();cleanup=null;}session=null;if(dialog?.ope
 function open(title,subtitle){setup();close();headline.textContent=title;subhead.textContent=subtitle;try{dialog.showModal();return true;}catch{return false;}}
 function reward(id){if(id==='muro-ghiaccio')return ['Chiave musicale','C → A → D → B'];if(id==='archivio-polo')return ['Scheda del magazzino','⭐ Cercate lo scaffale con la stella dorata: vi aspetta una sorpresa da sistemare.'];if(id==='magazzino-regali')return ['Frammento musicale Ω','Due battute di uno spartito ancora sconosciuto. Conservate questo documento: servirà più avanti.'];if(id==='labirinto-biscotti')return ['Frammento musicale Δ','Un altro documento musicale: due battute recuperate nel labirinto. Conservatele insieme alle altre.'];return ['Messaggio decifrato','Due mani possono suonare; due agenti che si ascoltano fanno musica insieme.'];}
 function showReward(id){
+ const c=context(),m=catalog.find(x=>x.id===id);if(!c.active||!m||missionState(m,completed,time(c))!=='completed')return;
  const [title,message]=reward(id);if(!open(title,'Indizio conservato nell’archivio condiviso.'))return;session={id,mode:'reward'};
  body.append(node('div',message,'mini-reward-big'),node('p',id==='muro-ghiaccio'?'Non sappiamo ancora a cosa serva. Conservate la chiave!':id==='archivio-polo'?'La vostra memoria di squadra ha salvato l’archivio! Conservate questa scheda.':id==='magazzino-regali'?'Sullo scaffale dorato avete trovato un documento musicale. Grazie per aver aiutato gli elfi a rimettere ordine!':id==='labirinto-biscotti'?'Avete ritrovato il secondo documento musicale! Chissà quale melodia nasconde.':'Una nuova trasmissione è stata decifrata grazie alla vostra collaborazione.'));
  if(musicalRewards[id])body.append(makeStaff(...musicalRewards[id]));
@@ -72,7 +73,7 @@ function startArcade(game,level=null){
  const config=free?levels[level-1].config:game==='bricks'?{rows:4}:game==='memory'?{pairs:10,revealMs:1000}:game==='tetris'?{goal:5,interval:950}:{snowCount:2,playerMs:180,snowEvery:4};
  cleanup=registry.mount(game,{root:body,config,onComplete(){
   if(!free){complete(id);return;}
-  if(!canFree(game))return;freeProgress=finishLevel(game,level,freeProgress);saveFree();
+  if(!canFree(game))return;freeProgress=finishLevel(game,level,freeProgress);saveFree();updateLabProgress();
   if(cleanup){cleanup();cleanup=null;}
   body.append(node('p','Livello '+level+' completato!','mini-reward-big'));
   if(level<levels.length)body.append(button('Livello successivo →',()=>startArcade(game,level+1)));
@@ -117,29 +118,85 @@ function startScore(){
  body.append(key,choices,result,button('Cancella ordine',()=>{chosen=[];draw();}),check,feedback);draw();
 }
 function resetPreview(){if(!preview||!confirm('Azzerare solo le mini missioni di anteprima?'))return;close();window.ElfAgentLab?.close();completed.clear();persist();freeProgress={};saveFree();signature='';sync();}
+const missionVisuals={
+ bricks:{icon:'❄',short:'Liberate la trasmissione congelata.'},
+ score:{icon:'♫',short:'Riordinate e suonate lo spartito.'},
+ memory:{icon:'✦',short:'Ritrovate tutte le coppie.'},
+ tetris:{icon:'▦',short:'Sistemate cinque scaffali di regali.'},
+ pacman:{icon:'●',short:'Raccogliete biscotti e stelle nel labirinto.'}
+};
+const documentTypes={'muro-ghiaccio':'Chiave','spartito-rudy':'Messaggio','archivio-polo':'Scheda','magazzino-regali':'Spartito','labirinto-biscotti':'Spartito'};
+function updateLabProgress(){
+ for(const game of Object.keys(gameMissions)){
+  const tile=$('free-'+game+'-open');if(!tile)continue;
+  const total=LEVELS[game].length,done=Math.min(total,unlockedLevel(game,freeProgress)-1);
+  updateDots(tile,done,total);
+ }
+ const pong=$('free-pong-open');if(pong){let done=0;try{const p=JSON.parse(localStorage.getItem('lumi-rudy:new-york-pong:'+(preview?'preview':'real')+':free')||'{}');done=Number.isInteger(p.completed)?Math.max(0,Math.min(3,p.completed)):0;}catch{}updateDots(pong,done,3);}
+}
+function updateDots(tile,done,total){
+ const dots=tile.querySelector('.lab-dots');if(!dots)return;
+ const key=done+'/'+total;if(dots.dataset.progress===key)return;dots.dataset.progress=key;dots.replaceChildren();
+ dots.setAttribute('aria-label',done+' di '+total+' livelli completati');
+ for(let i=0;i<total;i++){const dot=node('span',undefined,i<done?'lab-dot done':'lab-dot');dot.setAttribute('aria-hidden','true');dots.append(dot);}
+ const status=tile.querySelector('.lab-level-text');if(status)status.textContent=done+' / '+total+' livelli';
+}
+function documentPreview(id){
+ if(musicalRewards[id])return makeStaff(...musicalRewards[id]);
+ const v=node('div',undefined,'document-illustration');
+ if(id==='muro-ghiaccio'){const key=node('span','C · A · D · B','document-key');v.append(key);}
+ else if(id==='archivio-polo'){const sheet=node('span','★','document-sheet');v.append(sheet);}
+ else v.append(node('span','✉','document-envelope'));
+ return v;
+}
+function makeDocument(m){
+ const [title]=reward(m.id),b=button('',()=>showReward(m.id),'document-card');
+ const day=Number(m.unlockAt.slice(8,10));
+ b.append(node('span',documentTypes[m.id]+' · '+day+' DIC','document-meta'),documentPreview(m.id),node('strong',title),node('span','Apri documento ›','document-action'));
+ return b;
+}
 function sync(){
  const c=context(),t=time(c);
  if(!c.active){close();window.ElfAgentLab?.setBricks(false);window.ElfAgentLab?.setMemory(false);window.ElfAgentLab?.setTetris(false);window.ElfAgentLab?.setPacman?.(false);if($('mini-section'))$('mini-section').hidden=true;if($('mini-archive'))$('mini-archive').hidden=true;signature='';return;}
  const items=visibleMissions(catalog,completed,t);
- const acquired=items.some(x=>x.mission.id==='muro-ghiaccio'&&x.state==='completed');
- window.ElfAgentLab?.setBricks(acquired);window.ElfAgentLab?.setMemory(items.some(x=>x.mission.id==='archivio-polo'&&x.state==='completed'));window.ElfAgentLab?.setTetris(items.some(x=>x.mission.id==='magazzino-regali'&&x.state==='completed'));window.ElfAgentLab?.setPacman?.(items.some(x=>x.mission.id==='labirinto-biscotti'&&x.state==='completed'));
+ for(const [game,id] of Object.entries(gameMissions)){
+  const acquired=items.some(x=>x.mission.id===id&&x.state==='completed');
+  const setter='set'+game.charAt(0).toUpperCase()+game.slice(1);
+  window.ElfAgentLab?.[setter]?.(acquired);
+ }
+ updateLabProgress();
  const key=JSON.stringify([items.map(x=>[x.mission.id,x.state]),c.keyboard,preview]);
  if(key===signature)return;signature=key;
  const section=$('mini-section'),list=$('mini-list'),archive=$('mini-archive'),rewards=$('mini-rewards');
  if(!section||!list||!archive||!rewards)return;
- section.hidden=items.length===0;list.replaceChildren();rewards.replaceChildren();
- for(const {mission:m,state} of items){
-  const card=node('article',undefined,'mini-card');const locked=state==='locked'||(m.game==='score'&&!c.keyboard&&state!=='completed');
-  card.append(node('strong',m.title),node('p',m.description,'mini-muted'),node('span',state==='completed'?'Completata':locked?'In attesa di un indizio':'Disponibile','mini-state'));
-  if(state==='completed'){card.append(button('Rivedi ricompensa',()=>showReward(m.id)));const [title,message]=reward(m.id);const r=node('div',undefined,'mini-reward');r.append(node('strong',title),node('p',message));if(musicalRewards[m.id])r.append(makeStaff(...musicalRewards[m.id]));rewards.append(r);}
-  else if(!locked)card.append(button('Avvia mini missione',()=>m.game==='score'?startScore():startArcade(m.game)));
-  else card.append(node('p',m.game==='score'&&!c.keyboard?'Occorre anche la Tastiera delle Melodie di Vienna.':m.game==='tetris'?'Recuperate prima la scheda del magazzino con Memory.':'Recuperate prima la chiave nel Muro di ghiaccio.','mini-muted'));
+ const active=items.filter(x=>x.state!=='completed'),docs=items.filter(x=>x.state==='completed');
+ section.hidden=active.length===0;archive.hidden=docs.length===0;list.replaceChildren();rewards.replaceChildren();
+ const available=active.filter(x=>x.state==='available'&&(x.mission.game!=='score'||c.keyboard)).length;
+ const count=$('mini-active-count');if(count)count.textContent=available+' '+(available===1?'disponibile':'disponibili');
+ const archiveCount=$('mini-doc-count');if(archiveCount)archiveCount.textContent=docs.length+' '+(docs.length===1?'documento':'documenti');
+ for(const {mission:m,state} of active){
+  const locked=state==='locked'||(m.game==='score'&&!c.keyboard);
+  const card=node('article',undefined,'mini-card '+(locked?'mission-wait':'mission-ready'));
+  const top=node('div',undefined,'mission-card-top'),visual=missionVisuals[m.game]||{icon:'✦',short:m.description};
+  const symbol=node('span',visual.icon,'mission-symbol');symbol.setAttribute('aria-hidden','true');
+  top.append(symbol,node('span',locked?'In attesa':'Disponibile','mini-state'));
+  card.append(top,node('strong',m.title),node('p',visual.short,'mini-muted'));
+  if(!locked)card.append(button('Avvia missione ›',()=>m.game==='score'?startScore():startArcade(m.game)));
+  else {
+   const needs=[];
+   if(m.game==='score'){if(state==='locked')needs.push('Chiave musicale');if(!c.keyboard)needs.push('Tastiera di Vienna');}
+   else if(m.game==='tetris')needs.push('Scheda del magazzino');
+   card.append(node('p',needs.length?'Serve: '+needs.join(' + '):'In attesa di un indizio','mission-requirement'));
+  }
   list.append(card);
  }
- archive.hidden=!rewards.children.length;
- if(session?.mode==='mission'&&!isAvailable(session.id))close();if(session?.mode==='free'&&!canFree(Object.keys(gameMissions).find(k=>gameMissions[k]===session.id)))close();
+ for(const {mission:m} of docs)rewards.append(makeDocument(m));
+ if(session?.mode==='mission'&&!isAvailable(session.id))close();
+ if(session?.mode==='free'&&!canFree(Object.keys(gameMissions).find(k=>gameMissions[k]===session.id)))close();
+ if(session?.mode==='reward'&&!docs.some(x=>x.mission.id===session.id))close();
 }
 window.ElfMiniMissions={sync,close};
+window.addEventListener('storage',e=>{if(e.key?.startsWith('lumi-rudy:new-york-pong:'))updateLabProgress();});
 $('free-bricks-open').onclick=()=>freeMenu('bricks');if($('free-memory-open'))$('free-memory-open').onclick=()=>freeMenu('memory');if($('free-tetris-open'))$('free-tetris-open').onclick=()=>freeMenu('tetris');if($('free-pacman-open'))$('free-pacman-open').onclick=()=>freeMenu('pacman');
 $('mini-preview-time')?.addEventListener('change',()=>{close();window.ElfAgentLab?.close();signature='';sync();});
 $('mini-preview-reset')?.addEventListener('click',resetPreview);
