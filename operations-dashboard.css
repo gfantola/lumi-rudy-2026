@@ -40,3 +40,41 @@
 @container(max-width:340px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-heading{flex-wrap:wrap}.ops-count{white-space:normal}}
 @container(max-width:245px){.mission-grid,.document-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){#mini-section,#agent-lab,#mini-archive{padding:10px}.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v2.26 — three permanent control-room sections */
+#control-menu{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 16px;padding:8px;background:#102c2e;border:1px solid #577b6e;border-radius:14px;box-shadow:0 6px 15px #091c1c55}
+#control-menu .control-tab{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-width:0;width:100%;margin:0;padding:9px 5px;min-height:64px;border:1px solid #47645c;border-radius:10px;background:#193837;color:#f9edcf;font:inherit;text-align:center;touch-action:manipulation}
+#control-menu .control-tab[aria-pressed=true]{background:#305b50;border-color:#d7bd75}
+#control-menu .control-tab strong{font-size:.84rem;line-height:1.2}
+.control-tab svg{width:24px;height:24px;stroke:#e9d296;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#control-menu .control-dot{position:absolute;display:block;top:8px;right:9px;width:10px;min-width:10px;height:10px;padding:0;border:1px solid #ffaaaa;border-radius:50%;background:#ef5252;color:transparent;font-size:0;box-shadow:0 0 0 3px #ef525222;animation:control-pulse 1.4s ease-in-out infinite}
+@keyframes control-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){#control-menu .control-dot{animation:none}}
+.control-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+#control-menu button:focus-visible{outline:2px solid #e8cd85;outline-offset:2px}
+.control-empty{padding:24px;background:#173d3c;border:1px solid #577b6e;border-radius:14px;text-align:center;color:#c5d5c7}
+.control-empty p{margin:8px 0 0;font-size:.88rem}
+#control-lab-pane .lab-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+#control-lab-pane .document-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+#control-lab-pane .lab-tool{padding:12px}
+#control-lab-pane .lab-art{max-width:145px}
+#control-lab-pane .document-card{max-width:360px}
+@media(max-width:480px){#control-menu{gap:5px;padding:5px}#control-menu .control-tab{min-height:57px}#control-menu .control-tab strong{font-size:.79rem}.control-long{display:none}#control-lab-pane .lab-grid,#control-lab-pane .document-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Warehouse document and actual shelf selection */
+.warehouse-document{max-width:680px;margin:14px auto;padding:clamp(12px,3vw,24px);background:#f3edda;color:#254039;border:1px solid #d5c8a6;border-radius:12px}
+.warehouse-document h3{font:700 clamp(20px,3vw,28px) Georgia,serif;margin:5px 0 12px}
+.warehouse-meta{font-size:.68rem;letter-spacing:.13em;font-weight:700;color:#746d58}
+.warehouse-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:680px;margin:12px auto}
+.warehouse-shelf{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border:1px solid #a79870;background:#dfd3b6;color:#254039;border-radius:9px;min-width:0;text-align:center;font:inherit}
+button.warehouse-shelf{background:#234b45;border-color:#78998b;color:#f9edcf;min-height:108px;touch-action:manipulation}
+button.warehouse-shelf:focus-visible{outline:2px solid #e8cd85;outline-offset:2px}
+.warehouse-shelf strong{font-size:.8rem}
+.warehouse-packages{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px 4px 5px;border-bottom:2px solid #92825e;width:min(100%,94px)}
+.warehouse-packages i{height:12px;border-radius:2px;background:#8da896;border:1px solid #8a9b8a}
+.warehouse-packages i:nth-child(3n){background:#bf9869}.warehouse-packages i:nth-child(3n+2){background:#b77870}
+.warehouse-symbol{font-size:1.8rem;line-height:1;color:#547567}.warehouse-symbol.gold{color:#ae791d}
+button.warehouse-shelf .warehouse-symbol{color:#d7dfca}button.warehouse-shelf .warehouse-symbol.gold{color:#f3cf72}
+.warehouse-label{font-size:.7rem;line-height:1.2}
+.warehouse-instruction{font-weight:650;margin:12px 0 5px}.warehouse-note{font-size:.85rem;color:#746d58}
+.warehouse-feedback{color:#efd58d;min-height:1.5em;margin:8px 0}
+@media(max-width:440px){.warehouse-grid{gap:5px}.warehouse-shelf{padding:7px 3px}.warehouse-label{font-size:.65rem}}
