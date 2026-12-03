@@ -13,6 +13,13 @@ export const LEVELS=Object.freeze({
   {name:'Esperti',config:{pairs:15,revealMs:900}},
   {name:'Maestri',config:{pairs:15,revealMs:700}},
   {name:'Leggende',config:{pairs:15,revealMs:550}}
+ ]),
+ tetris:Object.freeze([
+  {name:'Apprendisti',config:{goal:5,interval:850}},
+  {name:'Esploratori',config:{goal:7,interval:720}},
+  {name:'Esperti',config:{goal:9,interval:600}},
+  {name:'Maestri',config:{goal:12,interval:480}},
+  {name:'Leggende',config:{goal:15,interval:360}}
  ])
 });
 export function unlockedLevel(game,progress){
