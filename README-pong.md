@@ -1,9 +1,9 @@
 # Wimbledon Pong – Lumi & Rudy 2026
 
-Versione 3.0 – 2 dicembre 2026. Prototipo autonomo, non ancora pubblicato.
+Versione 3.1 – 3 dicembre 2026. Prototipo autonomo pubblicato per il collaudo, non integrato nella missione ufficiale.
 
 ## Avvio
-Aprire `wimbledon-pong.html` in un browser moderno. Non richiede librerie esterne. Per il collaudo su iPad, servire il file via HTTPS e aprirlo in Safari in orizzontale. La modalità fullscreen dipende dal supporto del browser; in alternativa usare la visualizzazione a tutto schermo disponibile tramite l'aggiunta alla schermata Home, se supportata.
+Aprire `wimbledon-pong-test.html` in un browser moderno. Non richiede librerie esterne. Per il collaudo su iPad, servire il file via HTTPS e aprirlo in Safari in orizzontale. La modalità fullscreen dipende dal supporto del browser; in alternativa usare la visualizzazione a tutto schermo disponibile tramite l'aggiunta alla schermata Home, se supportata.
 
 ## Regole
 Due agenti cooperano: 12, 20, 30 rinvii consecutivi. Un rinvio vale un punto; la perdita della pallina azzera solo il livello corrente. Nessun limite ai tentativi. Pulsanti touch simultanei ai lati; W/S e frecce su/giù su desktop. P o Esc per la pausa (il browser può intercettare Esc in fullscreen).
@@ -26,3 +26,6 @@ Sintassi JavaScript, riferimenti HTML, interfaccia in Chromium con viewport 1024
 
 ## Collaudo online
 La copia `wimbledon-pong-test.html` è collegata solo dal portale genitore. Il salvataggio è locale, con chiave dedicata ai test; nessuna scrittura Firebase. GitHub Pages è pubblico: il collegamento non costituisce autenticazione.
+
+## v3.1 — Campo da tennis
+Collaudo iPad del prototipo 3.0 confermato dal genitore il 3 dicembre. Nuova tracciatura con corridoi del doppio, linee del singolare, linee e quattro rettangoli di servizio, segni centrali di fondo e rete continua. Le posizioni delle righe sono proporzionali alle misure del tennis all’interno del rettangolo Pong; il rapporto d'aspetto del campo virtuale resta quello precedente. Verificato che lo script fuori dalla funzione di disegno sia invariato: stessa fisica, input, livelli e chiave localStorage. Resta il collaudo visivo della 3.1 su iPad.
