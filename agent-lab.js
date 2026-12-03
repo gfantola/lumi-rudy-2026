@@ -4,7 +4,7 @@
  const names=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','Si♭','Si'];
  const white=[0,2,4,5,7,9,11], black=[1,3,6,8,10];
  let ctx,master,dialog,keys,octaveButton,labelButton,recordButton,replayButton,status;
- let octaves=3,showNames=false,allowed=false,bricksAvailable=false,memoryAvailable=false,tetrisAvailable=false,challenge=null,challengeNotes=[],recording=false,recordStart=0,recorded=[],playTimers=[],playing=false;
+ let octaves=3,showNames=false,allowed=false,bricksAvailable=false,memoryAvailable=false,tetrisAvailable=false,pongAvailable=false,challenge=null,challengeNotes=[],recording=false,recordStart=0,recorded=[],playTimers=[],playing=false;
  const voices=new Map(),pointers=new Map(),computer=new Map();
  const $=id=>document.getElementById(id);
  function audio(){
@@ -66,10 +66,11 @@
  function open(){if(!allowed)return;init();if(dialog.open)return;clearChallenge();try{dialog.showModal();}catch{return;}try{audio();}catch{};}
  function openChallenge(spec){if(!allowed||!spec||!Array.isArray(spec.expected)||!spec.expected.length||typeof spec.onComplete!=='function')return false;init();if(dialog.open)return false;clearChallenge();release();stopReplay();stopRecording();challenge=spec;challengeNotes=[];showNames=false;octaves=2;draw();recordButton.hidden=true;replayButton.hidden=true;labelButton.hidden=true;$('free-challenge').hidden=false;$('free-score').append(spec.score.cloneNode(true));status.textContent='Uno legge le note, l’altro le suona. Poi scambiatevi!';drawChallengeStatus();try{dialog.showModal();audio();}catch{if(!dialog.open){clearChallenge();return false;}}return true;}
  function close(){if(dialog?.open)dialog.close();release();stopReplay();stopRecording();clearChallenge();}
- function updateLab(){const section=$('agent-lab');if(section)section.hidden=!(allowed||bricksAvailable||memoryAvailable||tetrisAvailable);const button=$('free-keyboard-open');if(button){button.hidden=!allowed;button.onclick=open;}const bricks=$('free-bricks-open');if(bricks)bricks.hidden=!bricksAvailable;const memory=$('free-memory-open');if(memory)memory.hidden=!memoryAvailable;const tetris=$('free-tetris-open');if(tetris)tetris.hidden=!tetrisAvailable;}
+ function updateLab(){const section=$('agent-lab');if(section)section.hidden=!(allowed||bricksAvailable||memoryAvailable||tetrisAvailable||pongAvailable);const button=$('free-keyboard-open');if(button){button.hidden=!allowed;button.onclick=open;}const bricks=$('free-bricks-open');if(bricks)bricks.hidden=!bricksAvailable;const memory=$('free-memory-open');if(memory)memory.hidden=!memoryAvailable;const tetris=$('free-tetris-open');if(tetris)tetris.hidden=!tetrisAvailable;const pong=$('free-pong-open');if(pong)pong.hidden=!pongAvailable;}
  function sync(unlocked){allowed=Boolean(unlocked);updateLab();if(!allowed)close();}
  function setBricks(value){bricksAvailable=Boolean(value);updateLab();}
  function setMemory(value){memoryAvailable=Boolean(value);updateLab();}
  function setTetris(value){tetrisAvailable=Boolean(value);updateLab();}
- window.ElfAgentLab={sync,close,openChallenge,setBricks,setMemory,setTetris};
+ function setPong(value){pongAvailable=Boolean(value);updateLab();}
+ window.ElfAgentLab={sync,close,openChallenge,setBricks,setMemory,setTetris,setPong};
 })();
