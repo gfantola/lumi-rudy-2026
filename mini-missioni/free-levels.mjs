@@ -1,0 +1,26 @@
+// Shared free-play progression. Official mission completion is independent.
+export const LEVELS=Object.freeze({
+ bricks:Object.freeze([
+  {name:'Apprendisti',config:{rows:4,speedScale:1,paddleW:116}},
+  {name:'Esploratori',config:{rows:5,speedScale:1.10,paddleW:108}},
+  {name:'Esperti',config:{rows:5,speedScale:1.22,paddleW:96}},
+  {name:'Maestri',config:{rows:6,speedScale:1.35,paddleW:86}},
+  {name:'Leggende',config:{rows:6,speedScale:1.50,paddleW:76}}
+ ]),
+ memory:Object.freeze([
+  {name:'Apprendisti',config:{pairs:10,revealMs:1000}},
+  {name:'Esploratori',config:{pairs:12,revealMs:950}},
+  {name:'Esperti',config:{pairs:15,revealMs:900}},
+  {name:'Maestri',config:{pairs:15,revealMs:700}},
+  {name:'Leggende',config:{pairs:15,revealMs:550}}
+ ])
+});
+export function unlockedLevel(game,progress){
+ const max=LEVELS[game]?.length;if(!max)throw Error('Gioco sconosciuto');
+ const n=progress?.[game];return Number.isInteger(n)?Math.max(1,Math.min(max+1,n)):1;
+}
+export function finishLevel(game,level,progress){
+ const current=unlockedLevel(game,progress),max=LEVELS[game].length;
+ if(!Number.isInteger(level)||level<1||level>max||level>current)return {...progress};
+ return {...progress,[game]:Math.min(max+1,Math.max(current,level+1))};
+}
