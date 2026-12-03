@@ -137,7 +137,7 @@ window.ELF_DAYS = {
     "place": "base",
     "title": "Una pista misteriosa",
     "headline": "Un messaggio da molto lontano",
-    "text": "Una nuova trasmissione è arrivata dal Polo Nord. Ci sono lanterne, una mappa e un simbolo che non riconosciamo. Rudy dice che è un biscotto, ma Lumi ha qualche dubbio. Tenete gli occhi aperti!",
+    "text": "Una nuova trasmissione è arrivata dal Polo Nord. Ci sono lanterne, una mappa e un simbolo che non riconosciamo. Rudy dice che è un biscotto, e stavolta ha ragione! Le provviste sono finite in un labirinto. Dopo le 14 vi aspetta una mini missione: uno guidi e l’altro osservi il percorso. Scambiatevi i ruoli quando volete!",
     "emoji": "🏮"
   },
   "19": {
