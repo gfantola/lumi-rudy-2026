@@ -33,7 +33,7 @@
   if(ack&&!secure.hidden){for(const k of tokens()[name]||[])seen.add(k);persist();}
   refresh();
   window.dispatchEvent(new CustomEvent('elf-section-change',{detail:{section:name}}));
-  if(scroll&&!secure.hidden)window.scrollTo({top:Math.max(0,nav.getBoundingClientRect().top+window.scrollY-6),behavior:'instant'});
+  if(scroll&&!secure.hidden)window.scrollTo({top:0,behavior:'auto'});
  }
  function resetPreview(){if(!preview)return;seen.clear();persist();refresh();}
  tabs.forEach(b=>b.addEventListener('click',()=>select(b.dataset.section)));
