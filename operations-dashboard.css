@@ -78,3 +78,19 @@ button.warehouse-shelf .warehouse-symbol{color:#d7dfca}button.warehouse-shelf .w
 .warehouse-instruction{font-weight:650;margin:12px 0 5px}.warehouse-note{font-size:.85rem;color:#746d58}
 .warehouse-feedback{color:#efd58d;min-height:1.5em;margin:8px 0}
 @media(max-width:440px){.warehouse-grid{gap:5px}.warehouse-shelf{padding:7px 3px}.warehouse-label{font-size:.65rem}}
+
+/* v2.27 — dedicated mission room, separate from the Central dashboard */
+#control-menu{grid-template-columns:repeat(4,minmax(0,1fr))}
+#special-section{padding:14px;margin:12px 0 16px;border:1px solid #ffffff25;border-radius:16px;background:#173d3c;color:#f9edcf;container-type:inline-size}
+#special-section h2{margin:4px 0 0;font-size:1.2rem}
+#special-mission-list .mini-card{min-width:0;display:flex;flex-direction:column;gap:7px;padding:12px;border:1px solid #bca16b;border-radius:12px;background:#214843}
+#special-mission-list .mission-done{border-color:#59796b;background:#1d413d}
+#special-mission-list .mini-card p{margin:0;font-size:.8rem}
+#special-mission-list .mini-button{margin-top:auto;min-height:44px;background:#d7bd75;color:#18332d;border-color:#d7bd75;font-weight:650;font-size:.84rem}
+#special-mission-list .mission-done .mini-button{background:#28504a;color:#fff0ca;border-color:#78998b}
+#special-challenge{margin:12px 0 18px;scroll-margin-top:100px}
+.special-challenge-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.daily-mission-link{margin-top:12px;width:100%;min-height:44px}
+#control-mission-pane .mission-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+@media(max-width:480px){#control-menu .control-tab strong{font-size:.72rem}#control-menu .control-tab{padding:7px 2px}#control-mission-pane .mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:330px){#control-mission-pane .mission-grid{grid-template-columns:1fr}}
