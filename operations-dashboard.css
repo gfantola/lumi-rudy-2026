@@ -1,0 +1,42 @@
+/* v2.25 | Compact operational dashboard. Game dialogs retain their own styles. */
+#mini-section,#agent-lab,#mini-archive{padding:14px;margin:12px 0 16px;container-type:inline-size}
+.ops-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px}
+#mini-section .ops-heading h2,#agent-lab .ops-heading h2,#mini-archive .ops-heading h2{margin:4px 0 0;line-height:1.2}
+.ops-count{color:#d7bd75;font-size:.73rem;font-weight:600;white-space:nowrap;align-self:center}
+.mission-grid,.document-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#mini-list .mini-card{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:12px;border:1px solid #59796b;border-radius:12px;background:#1d413d}
+#mini-list .mission-ready{border-color:#bca16b;background:#214843}
+#mini-list .mission-wait{border-color:#47645c;background:#193837}
+.mission-card-top{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.mission-symbol{font-size:1.8rem;line-height:1;color:#c6dbbd}
+.mission-card-top .mini-state{margin:0;font-size:.68rem;letter-spacing:0;text-transform:none;color:#b9e8c8}
+.mission-wait .mission-card-top .mini-state{color:#b8c5ba}
+#mini-list .mini-card strong{font-size:.95rem;line-height:1.3}
+#mini-list .mini-card p{margin:0;line-height:1.4;font-size:.77rem;overflow-wrap:anywhere}
+#mini-list .mini-button{margin-top:auto;background:#d7bd75;color:#18332d;border-color:#d7bd75;font-weight:650;font-size:.79rem;line-height:1.2;padding:8px;min-height:44px}
+#mini-list .mission-requirement{margin-top:auto!important;border-top:1px solid #ffffff20;padding-top:8px;color:#c1c9be}
+.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#agent-lab .lab-tool{min-width:0;min-height:0;margin:0;padding:8px;display:flex;flex-direction:column;gap:4px;text-align:center;align-items:center;justify-content:flex-start;background:#1a3e3a;border:1px solid #517568;border-radius:12px}
+#agent-lab .lab-tool strong{font-size:.84rem;line-height:1.25;overflow-wrap:anywhere}
+#agent-lab .lab-tool small{font-size:.69rem;color:#c0d5c3}
+.lab-art{display:block;width:100%;aspect-ratio:120/84;max-width:145px}
+.lab-art svg{display:block;width:100%;height:100%}
+.lab-dots{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:auto;padding:5px 0 2px}
+.lab-dot{width:7px;height:7px;border-radius:50%;background:#4d6b60}
+.lab-dot.done{background:#d7bd75}
+.lab-open{color:#d7bd75;font-size:.75rem;margin-top:auto;padding-top:3px}
+.document-grid .document-card{min-width:0;display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:left;background:#f3edda;color:#254039;border:1px solid #d5c8a6;border-radius:10px;padding:10px;font:inherit;overflow:hidden}
+.document-meta{color:#746d58;font-size:.61rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.document-card strong{font-size:.85rem;line-height:1.25;overflow-wrap:anywhere}
+.document-action{font-size:.72rem;color:#746d58;margin-top:auto}
+.document-illustration,.document-card>.mini-staff{width:100%;aspect-ratio:2.1/1;min-height:0;display:flex;align-items:center;justify-content:center;background:#fffbef;border:1px solid #d9cdb1;border-radius:5px;object-fit:contain}
+.document-card>.mini-staff{height:auto;max-height:110px}
+.document-key{color:#536b59;font:700 clamp(.85rem,2vw,1.3rem) Georgia,serif;letter-spacing:.08em}
+.document-sheet{display:grid;place-items:center;width:40%;height:78%;border:1px solid #ac9c73;border-radius:3px;color:#a88336;background:repeating-linear-gradient(#e9dfc5 0 10px,#c7b995 10px 11px);font-size:1.7rem;text-shadow:0 1px 3px #fff}
+.document-envelope{font-size:2.6rem;line-height:1;color:#857451}
+#mini-game-body>.mini-staff{max-width:650px;margin:12px auto}
+#mini-list button:focus-visible,#agent-lab button:focus-visible,.document-card:focus-visible{outline:2px solid #e8cd85;outline-offset:3px}
+@media(hover:hover){#mini-list .mini-button:hover,#agent-lab .lab-tool:hover{filter:brightness(1.13)}.document-card:hover{background:#fff8e4}}
+@container(max-width:340px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-heading{flex-wrap:wrap}.ops-count{white-space:normal}}
+@container(max-width:245px){.mission-grid,.document-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){#mini-section,#agent-lab,#mini-archive{padding:10px}.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
