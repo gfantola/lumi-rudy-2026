@@ -1,27 +1,30 @@
-// Three-section navigation. Seen markers are local, separate for preview and real.
+// Four-section navigation. Seen markers are local, separate for preview and real.
 (()=>{
  const $=id=>document.getElementById(id),secure=$('secure'),nav=$('control-menu');
  if(!secure||!nav)return;
  const preview=new URLSearchParams(location.search).has('anteprima'),storage='elf-control-seen-v1:'+(preview?'preview':'real');
- const panes={posta:$('control-mail'),missioni:$('control-mission-pane'),laboratorio:$('control-lab-pane')};
- const tabs=[...nav.querySelectorAll('[data-section]')];let current='missioni',seen=new Set(),wasActive=false;
+ const panes={centrale:$('control-home-pane'),posta:$('control-mail'),missioni:$('control-mission-pane'),laboratorio:$('control-lab-pane')};
+ const tabs=[...nav.querySelectorAll('[data-section]')];let current='centrale',seen=new Set(),wasActive=false;
  try{const data=JSON.parse(localStorage.getItem(storage)||'[]');if(Array.isArray(data))seen=new Set(data.filter(x=>typeof x==='string'));}catch{}
  function persist(){try{localStorage.setItem(storage,JSON.stringify([...seen]));}catch{}}
  function tokens(){
-  const c=window.ElfMiniContext?.(),mission=[],lab=[];
-  if(!c?.active||secure.hidden)return {missioni:mission,laboratorio:lab};
-  for(let day=1;day<=Math.min(24,c.day);day++)mission.push('day:'+day);
+  const c=window.ElfMiniContext?.(),home=[],mission=[],lab=[];
+  if(!c?.active||secure.hidden)return {centrale:home,missioni:mission,laboratorio:lab};
+  for(let day=1;day<=Math.min(24,c.day);day++)home.push('day:'+day);
   for(const item of $('mini-list').querySelectorAll('[data-mission-id][data-available="true"]'))mission.push('mission:'+item.dataset.missionId);
+  for(const item of $('special-mission-list').querySelectorAll('[data-special-id][data-available="true"]'))mission.push('special:'+item.dataset.specialId);
   for(const item of $('lab-grid').querySelectorAll('.lab-tool:not([hidden])'))lab.push('tool:'+item.id);
   for(const item of $('mini-rewards').querySelectorAll('[data-document-id]'))lab.push('document:'+item.dataset.documentId);
-  return {missioni:mission,laboratorio:lab};
+  return {centrale:home,missioni:mission,laboratorio:lab};
  }
  function dot(id,button,news,label){const d=$(id),b=$(button);if(d)d.hidden=!news;if(b)b.setAttribute('aria-label',label+(news?', novità da consultare':''));}
  function refresh(){
-  if(secure.hidden){if(wasActive){wasActive=false;select('missioni',false,false);}return;}
+  if(secure.hidden){if(wasActive){wasActive=false;select('centrale',false,false);}return;}
   wasActive=true;const t=tokens();
+  dot('home-dot','control-home',t.centrale.some(k=>!seen.has(k)),'Centrale');
   dot('mission-dot','control-missions',t.missioni.some(k=>!seen.has(k)),'Missioni');
   dot('lab-dot','control-lab',t.laboratorio.some(k=>!seen.has(k)),'Laboratorio agenti');
+  $('missions-empty').hidden=!($('special-section').hidden&&$('mini-section').hidden);
   $('lab-empty').hidden=!( $('agent-lab').hidden&&$('mini-archive').hidden );
  }
  function select(name,ack=true,scroll=true){
@@ -39,9 +42,9 @@
  tabs.forEach(b=>b.addEventListener('click',()=>select(b.dataset.section)));
  const mo=new MutationObserver(refresh);
  mo.observe(secure,{attributes:true,attributeFilter:['hidden']});
- for(const id of ['mini-list','mini-rewards','calendar'])mo.observe($(id),{childList:true});
- for(const id of ['lab-grid','agent-lab','mini-archive'])mo.observe($(id),{attributes:true,attributeFilter:['hidden'],subtree:id==='lab-grid'});
+ for(const id of ['mini-list','mini-rewards','calendar','special-mission-list'])mo.observe($(id),{childList:true});
+ for(const id of ['lab-grid','agent-lab','mini-archive','mini-section','special-section'])mo.observe($(id),{attributes:true,attributeFilter:['hidden'],subtree:id==='lab-grid'});
  window.ElfNavigation={select,refresh,resetPreview,get current(){return current}};
  window.addEventListener('elf-mini-context',refresh);
- select('missioni',false,false);refresh();
+ select('centrale',false,false);refresh();
 })();
