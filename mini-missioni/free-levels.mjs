@@ -20,6 +20,13 @@ export const LEVELS=Object.freeze({
   {name:'Esperti',config:{goal:9,interval:600}},
   {name:'Maestri',config:{goal:12,interval:480}},
   {name:'Leggende',config:{goal:15,interval:360}}
+ ]),
+ pacman:Object.freeze([
+  {name:'Apprendisti',config:{snowCount:1,playerMs:180,snowEvery:4}},
+  {name:'Esploratori',config:{snowCount:2,playerMs:170,snowEvery:3}},
+  {name:'Esperti',config:{snowCount:2,playerMs:150,snowEvery:2}},
+  {name:'Maestri',config:{snowCount:3,playerMs:135,snowEvery:2}},
+  {name:'Leggende',config:{snowCount:4,playerMs:120,snowEvery:2}}
  ])
 });
 export function unlockedLevel(game,progress){
