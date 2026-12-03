@@ -1,6 +1,6 @@
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
-Versione della centrale: **2.19**. Portale genitore: **2.18**. Progetto familiare, statico e senza backend proprietario.
+Versione della centrale: **2.20**. Portale genitore: **2.20**. Progetto familiare, statico e senza backend proprietario.
 
 ## Architettura
 
@@ -195,3 +195,15 @@ Dopo la soluzione effettiva dello spartito di Vienna (dal 4 dicembre), la squadr
 
 ### Linea narrativa concordata
 Due agenti, due codici personali complementari, un unico Centro di Controllo, progressi e archivio condivisi. La morale si scopre mediante ruoli complementari e aiuto reciproco, non tramite classifiche o documenti personali. Vienna: ascoltarsi; Pong: coordinarsi; enigmi: fidarsi; malattia degli elfi: prendersi cura; Betlemme: donare. Il significato dei codici va lasciato emergere gradualmente, senza rivelarlo oggi. Le mini missioni possono sbloccare strumenti, documenti o indizi; non tutte devono restituire frammenti dello spartito. Nessuna violenza. Date successive da concordare e premi reali da conservare privatamente, non nel repository pubblico.
+
+
+## v2.20 — Prima concatenazione ufficiale
+La struttura definitiva distingue tesori, strumenti, mini missioni e archivio comune. Il pianoforte di Vienna del 4 dicembre resta quello a una ottava, invariato. Il suo completamento sblocca la Tastiera delle Melodie.
+- 5 dicembre ore 14:00 (Roma): Muro di ghiaccio, modulo Bricks esistente (32 blocchi, rilanci illimitati, alternanza suggerita dei giocatori). Dopo il completamento: chiave musicale nell'Archivio indizi e Bricks in modalità libera nel Laboratorio. Nessuna alterazione ai tre tesori.
+- 7 dicembre ore 14:00 (Roma): Il mistero del maestro Rudy. Richiede la chiave e la tastiera già conquistata a Vienna. Quattro frammenti di due battute da ordinare toccandoli; otto battute della melodia tradizionale di pubblico dominio, 25 note. Si utilizza la stessa tastiera del Laboratorio in modalità missione, con le note stampate sul pentagramma ma nomi dei tasti disattivati. La verifica riguarda l'ordine delle altezze, non il tempo di esecuzione. Premio: messaggio decifrato sulla collaborazione. Aggiornato il messaggio quotidiano del 7.
+- Le mini missioni restano recuperabili nei giorni successivi. Non condizionano le comunicazioni del calendario né il recupero dei tre tesori.
+- `mini-missioni/official.mjs`, `official.css`: controller delle attività, archivio e collegamento al registro comune dei giochi. `agent-lab.js`: modalità libera/missione, stesso strumento.
+- Area Genitore: simulazione di data e ora, default 14:00. Azzeramento delle sole mini missioni di anteprima dal pannello di anteprima nella centrale. Il progresso di Vienna si prova separatamente. La modalità prova non usa la posta reale.
+- Persistenza attuale: localStorage condiviso tra i due agenti sul medesimo dispositivo, chiave `elf-mini-missions-v1:real`; anteprima `elf-mini-missions-v1:preview`. Non ancora sincronizzato fra dispositivi con Firebase. Nessuna nuova regola Firebase o modifica alla posta. Chiavi musicali e soluzioni nel codice pubblico sono occultate nell'interfaccia, non protette da autorizzazioni server; non usare questo meccanismo per segreti reali. Eventuale migrazione a Firestore privato prima di pubblicare indizi riservati.
+- Controlli svolti: compilazione sintattica dei sette file JavaScript coinvolti, nove verifiche logiche su orari, prerequisiti, recuperabilità, struttura musicale e tessitura. Restano da verificare pubblicazione Pages, browser e touch/audio su iPad.
+- Prossimo incremento: collaudo del percorso 4→5→7, poi Memory del 9 e successiva evoluzione della gestione dei progressi.
