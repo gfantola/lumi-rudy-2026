@@ -1,6 +1,6 @@
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
-Versione della centrale: **2.15**. Portale genitore: **2.17**. Progetto familiare, statico e senza backend proprietario.
+Versione della centrale: **2.15**. Portale genitore: **2.18**. Progetto familiare, statico e senza backend proprietario.
 
 ## Architettura
 
@@ -181,3 +181,6 @@ Non collegare i moduli alla centrale prima dell'integrazione e del collaudo. È 
 Percorso musicale: Bricks, Memory, Pac-Man e Tetris possono consegnare frammenti numerati della chiave di riordinamento delle battute. Le ricompense e la sequenza finale saranno dati privati, non file pubblici. Percorso avventure: immagini, puzzle, indizi geografici e messaggi. Non tutte le missioni devono essere concatenate; non bloccare le comunicazioni quotidiane e le tre missioni speciali se manca una mini missione. Nessuna sparatoria o combattimento; Space Invaders escluso. Difficoltà progressiva, recupero senza penalità definitive, collaborazione tra agenti. Pac-Man e Tetris restano da sviluppare.
 
 Integrazione ufficiale con Firebase e gestione genitore ancora da implementare. Il laboratorio non costituisce un controllo di sicurezza.
+
+## v2.18 — Wimbledon Pong 3.1
+Aggiornato solo il campo grafico del prototipo test, con corridoi del doppio, rete e rettangoli di servizio. Il link dell'Area Genitore usa il nuovo parametro anti-cache. Nessuna modifica alla centrale ufficiale, alla posta, alle missioni, a Firebase, alle regole o ai progressi locali di Pong. Il genitore ha confermato la giocabilità della 3.0 su iPad; la nuova grafica resta da verificare visivamente sul dispositivo.
