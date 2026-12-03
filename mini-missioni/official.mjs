@@ -12,6 +12,8 @@ const catalog=buildCatalog([
 ]);
 const registry=createGameRegistry();registry.register('bricks',mountBricks);registry.register('memory',mountMemory);registry.register('tetris',mountTetris);
 const KEY_ORDER=['C','A','D','B'];
+// Original two-bar phrase, reserved for the longer final score.
+const FINAL_FRAGMENT_OMEGA=[[[60,1],[64,1],[67,1],[65,1]],[[64,1],[62,1],[60,2]]];
 // Public-domain melody (Jingle Bells), first eight bars of the refrain.
 // Each card holds two bars; rhythm is printed, validation checks pitch order only.
 const cards={
@@ -41,6 +43,7 @@ function reward(id){if(id==='muro-ghiaccio')return ['Chiave musicale','C → A �
 function showReward(id){
  const [title,message]=reward(id);if(!open(title,'Indizio conservato nell’archivio condiviso.'))return;session={id,mode:'reward'};
  body.append(node('div',message,'mini-reward-big'),node('p',id==='muro-ghiaccio'?'Non sappiamo ancora a cosa serva. Conservate la chiave!':id==='archivio-polo'?'La vostra memoria di squadra ha salvato l’archivio! Conservate questa scheda.':id==='magazzino-regali'?'Sullo scaffale dorato avete trovato un documento musicale. Grazie per aver aiutato gli elfi a rimettere ordine!':'Una nuova trasmissione è stata decifrata grazie alla vostra collaborazione.'));
+ if(id==='magazzino-regali')body.append(makeStaff('Ω',FINAL_FRAGMENT_OMEGA));
  body.append(button('Torna alla centrale',close));
 }
 function complete(id){if(!isAvailable(id))return;completed.add(id);persist();signature='';sync();showReward(id);}
@@ -124,7 +127,7 @@ function sync(){
  for(const {mission:m,state} of items){
   const card=node('article',undefined,'mini-card');const locked=state==='locked'||(m.game==='score'&&!c.keyboard&&state!=='completed');
   card.append(node('strong',m.title),node('p',m.description,'mini-muted'),node('span',state==='completed'?'Completata':locked?'In attesa di un indizio':'Disponibile','mini-state'));
-  if(state==='completed'){card.append(button('Rivedi ricompensa',()=>showReward(m.id)));const [title,message]=reward(m.id);const r=node('div',undefined,'mini-reward');r.append(node('strong',title),node('p',message));rewards.append(r);}
+  if(state==='completed'){card.append(button('Rivedi ricompensa',()=>showReward(m.id)));const [title,message]=reward(m.id);const r=node('div',undefined,'mini-reward');r.append(node('strong',title),node('p',message));if(m.id==='magazzino-regali')r.append(makeStaff('Ω',FINAL_FRAGMENT_OMEGA));rewards.append(r);}
   else if(!locked)card.append(button('Avvia mini missione',()=>m.game==='score'?startScore():startArcade(m.game)));
   else card.append(node('p',m.game==='score'&&!c.keyboard?'Occorre anche la Tastiera delle Melodie di Vienna.':m.game==='tetris'?'Recuperate prima la scheda del magazzino con Memory.':'Recuperate prima la chiave nel Muro di ghiaccio.','mini-muted'));
   list.append(card);
