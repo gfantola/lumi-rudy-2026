@@ -1,6 +1,6 @@
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
-Versione della centrale: **2.20**. Portale genitore: **2.20**. Progetto familiare, statico e senza backend proprietario.
+Versione della centrale: **2.21**. Portale genitore: **2.21**. Progetto familiare, statico e senza backend proprietario.
 
 ## Architettura
 
@@ -207,3 +207,10 @@ La struttura definitiva distingue tesori, strumenti, mini missioni e archivio co
 - Persistenza attuale: localStorage condiviso tra i due agenti sul medesimo dispositivo, chiave `elf-mini-missions-v1:real`; anteprima `elf-mini-missions-v1:preview`. Non ancora sincronizzato fra dispositivi con Firebase. Nessuna nuova regola Firebase o modifica alla posta. Chiavi musicali e soluzioni nel codice pubblico sono occultate nell'interfaccia, non protette da autorizzazioni server; non usare questo meccanismo per segreti reali. Eventuale migrazione a Firestore privato prima di pubblicare indizi riservati.
 - Controlli svolti: compilazione sintattica dei sette file JavaScript coinvolti, nove verifiche logiche su orari, prerequisiti, recuperabilità, struttura musicale e tessitura. Restano da verificare pubblicazione Pages, browser e touch/audio su iPad.
 - Prossimo incremento: collaudo del percorso 4→5→7, poi Memory del 9 e successiva evoluzione della gestione dei progressi.
+
+## v2.21 — Memory e progressione del gioco libero
+- 9 dicembre, ore 14:00 Roma: Memory con 20 carte (10 coppie), simboli natalizi e indicatore del turno alternato M/C. Premio condiviso: scheda del magazzino con indizio dello scaffale della stella dorata, da utilizzare in una futura missione Tetris. Il Memory si sblocca nel Laboratorio dopo il completamento della missione. Non richiede Bricks o Vienna.
+- Modalità libera: cinque livelli per Bricks e Memory. Bricks passa da 32 a 48 blocchi, velocità 1–1,50 e racchetta 116–76 unità; Memory 20, 24, 30 carte e tempo di visione delle coppie errate da 1000 a 550 ms. Livelli sbloccati in sequenza, rigiocabili. Nessuna classifica personale né limite definitivo di tentativi. I progressi si salvano separatamente da quelli narrativi, in localStorage (elf-free-levels-v1:real / preview). La missione Bricks del 5 e lo spartito del 7 mantengono le regole precedenti. L'azzeramento delle mini missioni di anteprima azzera anche i livelli di prova.
+- free-levels.mjs contiene configurazione e transizioni riutilizzabili per i futuri arcade. Tetris e Pac-Man non ancora implementati. Memory usa simboli provvisori, non fotografie personalizzate.
+- Finale musicale (proposta progettuale, non implementato): 16 battute, otto frammenti di due battute; alcuni guadagnati nelle mini missioni, alcuni bonus in gioco libero, altri regalati dagli elfi. Il 23/24 gli eventuali frammenti mancanti vengono consegnati, senza penalizzare i bambini. Risoluzione a sezioni per rendere l'esecuzione più accessibile; nessuna modifica allo spartito del 7. Melodia, date precise, distribuzione dei frammenti e modalità finale da consolidare.
+- Test: sei verifiche della progressione libera, sintassi dei moduli; collaudo browser/iPad e pubblicazione Pages da verificare. Nessun aggiornamento Firebase.
