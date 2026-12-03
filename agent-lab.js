@@ -4,7 +4,7 @@
  const names=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','Si♭','Si'];
  const white=[0,2,4,5,7,9,11], black=[1,3,6,8,10];
  let ctx,master,dialog,keys,octaveButton,labelButton,recordButton,replayButton,status;
- let octaves=3,showNames=false,allowed=false,recording=false,recordStart=0,recorded=[],playTimers=[],playing=false;
+ let octaves=3,showNames=false,allowed=false,bricksAvailable=false,challenge=null,challengeNotes=[],recording=false,recordStart=0,recorded=[],playTimers=[],playing=false;
  const voices=new Map(),pointers=new Map(),computer=new Map();
  const $=id=>document.getElementById(id);
  function audio(){
@@ -19,7 +19,7 @@
    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.17,t+.016);g.gain.exponentialRampToValueAtTime(.045,t+.45);
    o.connect(g);h.connect(hg);hg.connect(g);g.connect(master);o.start();h.start();
    const event=save&&recording&&recorded.length<500?{midi,start:performance.now()-recordStart,duration:0}:null;if(event)recorded.push(event);
-   voices.set(id,{midi,g,o,h,hg,event});highlight(midi);
+   voices.set(id,{midi,g,o,h,hg,event});highlight(midi);if(save&&challenge&&challengeNotes.length<challenge.expected.length){challengeNotes.push(midi);drawChallengeStatus();}
   }catch{if(status)status.textContent='Audio non disponibile su questo dispositivo.';}
  }
  function noteOff(id,save=true){
@@ -31,6 +31,8 @@
  function release(){for(const id of [...voices.keys()])noteOff(id);pointers.clear();computer.clear();}
  function stopReplay(){playTimers.forEach(clearTimeout);playTimers=[];playing=false;for(const id of [...voices.keys()])if(String(id).startsWith('replay-'))noteOff(id,false);if(replayButton)replayButton.textContent='Riascolta';}
  function stopRecording(){if(!recording)return;recording=false;for(const v of voices.values())if(v.event&&v.event.duration===0)v.event.duration=Math.max(50,performance.now()-recordStart-v.event.start);recordButton.textContent='Registra';replayButton.disabled=!recorded.length;status.textContent=recorded.length?'Registrazione pronta.':'Nessuna nota registrata.';}
+ function drawChallengeStatus(){if(!challenge)return;$('free-challenge-count').textContent='Note inserite: '+challengeNotes.length+' / '+challenge.expected.length;$('free-verify').disabled=challengeNotes.length!==challenge.expected.length;}
+ function clearChallenge(){challenge=null;challengeNotes=[];if(!$('free-challenge'))return;$('free-challenge').hidden=true;$('free-score').replaceChildren();recordButton.hidden=false;replayButton.hidden=false;labelButton.hidden=false;status.textContent='Modalità libera · nessuna missione in corso';}
  function setOctaves(n){release();stopReplay();stopRecording();octaves=n;draw();}
  function draw(){
   if(!keys)return;keys.replaceChildren();const count=octaves*7+1,first=48;keys.style.setProperty('--white-count',count);
@@ -42,10 +44,11 @@
  function init(){
   if(dialog)return;
   dialog=document.createElement('dialog');dialog.id='free-keyboard-dialog';dialog.setAttribute('aria-labelledby','free-keyboard-title');
-  dialog.innerHTML='<div class="free-top"><div><div class="eyebrow">Laboratorio degli agenti</div><h2 id="free-keyboard-title">Tastiera delle Melodie</h2></div><button type="button" class="free-control" id="free-close">Chiudi ✕</button></div><p class="free-hint">Suonate insieme: uno può accompagnare l’altro. Su iPad, ruotate lo schermo in orizzontale.</p><div class="free-tools"><button type="button" class="free-control" id="free-octaves">3 ottave</button><button type="button" class="free-control" id="free-labels" aria-pressed="false">Note: no</button><button type="button" class="free-control" id="free-record">Registra</button><button type="button" class="free-control" id="free-replay" disabled>Riascolta</button></div><div class="free-keyboard" id="free-keys" aria-label="Tastiera musicale a più ottave"></div><p class="free-hint" id="free-status" role="status">Modalità libera · nessuna missione in corso</p>';
+  dialog.innerHTML='<div class="free-top"><div><div class="eyebrow">Laboratorio degli agenti</div><h2 id="free-keyboard-title">Tastiera delle Melodie</h2></div><button type="button" class="free-control" id="free-close">Chiudi ✕</button></div><p class="free-hint">Suonate insieme: uno può accompagnare l’altro. Su iPad, ruotate lo schermo in orizzontale.</p><div class="free-tools"><button type="button" class="free-control" id="free-octaves">3 ottave</button><button type="button" class="free-control" id="free-labels" aria-pressed="false">Note: no</button><button type="button" class="free-control" id="free-record">Registra</button><button type="button" class="free-control" id="free-replay" disabled>Riascolta</button></div><section id="free-challenge" hidden><div id="free-score"></div><div class="free-tools"><span id="free-challenge-count" role="status"></span><button type="button" class="free-control" id="free-undo">Cancella ultima</button><button type="button" class="free-control" id="free-clear">Ricomincia</button><button type="button" class="free-control" id="free-verify" disabled>Verifica</button></div></section><div class="free-keyboard" id="free-keys" aria-label="Tastiera musicale a più ottave"></div><p class="free-hint" id="free-status" role="status">Modalità libera · nessuna missione in corso</p>';
   document.body.append(dialog);keys=$('free-keys');octaveButton=$('free-octaves');labelButton=$('free-labels');recordButton=$('free-record');replayButton=$('free-replay');status=$('free-status');draw();
   $('free-close').onclick=close;
-  dialog.addEventListener('close',()=>{release();stopReplay();stopRecording();});
+  dialog.addEventListener('close',()=>{release();stopReplay();stopRecording();clearChallenge();});
+  $('free-undo').onclick=()=>{challengeNotes.pop();drawChallengeStatus();};$('free-clear').onclick=()=>{challengeNotes=[];drawChallengeStatus();};$('free-verify').onclick=()=>{if(!challenge||challengeNotes.length!==challenge.expected.length)return;if(challengeNotes.every((n,i)=>n===challenge.expected[i])){const done=challenge.onComplete;close();done();}else{status.textContent='La melodia non è ancora corretta. Controllate lo spartito insieme e riprovate!';challengeNotes=[];drawChallengeStatus();}};
   octaveButton.onclick=()=>setOctaves(octaves===3?2:3);
   labelButton.onclick=()=>{showNames=!showNames;keys.classList.toggle('with-labels',showNames);labelButton.setAttribute('aria-pressed',String(showNames));labelButton.textContent=showNames?'Note: sì':'Note: no';};
   recordButton.onclick=()=>{if(recording){stopRecording();return;}stopReplay();release();recorded=[];recordStart=performance.now();recording=true;recordButton.textContent='Ferma';replayButton.disabled=true;status.textContent='Registrazione in corso…';};
@@ -60,8 +63,11 @@
   window.addEventListener('keyup',e=>{if(computer.has(e.key)){noteOff('k'+e.key);computer.delete(e.key);}});
   window.addEventListener('blur',release);document.addEventListener('visibilitychange',()=>{if(document.hidden){release();stopReplay();stopRecording();}});
  }
- function open(){if(!allowed)return;init();if(dialog.open)return;try{dialog.showModal();}catch{return;}try{audio();}catch{};}
- function close(){if(dialog?.open)dialog.close();release();stopReplay();stopRecording();}
- function sync(unlocked){allowed=Boolean(unlocked);const section=$('agent-lab');if(section)section.hidden=!allowed;if(!allowed)close();const button=$('free-keyboard-open');if(button)button.onclick=open;}
- window.ElfAgentLab={sync,close};
+ function open(){if(!allowed)return;init();if(dialog.open)return;clearChallenge();try{dialog.showModal();}catch{return;}try{audio();}catch{};}
+ function openChallenge(spec){if(!allowed||!spec||!Array.isArray(spec.expected)||!spec.expected.length||typeof spec.onComplete!=='function')return false;init();if(dialog.open)return false;clearChallenge();release();stopReplay();stopRecording();challenge=spec;challengeNotes=[];showNames=false;octaves=2;draw();recordButton.hidden=true;replayButton.hidden=true;labelButton.hidden=true;$('free-challenge').hidden=false;$('free-score').append(spec.score.cloneNode(true));status.textContent='Uno legge le note, l’altro le suona. Poi scambiatevi!';drawChallengeStatus();try{dialog.showModal();audio();}catch{if(!dialog.open){clearChallenge();return false;}}return true;}
+ function close(){if(dialog?.open)dialog.close();release();stopReplay();stopRecording();clearChallenge();}
+ function updateLab(){const section=$('agent-lab');if(section)section.hidden=!(allowed||bricksAvailable);const button=$('free-keyboard-open');if(button){button.hidden=!allowed;button.onclick=open;}const bricks=$('free-bricks-open');if(bricks)bricks.hidden=!bricksAvailable;}
+ function sync(unlocked){allowed=Boolean(unlocked);updateLab();if(!allowed)close();}
+ function setBricks(value){bricksAvailable=Boolean(value);updateLab();}
+ window.ElfAgentLab={sync,close,openChallenge,setBricks};
 })();
