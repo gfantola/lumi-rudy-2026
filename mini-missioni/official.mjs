@@ -1,19 +1,23 @@
 import {buildCatalog,missionState,visibleMissions,createGameRegistry} from './engine.mjs?v=220';
 import {mountBricks} from './bricks.mjs?v=221';
 import {mountMemory} from './memory.mjs?v=221';
-import {LEVELS,unlockedLevel,finishLevel} from './free-levels.mjs?v=222';
+import {LEVELS,unlockedLevel,finishLevel} from './free-levels.mjs?v=224';
+import {mountPacman} from './pacman.mjs?v=224';
 import {mountTetris} from './tetris.mjs?v=222';
 
 const catalog=buildCatalog([
  {id:'muro-ghiaccio',game:'bricks',title:'Muro di ghiaccio',description:'Una trasmissione è rimasta congelata. Liberate tutti i blocchi e custodite ciò che troverete.',unlockAt:'2026-12-05T14:00+01:00',enabled:true},
  {id:'spartito-rudy',game:'score',title:'Il mistero del maestro Rudy',description:'Ricostruite lo spartito con la chiave recuperata e suonatelo insieme.',unlockAt:'2026-12-07T14:00+01:00',enabled:true,requires:['muro-ghiaccio']},
  {id:'archivio-polo',game:'memory',title:'L’archivio del Polo Nord',description:'Rudy ha mescolato le schede del magazzino. Ritrovate tutte le coppie, alternandovi a ogni turno: ricordare insieme è più facile!',unlockAt:'2026-12-09T14:00+01:00',enabled:true},
- {id:'magazzino-regali',game:'tetris',title:'Il magazzino di Babbo Natale',description:'La scheda recuperata indica lo scaffale con la stella dorata. Sistemate cinque file complete di regali, collaborando ai comandi.',unlockAt:'2026-12-12T14:00+01:00',enabled:true,requires:['archivio-polo']}
+ {id:'magazzino-regali',game:'tetris',title:'Il magazzino di Babbo Natale',description:'La scheda recuperata indica lo scaffale con la stella dorata. Sistemate cinque file complete di regali, collaborando ai comandi.',unlockAt:'2026-12-12T14:00+01:00',enabled:true,requires:['archivio-polo']},
+ {id:'labirinto-biscotti',game:'pacman',title:'Il labirinto dei biscotti',description:'Rudy ha sparpagliato le provviste nel labirinto delle lanterne. Raccogliete biscotti e stelle, evitando i pupazzi di neve e aiutandovi lungo il percorso.',unlockAt:'2026-12-18T14:00+01:00',enabled:true}
 ]);
-const registry=createGameRegistry();registry.register('bricks',mountBricks);registry.register('memory',mountMemory);registry.register('tetris',mountTetris);
+const registry=createGameRegistry();registry.register('bricks',mountBricks);registry.register('memory',mountMemory);registry.register('tetris',mountTetris);registry.register('pacman',mountPacman);
 const KEY_ORDER=['C','A','D','B'];
 // Original two-bar phrase, reserved for the longer final score.
 const FINAL_FRAGMENT_OMEGA=[[[60,1],[64,1],[67,1],[65,1]],[[64,1],[62,1],[60,2]]];
+const FINAL_FRAGMENT_DELTA=[[[64,1],[65,1],[67,2]],[[65,1],[64,1],[62,2]]];
+const musicalRewards={'magazzino-regali':['Ω',FINAL_FRAGMENT_OMEGA],'labirinto-biscotti':['Δ',FINAL_FRAGMENT_DELTA]};
 // Public-domain melody (Jingle Bells), first eight bars of the refrain.
 // Each card holds two bars; rhythm is printed, validation checks pitch order only.
 const cards={
@@ -39,17 +43,17 @@ function isAvailable(id){const c=context(),m=catalog.find(m=>m.id===id);return c
 function setup(){if(dialog)return;dialog=node('dialog');dialog.id='mini-dialog';dialog.setAttribute('aria-labelledby','mini-dialog-title');const header=node('div',undefined,'mini-dialog-head');const group=node('div');group.append(node('div','Centro di Controllo','eyebrow'));headline=node('h2','');headline.id='mini-dialog-title';group.append(headline);closeButton=button('Chiudi ✕',close);header.append(group,closeButton);subhead=node('p','','mini-muted');body=node('div');body.id='mini-game-body';dialog.append(header,subhead,body);document.body.append(dialog);dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('close',()=>{if(!dialog.open&&cleanup){cleanup();cleanup=null;}});}
 function close(){if(cleanup){cleanup();cleanup=null;}session=null;if(dialog?.open)dialog.close();body?.replaceChildren();}
 function open(title,subtitle){setup();close();headline.textContent=title;subhead.textContent=subtitle;try{dialog.showModal();return true;}catch{return false;}}
-function reward(id){if(id==='muro-ghiaccio')return ['Chiave musicale','C → A → D → B'];if(id==='archivio-polo')return ['Scheda del magazzino','⭐ Cercate lo scaffale con la stella dorata: vi aspetta una sorpresa da sistemare.'];if(id==='magazzino-regali')return ['Frammento musicale Ω','Due battute di uno spartito ancora sconosciuto. Conservate questo documento: servirà più avanti.'];return ['Messaggio decifrato','Due mani possono suonare; due agenti che si ascoltano fanno musica insieme.'];}
+function reward(id){if(id==='muro-ghiaccio')return ['Chiave musicale','C → A → D → B'];if(id==='archivio-polo')return ['Scheda del magazzino','⭐ Cercate lo scaffale con la stella dorata: vi aspetta una sorpresa da sistemare.'];if(id==='magazzino-regali')return ['Frammento musicale Ω','Due battute di uno spartito ancora sconosciuto. Conservate questo documento: servirà più avanti.'];if(id==='labirinto-biscotti')return ['Frammento musicale Δ','Un altro documento musicale: due battute recuperate nel labirinto. Conservatele insieme alle altre.'];return ['Messaggio decifrato','Due mani possono suonare; due agenti che si ascoltano fanno musica insieme.'];}
 function showReward(id){
  const [title,message]=reward(id);if(!open(title,'Indizio conservato nell’archivio condiviso.'))return;session={id,mode:'reward'};
- body.append(node('div',message,'mini-reward-big'),node('p',id==='muro-ghiaccio'?'Non sappiamo ancora a cosa serva. Conservate la chiave!':id==='archivio-polo'?'La vostra memoria di squadra ha salvato l’archivio! Conservate questa scheda.':id==='magazzino-regali'?'Sullo scaffale dorato avete trovato un documento musicale. Grazie per aver aiutato gli elfi a rimettere ordine!':'Una nuova trasmissione è stata decifrata grazie alla vostra collaborazione.'));
- if(id==='magazzino-regali')body.append(makeStaff('Ω',FINAL_FRAGMENT_OMEGA));
+ body.append(node('div',message,'mini-reward-big'),node('p',id==='muro-ghiaccio'?'Non sappiamo ancora a cosa serva. Conservate la chiave!':id==='archivio-polo'?'La vostra memoria di squadra ha salvato l’archivio! Conservate questa scheda.':id==='magazzino-regali'?'Sullo scaffale dorato avete trovato un documento musicale. Grazie per aver aiutato gli elfi a rimettere ordine!':id==='labirinto-biscotti'?'Avete ritrovato il secondo documento musicale! Chissà quale melodia nasconde.':'Una nuova trasmissione è stata decifrata grazie alla vostra collaborazione.'));
+ if(musicalRewards[id])body.append(makeStaff(...musicalRewards[id]));
  body.append(button('Torna alla centrale',close));
 }
 function complete(id){if(!isAvailable(id))return;completed.add(id);persist();signature='';sync();showReward(id);}
-const gameMissions={bricks:'muro-ghiaccio',memory:'archivio-polo',tetris:'magazzino-regali'};
+const gameMissions={bricks:'muro-ghiaccio',memory:'archivio-polo',tetris:'magazzino-regali',pacman:'labirinto-biscotti'};
 function canFree(game){const c=context(),id=gameMissions[game],m=catalog.find(x=>x.id===id);return Boolean(c.active&&m&&completed.has(id)&&time(c)>=Date.parse(m.unlockAt));}
-function gameTitle(game){return {bricks:'Bricks · Muro di ghiaccio',memory:'Memory · Archivio del Polo Nord',tetris:'Tetris · Magazzino dei regali'}[game];}
+function gameTitle(game){return {bricks:'Bricks · Muro di ghiaccio',memory:'Memory · Archivio del Polo Nord',tetris:'Tetris · Magazzino dei regali',pacman:'Pac-Man · Labirinto dei biscotti'}[game];}
 function freeMenu(game){
  if(!canFree(game)||!open(gameTitle(game),'Allenamento libero · livelli di squadra · nessuna penalità narrativa'))return;
  session={id:gameMissions[game],mode:'free'};
@@ -62,10 +66,10 @@ function freeMenu(game){
 function startArcade(game,level=null){
  const free=level!==null,id=gameMissions[game],c=context(),levels=LEVELS[game];
  if(!c.active||(!free&&!isAvailable(id))||(free&&(!canFree(game)||!Number.isInteger(level)||level<1||level>levels.length||level>unlockedLevel(game,freeProgress))))return;
- const subtitle=free?'Livello '+level+' · '+levels[level-1].name:game==='bricks'?'Agenti M e C, alternatevi ai comandi a ogni rilancio. Chi osserva può aiutare chi gioca!':game==='memory'?'Agenti M e C, alternatevi a ogni tentativo. Aiutatevi a ricordare dove avete visto le immagini!':'Uno sposta, l’altro ruota e posa. Completate cinque scaffali e scambiatevi i ruoli ogni cinque regali.';
+ const subtitle=free?'Livello '+level+' · '+levels[level-1].name:game==='bricks'?'Agenti M e C, alternatevi ai comandi a ogni rilancio. Chi osserva può aiutare chi gioca!':game==='memory'?'Agenti M e C, alternatevi a ogni tentativo. Aiutatevi a ricordare dove avete visto le immagini!':game==='tetris'?'Uno sposta, l’altro ruota e posa. Completate cinque scaffali e scambiatevi i ruoli ogni cinque regali.':'Un agente guida, l’altro osserva e suggerisce la strada. Scambiatevi quando volete!';
  if(!open(gameTitle(game),subtitle))return;
  session={id,mode:free?'free':'mission'};
- const config=free?levels[level-1].config:game==='bricks'?{rows:4}:game==='memory'?{pairs:10,revealMs:1000}:{goal:5,interval:950};
+ const config=free?levels[level-1].config:game==='bricks'?{rows:4}:game==='memory'?{pairs:10,revealMs:1000}:game==='tetris'?{goal:5,interval:950}:{snowCount:2,playerMs:180,snowEvery:4};
  cleanup=registry.mount(game,{root:body,config,onComplete(){
   if(!free){complete(id);return;}
   if(!canFree(game))return;freeProgress=finishLevel(game,level,freeProgress);saveFree();
@@ -115,10 +119,10 @@ function startScore(){
 function resetPreview(){if(!preview||!confirm('Azzerare solo le mini missioni di anteprima?'))return;close();window.ElfAgentLab?.close();completed.clear();persist();freeProgress={};saveFree();signature='';sync();}
 function sync(){
  const c=context(),t=time(c);
- if(!c.active){close();window.ElfAgentLab?.setBricks(false);window.ElfAgentLab?.setMemory(false);window.ElfAgentLab?.setTetris(false);if($('mini-section'))$('mini-section').hidden=true;if($('mini-archive'))$('mini-archive').hidden=true;signature='';return;}
+ if(!c.active){close();window.ElfAgentLab?.setBricks(false);window.ElfAgentLab?.setMemory(false);window.ElfAgentLab?.setTetris(false);window.ElfAgentLab?.setPacman?.(false);if($('mini-section'))$('mini-section').hidden=true;if($('mini-archive'))$('mini-archive').hidden=true;signature='';return;}
  const items=visibleMissions(catalog,completed,t);
  const acquired=items.some(x=>x.mission.id==='muro-ghiaccio'&&x.state==='completed');
- window.ElfAgentLab?.setBricks(acquired);window.ElfAgentLab?.setMemory(items.some(x=>x.mission.id==='archivio-polo'&&x.state==='completed'));window.ElfAgentLab?.setTetris(items.some(x=>x.mission.id==='magazzino-regali'&&x.state==='completed'));
+ window.ElfAgentLab?.setBricks(acquired);window.ElfAgentLab?.setMemory(items.some(x=>x.mission.id==='archivio-polo'&&x.state==='completed'));window.ElfAgentLab?.setTetris(items.some(x=>x.mission.id==='magazzino-regali'&&x.state==='completed'));window.ElfAgentLab?.setPacman?.(items.some(x=>x.mission.id==='labirinto-biscotti'&&x.state==='completed'));
  const key=JSON.stringify([items.map(x=>[x.mission.id,x.state]),c.keyboard,preview]);
  if(key===signature)return;signature=key;
  const section=$('mini-section'),list=$('mini-list'),archive=$('mini-archive'),rewards=$('mini-rewards');
@@ -127,7 +131,7 @@ function sync(){
  for(const {mission:m,state} of items){
   const card=node('article',undefined,'mini-card');const locked=state==='locked'||(m.game==='score'&&!c.keyboard&&state!=='completed');
   card.append(node('strong',m.title),node('p',m.description,'mini-muted'),node('span',state==='completed'?'Completata':locked?'In attesa di un indizio':'Disponibile','mini-state'));
-  if(state==='completed'){card.append(button('Rivedi ricompensa',()=>showReward(m.id)));const [title,message]=reward(m.id);const r=node('div',undefined,'mini-reward');r.append(node('strong',title),node('p',message));if(m.id==='magazzino-regali')r.append(makeStaff('Ω',FINAL_FRAGMENT_OMEGA));rewards.append(r);}
+  if(state==='completed'){card.append(button('Rivedi ricompensa',()=>showReward(m.id)));const [title,message]=reward(m.id);const r=node('div',undefined,'mini-reward');r.append(node('strong',title),node('p',message));if(musicalRewards[m.id])r.append(makeStaff(...musicalRewards[m.id]));rewards.append(r);}
   else if(!locked)card.append(button('Avvia mini missione',()=>m.game==='score'?startScore():startArcade(m.game)));
   else card.append(node('p',m.game==='score'&&!c.keyboard?'Occorre anche la Tastiera delle Melodie di Vienna.':m.game==='tetris'?'Recuperate prima la scheda del magazzino con Memory.':'Recuperate prima la chiave nel Muro di ghiaccio.','mini-muted'));
   list.append(card);
@@ -136,7 +140,7 @@ function sync(){
  if(session?.mode==='mission'&&!isAvailable(session.id))close();if(session?.mode==='free'&&!canFree(Object.keys(gameMissions).find(k=>gameMissions[k]===session.id)))close();
 }
 window.ElfMiniMissions={sync,close};
-$('free-bricks-open').onclick=()=>freeMenu('bricks');if($('free-memory-open'))$('free-memory-open').onclick=()=>freeMenu('memory');if($('free-tetris-open'))$('free-tetris-open').onclick=()=>freeMenu('tetris');
+$('free-bricks-open').onclick=()=>freeMenu('bricks');if($('free-memory-open'))$('free-memory-open').onclick=()=>freeMenu('memory');if($('free-tetris-open'))$('free-tetris-open').onclick=()=>freeMenu('tetris');if($('free-pacman-open'))$('free-pacman-open').onclick=()=>freeMenu('pacman');
 $('mini-preview-time')?.addEventListener('change',()=>{close();window.ElfAgentLab?.close();signature='';sync();});
 $('mini-preview-reset')?.addEventListener('click',resetPreview);
 window.addEventListener('elf-mini-context',sync);
