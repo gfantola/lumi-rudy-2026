@@ -111,6 +111,8 @@ window.ELF_DAYS = {
     "emoji": "🏋️"
   },
   "13": {
+    "image": "cartolina-13-dicembre.png",
+    "imageAlt": "Accanto al camino, Rudy mostra a Lumi un biglietto con una pallina da tennis disegnata sopra.",
     "place": "base",
     "title": "Un giorno di riposo",
     "headline": "La squadra si prepara",
