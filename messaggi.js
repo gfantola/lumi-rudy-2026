@@ -66,6 +66,8 @@ window.ELF_DAYS = {
     "emoji": "🎼"
   },
   "8": {
+    "image": "cartolina-8-dicembre.png",
+    "imageAlt": "Lumi tiene aperta la borsa della posta mentre Rudy lega con un nastro rosso le due letterine per Babbo Natale.",
     "place": "base",
     "title": "Posta speciale per Babbo Natale",
     "headline": "Consegna delle letterine",
