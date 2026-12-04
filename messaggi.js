@@ -57,10 +57,12 @@ window.ELF_DAYS = {
     "missionName": "Missione 01 · Vienna – Campanello delle Melodie"
   },
   "7": {
+    "image": "cartolina-7-dicembre.png",
+    "imageAlt": "Lumi illumina la cassaforte chiusa mentre Rudy cerca di ricordare il codice.",
     "place": "base",
     "title": "La cassaforte di Rudy",
     "headline": "Quattro simboli, un segreto",
-    "text": "Agenti M e C, Rudy ha chiuso un indizio nella cassaforte. Peccato che non ricordi il codice! Dalle 14 trovate la prova in Missioni. Uno componga il codice, l’altro legga gli indizi. Dopo ogni tentativo, scambiatevi.",
+    "text": "Agenti M e C, Rudy ha chiuso un indizio nella cassaforte. «Ho scelto un codice facilissimo da ricordare», dice Rudy. «È proprio questo che mi preoccupa», risponde Lumi. Dalle 14 trovate la prova in Missioni. Uno componga il codice, l’altro legga gli indizi. Dopo ogni tentativo, scambiatevi.",
     "emoji": "🎼"
   },
   "8": {
