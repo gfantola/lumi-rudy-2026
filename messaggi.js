@@ -75,6 +75,8 @@ window.ELF_DAYS = {
     "emoji": "💌"
   },
   "9": {
+    "image": "cartolina-9-dicembre.png",
+    "imageAlt": "Nel laboratorio al Polo Nord, Lumi consegna le due letterine a Babbo Natale mentre Rudy sgranocchia un biscotto.",
     "place": "polo",
     "title": "Una giornata al Polo Nord",
     "headline": "Consegna effettuata!",
