@@ -84,6 +84,8 @@ window.ELF_DAYS = {
     "emoji": "🎅"
   },
   "10": {
+    "image": "cartolina-10-dicembre.png",
+    "imageAlt": "Lumi e Rudy sono rimasti fuori al freddo. Lumi bussa alla portafinestra e Rudy mostra la chiave della slitta.",
     "place": "base",
     "title": "Rientro movimentato",
     "headline": "APRITECI!!!",
