@@ -13,3 +13,11 @@
 
 /* Festive maze */
 .pac-status{text-align:center;color:#efd58d;font-weight:700;margin:5px 0;min-height:1.6em}.pac-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);gap:10px;align-items:center;max-width:900px;margin:auto}.pac-layout canvas{display:block;width:100%;height:auto;max-height:62dvh;object-fit:contain;aspect-ratio:1;touch-action:none;border-radius:8px}.pac-side{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}.pac-side strong{color:#c8e5d7;font-size:.9rem}.pac-side p{font-size:.8rem;margin:4px 0}.pac-side button{min-height:44px;background:#28504a;color:#fff0ca;border:1px solid #8da49a;border-radius:8px;padding:8px;font:inherit;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.pac-dpad{display:grid;grid-template-columns:repeat(3,minmax(36px,1fr));gap:4px;width:100%;max-width:184px}.pac-dpad button{font-size:clamp(18px,3vw,30px);padding:0;min-width:0;min-height:48px}.pac-dpad button[data-dir="3"]{grid-column:2;grid-row:1}.pac-dpad button[data-dir="2"]{grid-column:1;grid-row:2}.pac-dpad button[data-dir="1"]{grid-column:2;grid-row:2}.pac-dpad button[data-dir="0"]{grid-column:3;grid-row:2}.pac-tip{text-align:center;margin:8px 0}@media(orientation:portrait) and (max-width:650px){.pac-layout{grid-template-columns:1fr 1fr}.pac-layout canvas{grid-column:1/-1;grid-row:1;max-height:52dvh}.pac-side{grid-row:2}.pac-side p{display:none}}@media(max-height:520px) and (orientation:landscape){.pac-layout canvas{max-height:56dvh}.pac-tip{font-size:.72rem}.pac-side button{min-height:40px}.pac-side{gap:4px}}
+
+.rudy-game-grid,.rudy-stands{display:grid;gap:.45rem;margin:.75rem 0}
+.rudy-game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rudy-stands{grid-template-columns:repeat(6,minmax(0,1fr));padding:.5rem;background:#334d50;border-radius:.75rem}
+.rudy-stands button{padding:.25rem;min-height:44px;font-size:clamp(1rem,4vw,1.8rem)}
+.rudy-stands button:disabled{opacity:.42}
+.rudy-attempts{padding-inline-start:1.75rem}
+.rudy-attempts li{margin-block:.45rem}

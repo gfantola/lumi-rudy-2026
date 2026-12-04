@@ -232,3 +232,9 @@ Menu superiore sticky con Posta, Missioni, Laboratorio agenti; una sola sezione 
 
 ## v2.27 — Centrale e Missioni separate
 Quattro sezioni: Centrale (schermata iniziale, tracker, tesori, registro, calendario e comunicazioni quotidiane), Posta, Missioni (speciali e mini missioni), Laboratorio (giochi liberi, strumenti e documenti). Le missioni speciali del 4, 15 e 21 si aprono dalla loro scheda o dal collegamento nella comunicazione giornaliera; il pianoforte originale e lo scrigno vengono montati solo nell'area Missioni. Le speciali concluse possono essere riviste, le mini completate restano fuori dalla bacheca. Notifiche separate: nuove comunicazioni nella Centrale, nuove prove disponibili in Missioni, nuovi strumenti/documenti nel Laboratorio, messaggi non letti in Posta. Nessuna modifica alle date, ai codici, ai salvataggi o alle regole dei giochi. Collaudo browser/iPad e distribuzione Pages ancora da verificare.
+
+
+## v2.28 — Otto frammenti per il finale musicale
+Lo spartito si apre il 23 dicembre alle 14:00 (Roma) dopo lo sblocco della tastiera di Vienna e la raccolta degli otto frammenti. La chiave del Muro di ghiaccio indica l’ordine. Le due parti si suonano a turno; la verifica riguarda l’ordine delle note. Il titolo e l’ascolto si sbloccano al termine.
+
+I frammenti arrivano con Muro di ghiaccio (5), Cassaforte di Rudy (7), Memory (9), Tetris (12), missione speciale Pong (15), Mistero in tribuna (16), borsa delle racchette (17) e Labirinto dei biscotti (18). Il 6 resta dedicato allo spartito stampato. La Cassaforte e il Tetris sbloccano nell’archivio anche Jingle Bells e Inno alla gioia, con spartito e ascolto. Archivio e anteprima usano i salvataggi già esistenti.

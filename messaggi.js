@@ -54,9 +54,9 @@ window.ELF_DAYS = {
   },
   "7": {
     "place": "base",
-    "title": "Il mistero del maestro Rudy",
-    "headline": "Quattro frammenti, una melodia",
-    "text": "Agenti M e C, Rudy ha combinato un altro pasticcio: le battute del nostro spartito sono finite tutte in disordine! Per fortuna a Vienna è stata ritrovata una trasmissione cifrata. Custodite bene gli indizi: dopo le 14 vi aspetta una mini missione musicale. Uno di voi controlli l’ordine delle battute e l’altro le disponga; poi scambiatevi i ruoli alla tastiera. P.S. Il maestro Rudy sostiene che fosse musica sperimentale! — Lumi",
+    "title": "La cassaforte di Rudy",
+    "headline": "Quattro simboli, un segreto",
+    "text": "Agenti M e C, Rudy ha chiuso un indizio nella cassaforte. Peccato che non ricordi il codice! Dalle 14 trovate la prova in Missioni. Uno componga il codice, l’altro legga gli indizi. Dopo ogni tentativo, scambiatevi.",
     "emoji": "🎼"
   },
   "8": {
@@ -120,15 +120,15 @@ window.ELF_DAYS = {
   "16": {
     "place": "newyork",
     "title": "Ultimo giorno a New York",
-    "headline": "Due racchette, una squadra",
-    "text": "La nostra avventura americana sta per finire. Se la sfera non si è ancora risvegliata, tornate alla sfida di ieri: la centrale conserva il collegamento. Rudy ha comprato una racchetta gigante. Non entra in valigia!",
+    "headline": "Mistero in tribuna",
+    "text": "Agenti, qualcuno ha lasciato un indizio sugli spalti. Dalle 14, cercate gli oggetti nascosti in Missioni. Se la Sfera dell’Intesa aspetta ancora di essere ritrovata, potete tornare alla sfida di ieri.",
     "emoji": "🗽"
   },
   "17": {
     "place": "base",
     "title": "Rientro dagli Stati Uniti",
     "headline": "Di nuovo a casa!",
-    "text": "Siamo tornati alla base. Grazie per averci accompagnato fin qui! Oggi ci godiamo un po’ di tranquillità. Pensate a una volta in cui qualcuno vi ha aiutato senza che glielo chiedeste.",
+    "text": "Siamo tornati alla base! Rudy sostiene di aver svuotato la borsa delle racchette. Lui e Lumi non sono d’accordo sulla tasca interna. Dalle 14 potete dare un’occhiata in Missioni.",
     "emoji": "🏠",
     "missionComplete": "intesa",
     "missionName": "Missione 02 · New York – Sfera dell’Intesa"
@@ -174,7 +174,7 @@ window.ELF_DAYS = {
     "place": "base",
     "title": "Tutti a casa",
     "headline": "L’ultimo segreto",
-    "text": "Siamo tornati! Quante avventure abbiamo vissuto insieme. Custodite i frammenti musicali: stiamo preparando una sorpresa per la vigilia. E forse è arrivato il momento di capire perché i vostri codici sono così speciali.",
+    "text": "Siamo tornati! Da Betlemme ci portiamo un ricordo speciale. Dalle 14, aprite Il mistero del maestro Rudy in Missioni. Riunite gli otto frammenti, usate la chiave e fateci sentire che cosa avete trovato.",
     "emoji": "🏠",
     "missionComplete": "meraviglia",
     "missionName": "Missione 03 · Kyoto e Betlemme – Stella della Meraviglia"
