@@ -102,6 +102,8 @@ window.ELF_DAYS = {
     "emoji": "🤒"
   },
   "12": {
+    "image": "cartolina-12-dicembre.png",
+    "imageAlt": "Lumi fa stretching sul tappetino mentre Rudy addenta un peso di marshmallow.",
     "place": "base",
     "title": "Riabilitazione elfica",
     "headline": "Operazione: recupero energie",
