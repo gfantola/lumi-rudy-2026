@@ -160,6 +160,8 @@ window.ELF_DAYS = {
     "missionName": "Missione 02 · New York – Sfera dell’Intesa"
   },
   "18": {
+    "image": "cartolina-18-dicembre.webp",
+    "imageAlt": "Alla base, Lumi e Rudy ricevono una trasmissione con lanterne e un labirinto illuminato da biscotti.",
     "place": "base",
     "title": "Una pista misteriosa",
     "headline": "Un messaggio da molto lontano",
@@ -167,6 +169,8 @@ window.ELF_DAYS = {
     "emoji": "🏮"
   },
   "19": {
+    "image": "cartolina-19-dicembre.webp",
+    "imageAlt": "Rudy riempie la valigia di sciarpe, mentre Lumi gli mostra il calzino che ha dimenticato.",
     "place": "base",
     "title": "Preparativi per l’Oriente",
     "headline": "Si parte ancora!",
@@ -174,6 +178,8 @@ window.ELF_DAYS = {
     "emoji": "🧳"
   },
   "20": {
+    "image": "cartolina-20-dicembre.webp",
+    "imageAlt": "Tra le lanterne di Kyoto, Lumi e Rudy scorgono il riflesso di una stella in una vasca di pietra.",
     "place": "kyoto",
     "title": "Lanterne di Kyoto",
     "headline": "Missione 03 • Giappone",
@@ -181,6 +187,8 @@ window.ELF_DAYS = {
     "emoji": "🏮"
   },
   "21": {
+    "image": "cartolina-21-dicembre.webp",
+    "imageAlt": "Lumi indica a Rudy la prossima lanterna lungo il sentiero nel giardino di Kyoto.",
     "place": "kyoto",
     "title": "Il sentiero delle lanterne",
     "headline": "La prova della fiducia",
@@ -190,6 +198,8 @@ window.ELF_DAYS = {
     "treasure": "meraviglia"
   },
   "22": {
+    "image": "cartolina-22-dicembre.webp",
+    "imageAlt": "A Betlemme, Lumi e Rudy si fermano davanti alla Natività sotto una grande stella.",
     "place": "betlemme",
     "title": "Una sosta speciale",
     "headline": "La meraviglia del Natale",
@@ -197,6 +207,8 @@ window.ELF_DAYS = {
     "emoji": "🌟"
   },
   "23": {
+    "image": "cartolina-23-dicembre.webp",
+    "imageAlt": "Al pianoforte nero tra le tende verdi, Lumi e Rudy riuniscono i frammenti dello spartito.",
     "place": "base",
     "title": "Tutti a casa",
     "headline": "L’ultimo segreto",
@@ -206,6 +218,8 @@ window.ELF_DAYS = {
     "missionName": "Missione 03 · Kyoto e Betlemme – Stella della Meraviglia"
   },
   "24": {
+    "image": "cartolina-24-dicembre.webp",
+    "imageAlt": "Accanto all’albero di Natale, Lumi e Rudy salutano gli agenti con i tre tesori riuniti.",
     "place": "base",
     "title": "La vigilia di Natale",
     "headline": "Due agenti, una squadra",
