@@ -93,6 +93,8 @@ window.ELF_DAYS = {
     "emoji": "🥶"
   },
   "11": {
+    "image": "cartolina-11-dicembre.png",
+    "imageAlt": "Lumi e Rudy riposano sotto le coperte mentre il dottor Pan di Zenzero li visita.",
     "place": "base",
     "title": "Influenza elfica",
     "headline": "Temporaneamente fuori servizio",
