@@ -1,6 +1,8 @@
 // Calendario narrativo 1–24 dicembre 2026.
 window.ELF_DAYS = {
   "1": {
+    "image": "cartolina-1-dicembre.webp",
+    "imageAlt": "Lumi e Rudy tornano a casa e portano il calendario dell’Avvento.",
     "place": "base",
     "title": "Il grande ritorno",
     "headline": "Siamo tornati!",
@@ -8,6 +10,8 @@ window.ELF_DAYS = {
     "emoji": "🎁"
   },
   "2": {
+    "image": "cartolina-2-dicembre.webp",
+    "imageAlt": "Lumi legge il messaggio del Polo Nord mentre Rudy prova a chiudere la valigia.",
     "place": "base",
     "title": "Convocazione urgente",
     "headline": "Valigie quasi pronte",
@@ -26,6 +30,8 @@ window.ELF_DAYS = {
     "communications": [{ "headline": "Comunicazione riservata", "text": "Agenti M e C, prima di partire abbiamo consegnato ai vostri genitori una busta riservata contenente il codice segreto per attivare la posta. Chiedete loro l’autorizzazione. Da oggi potrete scriverci quando siamo in missione. Tenete d’occhio la posta: potremmo avere bisogno del vostro aiuto!" }]
   },
   "4": {
+    "image": "cartolina-4-dicembre.webp",
+    "imageAlt": "Al mercatino di Vienna, Lumi e Rudy trovano uno spartito accanto a uno scrigno chiuso.",
     "place": "vienna",
     "title": "Il mistero delle note",
     "headline": "Messaggio in codice da Vienna",
