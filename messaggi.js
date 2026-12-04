@@ -120,6 +120,8 @@ window.ELF_DAYS = {
     "emoji": "🎾"
   },
   "14": {
+    "image": "cartolina-14-dicembre.webp",
+    "imageAlt": "Appena arrivati a Flushing Meadows, Lumi e Rudy seguono il segnale verso i campi da tennis di New York.",
     "place": "newyork",
     "title": "Oltreoceano",
     "headline": "Missione 02 • Destinazione New York",
@@ -127,6 +129,8 @@ window.ELF_DAYS = {
     "emoji": "✈️"
   },
   "15": {
+    "image": "cartolina-15-dicembre.webp",
+    "imageAlt": "Lumi e Rudy palleggiano insieme sul campo di Flushing Meadows mentre la Sfera dell’Intesa comincia a brillare.",
     "place": "newyork",
     "title": "La Sfera dell’Intesa",
     "headline": "Non giocate l’uno contro l’altro!",
@@ -136,6 +140,8 @@ window.ELF_DAYS = {
     "treasure": "intesa"
   },
   "16": {
+    "image": "cartolina-16-dicembre.webp",
+    "imageAlt": "Lumi e Rudy cercano un indizio nascosto tra i sedili degli spalti del campo da tennis.",
     "place": "newyork",
     "title": "Ultimo giorno a New York",
     "headline": "Mistero in tribuna",
@@ -143,6 +149,8 @@ window.ELF_DAYS = {
     "emoji": "🗽"
   },
   "17": {
+    "image": "cartolina-17-dicembre.webp",
+    "imageAlt": "Alla base, Lumi indica la tasca interna della borsa delle racchette mentre Rudy la tiene aperta.",
     "place": "base",
     "title": "Rientro dagli Stati Uniti",
     "headline": "Di nuovo a casa!",
