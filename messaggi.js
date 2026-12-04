@@ -37,7 +37,7 @@ window.ELF_DAYS = {
     "place": "vienna",
     "title": "Il campanello ritrovato",
     "headline": "Primo tesoro recuperato!",
-    "text": "Agenti, ce l’abbiamo fatta! Il Campanello delle Melodie ha ripreso a suonare. Abbiamo scoperto che non serve essere perfetti: basta fare musica con gioia. Babbo Natale sarà felicissimo! Ora prepariamo le valigie. Rudy sostiene di saper guidare una slitta. Lumi non è della stessa opinione. Ci vediamo presto!",
+    "text": "Agenti, ce l’abbiamo fatta! Il Campanello delle Melodie ha ripreso a suonare. Abbiamo scoperto che non serve essere perfetti: basta fare musica con gioia. Babbo Natale sarà felicissimo! Ora prepariamo le valigie. Rudy sostiene di saper guidare una slitta. Lumi non è della stessa opinione. Prima di partire, però, abbiamo un ultimo incarico per voi. Vicino alla slitta abbiamo trovato una trasmissione del Polo Nord intrappolata in un muro di ghiaccio. Alle 14:00 aprite Missioni e cercate Muro di ghiaccio. Usate la racchetta e la pallina per rompere tutti i blocchi e scoprire che cosa c’è sotto. Fate a turno: quando la pallina sfugge, tocca all’altro agente!",
     "emoji": "🔔",
     "effect": "bell",
     "treasure": "melodie"
