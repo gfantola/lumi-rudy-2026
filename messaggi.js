@@ -34,6 +34,8 @@ window.ELF_DAYS = {
     "effect": "piano"
   },
   "5": {
+    "image": "cartolina-5-dicembre.jpg",
+    "imageAlt": "A Vienna, Lumi mostra il Campanello delle Melodie mentre Rudy scopre una busta imprigionata nel ghiaccio.",
     "place": "vienna",
     "title": "Il campanello ritrovato",
     "headline": "Primo tesoro recuperato!",
@@ -43,6 +45,8 @@ window.ELF_DAYS = {
     "treasure": "melodie"
   },
   "6": {
+    "image": "cartolina-6-dicembre.jpg",
+    "imageAlt": "Lumi e Rudy provano lo spartito al pianoforte nero, tra due portefinestre con tende verdi.",
     "place": "base",
     "title": "Ritorno alla base",
     "headline": "Missione compiuta",
