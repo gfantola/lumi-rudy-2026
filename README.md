@@ -237,8 +237,12 @@ Quattro sezioni: Centrale (schermata iniziale, tracker, tesori, registro, calend
 ## v2.28 — Otto frammenti per il finale musicale
 Lo spartito si apre il 23 dicembre alle 14:00 (Roma) dopo lo sblocco della tastiera di Vienna e la raccolta degli otto frammenti. La chiave del Muro di ghiaccio indica l’ordine. Le due parti si suonano a turno; la verifica riguarda l’ordine delle note. Il titolo e l’ascolto si sbloccano al termine.
 
-I frammenti arrivano con Muro di ghiaccio (5), Cassaforte di Rudy (7), Memory (9), Tetris (12), missione speciale Pong (15), Mistero in tribuna (16), borsa delle racchette (17) e Labirinto dei biscotti (18). Il 6 resta dedicato allo spartito stampato. La Cassaforte e il Tetris sbloccano nell’archivio anche Jingle Bells e Inno alla gioia, con spartito e ascolto. Archivio e anteprima usano i salvataggi già esistenti.
+I frammenti arrivano con Muro di ghiaccio (5), Cassaforte di Rudy (7), Memory (9), Tetris (12), missione speciale Pong (15), Mistero in tribuna (16), borsa delle racchette (17) e Labirinto dei biscotti (18). Il 6 resta dedicato allo spartito stampato. Il Tetris sblocca nell’archivio anche l’Inno alla gioia, con spartito e ascolto. Archivio e anteprima usano i salvataggi già esistenti.
 
 ### v2.41 — La cassaforte di Rudy
 
 Dal decimo tentativo, i simboli nella posizione esatta si illuminano e restano fissi nei tentativi successivi. Nessun limite di tentativi. Apertura il 7 dicembre alle 14:00 (Roma) e premio invariati.
+
+### v2.42 — Premio della cassaforte
+
+La Cassaforte di Rudy sblocca solo il frammento F dello spartito segreto. Il bonus Jingle Bells è rinviato e non è associato a una missione. Il premio bonus del Tetris resta invariato.

@@ -1,4 +1,4 @@
-import {finaleTitle,finaleBars,fragmentOrder,fragmentByMission,bonusScores,scoreGuess} from './rudy-music.mjs?v=228';
+import {finaleTitle,finaleBars,fragmentOrder,fragmentByMission,bonusScores,scoreGuess} from './rudy-music.mjs?v=242';
 import {buildCatalog,missionState,visibleMissions,createGameRegistry} from './engine.mjs?v=220';
 import {mountBricks} from './bricks.mjs?v=221';
 import {mountMemory} from './memory.mjs?v=221';
@@ -43,7 +43,7 @@ function reward(id){
  if(id==='muro-ghiaccio')return ['Chiave musicale e frammento',KEY_ORDER.join(' → ')];
  if(id==='archivio-polo')return ['Planimetria e frammento','Consultate la planimetria per scegliere lo scaffale giusto.'];
  if(id===finaleId)return [finaleTitle,'Otto frammenti, una melodia. Grazie per averla suonata insieme!'];
- if(id==='cassaforte-rudy')return ['Il segreto della cassaforte','Rudy ha nascosto otto battute. Custoditele tutte nella stessa cartella!'];
+ if(id==='cassaforte-rudy')return ['Il segreto della cassaforte','Avete trovato il frammento F dello spartito segreto di Rudy. Lo ritrovate nell’Archivio condiviso!'];
  return ['Frammento musicale','Conservate questa battuta nell’archivio.'];
 }
 function playScore(bars,unit){
