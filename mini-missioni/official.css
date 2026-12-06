@@ -21,3 +21,8 @@
 .rudy-stands button:disabled{opacity:.42}
 .rudy-attempts{padding-inline-start:1.75rem}
 .rudy-attempts li{margin-block:.45rem}
+
+.rudy-safe-code{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;max-width:22rem;margin-inline:auto}
+.rudy-safe-slot{position:relative;display:grid;place-items:center;min-height:2.9rem;border:1px solid #ad925a;border-radius:8px;background:#102c2e;font-size:clamp(1.15rem,5vw,1.7rem)}
+.rudy-safe-slot.is-fixed{background:#436740;border-color:#ffe5a0;box-shadow:0 0 .45rem #ffe5a080}
+.rudy-safe-slot.is-fixed::after{content:"✓";position:absolute;inset:auto .2rem .05rem auto;color:#fff4bb;font-size:.7rem;line-height:1}

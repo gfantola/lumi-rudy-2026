@@ -202,27 +202,59 @@ function startSafe(mission){
  session={id:mission.id,mode:'mission'};
  const symbols=['⭐ Stella','🔔 Campana','🎾 Pallina','🎁 Regalo','❄️ Fiocco','🎄 Albero'];
  const pool=[...symbols],secret=Array.from({length:4},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
- const guess=[], controls=node('div',undefined,'rudy-game-grid');
- const current=node('p','Codice da comporre','mini-key');
+ const assistAt=10,fixed=Array(secret.length).fill(null),guess=[];
+ let attempts=0;
+ const controls=node('div',undefined,'rudy-game-grid');
+ const current=node('div',undefined,'mini-key rudy-safe-code');
+ current.setAttribute('role','group');
+ current.setAttribute('aria-label','Codice da comporre');
+ const slots=secret.map(()=>node('span','□','rudy-safe-slot'));
+ current.append(...slots);
+ const hint=node('p','Dal 10º tentativo, i simboli al posto giusto si illuminano e restano al loro posto.','mini-muted');
+ hint.setAttribute('role','status');
  const history=node('ol',undefined,'rudy-attempts');
  const turn=node('p','Agente M compone il codice, agente C legge gli indizi.');
  history.setAttribute('aria-live','polite');
+ function assemble(){
+  let next=0;
+  return fixed.map(symbol=>symbol??guess[next++]);
+ }
  const picks=symbols.map(symbol=>button(symbol,()=>{guess.push(symbol);draw();}));
  controls.append(...picks);
  const submit=button('Prova il codice',()=>{
-  const {exact,misplaced}=scoreGuess(secret,guess);
-  if(exact===4){complete(mission.id);return;}
-  history.prepend(node('li',guess.map(symbol=>symbol.split(' ')[0]).join(' ')+' · Al posto giusto: '+exact+' · Fuori posto: '+misplaced));
-  const composer=history.children.length%2?'C':'M';
+  const code=assemble();
+  if(code.some(symbol=>!symbol))return;
+  const {exact,misplaced}=scoreGuess(secret,code);
+  attempts++;
+  if(exact===secret.length){complete(mission.id);return;}
+  const entry=node('li',code.map(icon).join(' ')+' · Al posto giusto: '+exact+' · Fuori posto: '+misplaced);
+  entry.value=attempts;
+  history.prepend(entry);
+  if(attempts>=assistAt){
+   code.forEach((symbol,i)=>{if(symbol===secret[i])fixed[i]=symbol;});
+   const count=fixed.filter(Boolean).length;
+   hint.textContent=count===0?'Aiuto attivo: appena trovate un simbolo al posto giusto, resterà bloccato.':count===1?'1 simbolo fissato. Completate le caselle vuote.':count+' simboli fissati. Completate le caselle vuote.';
+  }
+  const composer=attempts%2?'C':'M';
   turn.textContent='Agente '+composer+' compone il codice, agente '+(composer==='M'?'C':'M')+' legge gli indizi.';
   guess.length=0;draw();
  });
+ const undo=button('Cancella ultimo',()=>{guess.pop();draw();});
+ function icon(symbol){return symbol.split(' ')[0];}
  function draw(){
-  current.textContent=Array.from({length:4},(_,i)=>guess[i]?.split(' ')[0]||'□').join('  ');
-  picks.forEach((pick,i)=>{pick.disabled=guess.length===4||guess.includes(symbols[i]);});
-  submit.disabled=guess.length!==4;
+  const code=assemble();
+  slots.forEach((slot,i)=>{
+   const symbol=code[i];
+   slot.textContent=symbol?icon(symbol):'□';
+   slot.classList.toggle('is-fixed',Boolean(fixed[i]));
+   slot.setAttribute('aria-label','Posizione '+(i+1)+': '+(symbol||'vuota')+(fixed[i]?', fissata':''));
+  });
+  const full=code.every(Boolean);
+  picks.forEach((pick,i)=>{pick.disabled=full||code.includes(symbols[i]);});
+  submit.disabled=!full;
+  undo.disabled=!guess.length;
  }
- body.append(turn,current,controls,button('Cancella ultimo',()=>{guess.pop();draw();}),submit,node('h3','Tentativi precedenti'),history);
+ body.append(turn,current,hint,controls,undo,submit,node('h3','Tentativi precedenti'),history);
  draw();
 }
 function startStands(mission){
