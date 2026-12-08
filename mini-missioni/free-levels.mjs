@@ -1,3 +1,4 @@
+import {NEW_BRICKS_LEVELS} from './bricks-boards.mjs?v=243';
 // Shared free-play progression. Official mission completion is independent.
 export const LEVELS=Object.freeze({
  bricks:Object.freeze([
@@ -5,7 +6,8 @@ export const LEVELS=Object.freeze({
   {name:'Esploratori',config:{rows:5,speedScale:1.10,paddleW:108}},
   {name:'Esperti',config:{rows:5,speedScale:1.22,paddleW:96}},
   {name:'Maestri',config:{rows:6,speedScale:1.35,paddleW:86}},
-  {name:'Leggende',config:{rows:6,speedScale:1.50,paddleW:76}}
+  {name:'Leggende',config:{rows:6,speedScale:1.50,paddleW:76}},
+  ...NEW_BRICKS_LEVELS
  ]),
  memory:Object.freeze([
   {name:'Apprendisti',config:{pairs:10,revealMs:1000}},

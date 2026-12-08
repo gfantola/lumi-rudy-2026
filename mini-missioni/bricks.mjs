@@ -1,9 +1,17 @@
+import {BRICK_COLORS} from './bricks-boards.mjs?v=243';
 export function createBricksState(rows=4,cols=8,options={}) {
  const W=640,H=380; const bricks=[];
- for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)bricks.push({x:16+c*76,y:36+r*25,w:70,h:19,live:true,row:r});
+ const art=options.art, custom=Array.isArray(art)&&art.some(line=>/[glrybwpGLRYBWPoO]/.test(line));
+ if(custom){
+  const cell=46,gap=4,left=(W-13*cell+gap)/2;
+  art.forEach((line,row)=>Array.from(line).forEach((tile,col)=>{
+   const color=BRICK_COLORS[tile.toLowerCase()];if(!color)return;
+   bricks.push({x:left+col*cell,y:36+row*21,w:cell-gap,h:17,live:true,row,color,hp:tile===tile.toUpperCase()?2:1});
+  }));
+ }else for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)bricks.push({x:16+c*76,y:36+r*25,w:70,h:19,live:true,row:r});
  const scale=Number.isFinite(options.speedScale)?Math.max(1,Math.min(1.7,options.speedScale)):1;
  const paddleW=Number.isFinite(options.paddleW)?Math.max(68,Math.min(116,options.paddleW)):116;
- return {W,H,bricks,paddle:320,paddleW,scale,ball:{x:320,y:337,vx:150*scale,vy:-240*scale},ready:true,won:false,misses:0};
+ return {W,H,bricks,custom,paddle:320,paddleW,scale,ball:{x:320,y:337,vx:150*scale,vy:-240*scale},ready:true,won:false,misses:0};
 }
 
 export function stepBricks(s,dt) {
@@ -19,10 +27,15 @@ export function stepBricks(s,dt) {
  }
  for(const k of s.bricks){
    if(!k.live||b.x+r<k.x||b.x-r>k.x+k.w||b.y+r<k.y||b.y-r>k.y+k.h)continue;
-   k.live=false;
-   if(oy+r<=k.y||oy-r>=k.y+k.h)b.vy=-b.vy;
-   else if(ox+r<=k.x||ox-r>=k.x+k.w)b.vx=-b.vx;
-   else b.vy=-b.vy;
+   if(k.hp>1){k.hp--;k.cracked=true;}else k.live=false;
+   const hitY=oy+r<=k.y||oy-r>=k.y+k.h,hitX=ox+r<=k.x||ox-r>=k.x+k.w;
+   if(hitY||!hitX){
+    if(s.custom)b.y=b.vy<0?k.y+k.h+r+.01:k.y-r-.01;
+    b.vy=-b.vy;
+   }else{
+    if(s.custom)b.x=b.vx<0?k.x+k.w+r+.01:k.x-r-.01;
+    b.vx=-b.vx;
+   }
    break;
  }
  if(s.bricks.every(k=>!k.live)){s.won=true;return;}
@@ -33,6 +46,7 @@ export function mountBricks({root,onComplete,config={}}) {
  const s=createBricksState(config.rows===6?6:config.rows===5?5:4,8,config);
  root.innerHTML='<p class="game-tip">Libera tutti i blocchi di ghiaccio. Trascina la racchetta o usa i pulsanti. Se la sfera cade, i blocchi già liberati restano tali.</p><div class="game-status" aria-live="polite"></div><canvas class="bricks-canvas" width="640" height="380" aria-label="Campo di Bricks"></canvas><div class="controls"><button type="button" data-dir="-1" aria-label="Sinistra">◀</button><button type="button" data-launch>Inizia</button><button type="button" data-dir="1" aria-label="Destra">▶</button></div>';
  const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d'),status=root.querySelector('.game-status'),launch=root.querySelector('[data-launch]');
+ if(s.custom&&config.tip)root.querySelector('.game-tip').prepend(document.createTextNode(config.tip+' '));
  let stopped=false,raf=0,last=0,held=0,drag=null,previous=-1;const ac=new AbortController(),signal=ac.signal;
  const listen=(el,name,fn,opts={})=>el.addEventListener(name,fn,{...opts,signal});
  function move(x){s.paddle=Math.max(s.paddleW/2,Math.min(s.W-s.paddleW/2,x));if(s.ready)s.ball.x=s.paddle;}
@@ -40,9 +54,14 @@ export function mountBricks({root,onComplete,config={}}) {
  function render(){
   ctx.fillStyle='#102c2e';ctx.fillRect(0,0,s.W,s.H);
   ctx.strokeStyle='#5e9187';ctx.lineWidth=1;ctx.strokeRect(1,1,s.W-2,s.H-2);
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 17px system-ui';ctx.fillStyle='#d5c899';ctx.fillText('✦  TRASMISSIONE CIFRATA  ✦',320,17);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 17px system-ui';ctx.fillStyle='#d5c899';ctx.fillText(s.custom?config.boardName.toLocaleUpperCase('it-IT'):'✦  TRASMISSIONE CIFRATA  ✦',320,17);
   for(const k of s.bricks){
-   if(k.live){ctx.fillStyle=['#a4d8db','#83bdc9','#6aa6ba','#4b879e','#b4d7e2','#6595a9'][k.row];ctx.fillRect(k.x,k.y,k.w,k.h);ctx.strokeStyle='#d4f0ef';ctx.strokeRect(k.x+.5,k.y+.5,k.w-1,k.h-1);ctx.fillStyle='#ffffff80';ctx.fillRect(k.x+4,k.y+3,k.w-8,2);}
+   if(k.live){ctx.fillStyle=k.color??['#a4d8db','#83bdc9','#6aa6ba','#4b879e','#b4d7e2','#6595a9'][k.row];ctx.fillRect(k.x,k.y,k.w,k.h);ctx.strokeStyle='#d4f0ef';ctx.strokeRect(k.x+.5,k.y+.5,k.w-1,k.h-1);ctx.fillStyle='#ffffff80';ctx.fillRect(k.x+4,k.y+3,k.w-8,2);
+    if(k.hp>1||k.cracked){ctx.strokeStyle='#263438';ctx.lineWidth=2;ctx.beginPath();
+     if(k.hp>1){for(const offset of [-4,4]){ctx.moveTo(k.x+k.w/2+offset-2,k.y+6);ctx.lineTo(k.x+k.w/2+offset+2,k.y+12);}}
+     else{ctx.moveTo(k.x+k.w/2-5,k.y+3);ctx.lineTo(k.x+k.w/2+1,k.y+7);ctx.lineTo(k.x+k.w/2-2,k.y+10);ctx.lineTo(k.x+k.w/2+5,k.y+15);}
+     ctx.stroke();ctx.lineWidth=1;}
+   }
    else{ctx.strokeStyle='#ffffff12';ctx.strokeRect(k.x+.5,k.y+.5,k.w-1,k.h-1);}
   }
   ctx.fillStyle='#d7bd75';ctx.fillRect(s.paddle-s.paddleW/2,352,s.paddleW,11);

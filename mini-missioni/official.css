@@ -26,3 +26,13 @@
 .rudy-safe-slot{position:relative;display:grid;place-items:center;min-height:2.9rem;border:1px solid #ad925a;border-radius:8px;background:#102c2e;font-size:clamp(1.15rem,5vw,1.7rem)}
 .rudy-safe-slot.is-fixed{background:#436740;border-color:#ffe5a0;box-shadow:0 0 .45rem #ffe5a080}
 .rudy-safe-slot.is-fixed::after{content:"✓";position:absolute;inset:auto .2rem .05rem auto;color:#fff4bb;font-size:.7rem;line-height:1}
+
+/* Bricks: miniature dei disegni nella galleria Arcade. */
+.arcade-group-title{margin:18px 0 8px;font-size:1.04rem;color:#ffe4a3}
+.free-level-grid .mini-button{min-height:44px}
+.free-level-grid .mini-button small{display:block;font:600 .78rem system-ui;margin-top:3px}
+.free-level-grid .bricks-level-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:108px;padding:8px;line-height:1.3}
+.bricks-level-card svg{display:block;width:60px;height:42px;margin-bottom:5px}
+.free-level-grid .bricks-level-card:disabled{opacity:.68}
+#free-bricks-open .lab-dots{flex-wrap:wrap}
+#free-bricks-open .lab-dot{flex:0 0 7px}

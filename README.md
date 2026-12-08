@@ -1,6 +1,14 @@
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
-Versione della centrale: **2.21**. Portale genitore: **2.21**. Progetto familiare, statico e senza backend proprietario.
+Versione della centrale: **2.43**. Portale genitore: **2.21**. Progetto familiare, statico e senza backend proprietario.
+
+## Bricks nell’Arcade (v2.43)
+
+Dopo **Muro di ghiaccio**, aprire **Laboratorio agenti → Arcade → Bricks**. I primi cinque livelli non cambiano; dal 6 al 15 si sbloccano dieci disegni: Abete, Pacco, Fiocco, Cappello, Pinguino, Bastoncino, Renna, Trenino, Castello e Stella. La galleria mostra il disegno e la difficoltà prima di giocare. Dopo il livello 5, il 6 è già disponibile se i primi cinque erano stati completati su quel browser.
+
+I blocchi con due tacche richiedono due colpi; al primo si crepano. La racchetta si muove trascinando sul campo, con i pulsanti o con le frecce. La sfera si rilancia senza perdere i blocchi demoliti. Il percorso della missione, la ricompensa musicale e gli altri giochi non cambiano. I progressi restano salvati nel browser; l’anteprima genitore usa un salvataggio separato.
+
+Controlli automatici: `node --test mini-missioni/bricks.test.mjs`.
 
 ## Architettura
 
@@ -210,7 +218,7 @@ La struttura definitiva distingue tesori, strumenti, mini missioni e archivio co
 
 ## v2.21 — Memory e progressione del gioco libero
 - 9 dicembre, ore 14:00 Roma: Memory con 20 carte (10 coppie), simboli natalizi e indicatore del turno alternato M/C. Premio condiviso: scheda del magazzino con indizio dello scaffale della stella dorata, da utilizzare in una futura missione Tetris. Il Memory si sblocca nel Laboratorio dopo il completamento della missione. Non richiede Bricks o Vienna.
-- Modalità libera: cinque livelli per Bricks e Memory. Bricks passa da 32 a 48 blocchi, velocità 1–1,50 e racchetta 116–76 unità; Memory 20, 24, 30 carte e tempo di visione delle coppie errate da 1000 a 550 ms. Livelli sbloccati in sequenza, rigiocabili. Nessuna classifica personale né limite definitivo di tentativi. I progressi si salvano separatamente da quelli narrativi, in localStorage (elf-free-levels-v1:real / preview). La missione Bricks del 5 e lo spartito del 7 mantengono le regole precedenti. L'azzeramento delle mini missioni di anteprima azzera anche i livelli di prova.
+- Modalità libera (configurazione iniziale): cinque livelli per Bricks e Memory. Bricks passa da 32 a 48 blocchi, velocità 1–1,50 e racchetta 116–76 unità; Memory 20, 24, 30 carte e tempo di visione delle coppie errate da 1000 a 550 ms. Livelli sbloccati in sequenza, rigiocabili. Nessuna classifica personale né limite definitivo di tentativi. I progressi si salvano separatamente da quelli narrativi, in localStorage (elf-free-levels-v1:real / preview). La missione Bricks del 5 e lo spartito del 7 mantengono le regole precedenti. L'azzeramento delle mini missioni di anteprima azzera anche i livelli di prova.
 - free-levels.mjs contiene configurazione e transizioni riutilizzabili per i futuri arcade. Tetris e Pac-Man non ancora implementati. Memory usa simboli provvisori, non fotografie personalizzate.
 - Finale musicale (proposta progettuale, non implementato): 16 battute, otto frammenti di due battute; alcuni guadagnati nelle mini missioni, alcuni bonus in gioco libero, altri regalati dagli elfi. Il 23/24 gli eventuali frammenti mancanti vengono consegnati, senza penalizzare i bambini. Risoluzione a sezioni per rendere l'esecuzione più accessibile; nessuna modifica allo spartito del 7. Melodia, date precise, distribuzione dei frammenti e modalità finale da consolidare.
 - Test: sei verifiche della progressione libera, sintassi dei moduli; collaudo browser/iPad e pubblicazione Pages da verificare. Nessun aggiornamento Firebase.

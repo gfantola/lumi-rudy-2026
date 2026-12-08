@@ -1,8 +1,9 @@
+import {BRICK_COLORS} from './bricks-boards.mjs?v=243';
 import {finaleTitle,finaleBars,fragmentOrder,fragmentByMission,bonusScores,scoreGuess} from './rudy-music.mjs?v=242';
 import {buildCatalog,missionState,visibleMissions,createGameRegistry} from './engine.mjs?v=220';
-import {mountBricks} from './bricks.mjs?v=221';
+import {mountBricks} from './bricks.mjs?v=243';
 import {mountMemory} from './memory.mjs?v=221';
-import {LEVELS,unlockedLevel,finishLevel} from './free-levels.mjs?v=224';
+import {LEVELS,unlockedLevel,finishLevel} from './free-levels.mjs?v=243';
 import {mountPacman} from './pacman.mjs?v=224';
 import {mountTetris} from './tetris.mjs?v=222';
 
@@ -103,9 +104,30 @@ function freeMenu(game){
  session={id:gameMissions[game],mode:'free'};
  const n=unlockedLevel(game,freeProgress),levels=LEVELS[game];
  body.append(node('p','Livelli superati: '+Math.min(n-1,levels.length)+' / '+levels.length,'mini-key'));
- const grid=node('div',undefined,'free-level-grid');
- levels.forEach((entry,i)=>{const level=i+1,b=button('Livello '+level+' · '+entry.name+(level<n?' ✓':level>n?' · Bloccato':''),()=>startArcade(game,level),'mini-button');b.disabled=level>n;grid.append(b);});
- body.append(grid);
+ const groups=game==='bricks'?
+  [{title:'I cinque livelli originali',first:0,last:5},{title:'I nuovi disegni di Lumi e Rudy',first:5,last:levels.length}]:
+  [{first:0,last:levels.length}];
+ for(const group of groups){
+  if(group.title)body.append(node('h3',group.title,'arcade-group-title'));
+  const grid=node('div',undefined,'free-level-grid');
+  for(let i=group.first;i<group.last;i++){
+   const entry=levels[i],level=i+1,locked=level>n;
+   const b=button('',()=>startArcade(game,level),'mini-button');b.disabled=locked;
+   if(entry.config.art){
+    b.classList.add('bricks-level-card');
+    const art=svg('svg',{viewBox:'0 0 52 36','aria-hidden':'true'});
+    const dy=(9-entry.config.art.length)*2;
+    entry.config.art.forEach((line,y)=>Array.from(line).forEach((tile,x)=>{
+     const fill=BRICK_COLORS[tile.toLowerCase()];if(fill)art.append(svg('rect',{x:x*4,y:y*4+dy,width:3.55,height:3.55,rx:.5,fill}));
+    }));
+    b.append(art);
+   }
+   b.append(node('strong','Livello '+level+' · '+entry.name+(level<n?' ✓':'')));
+   if(entry.rank||locked)b.append(node('small',[entry.rank,locked?'Bloccato':null].filter(Boolean).join(' · ')));
+   grid.append(b);
+  }
+  body.append(grid);
+ }
 }
 function startArcade(game,level=null,verified=false){
  const free=level!==null,id=gameMissions[game],c=context(),levels=LEVELS[game];
