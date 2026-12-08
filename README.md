@@ -1,10 +1,10 @@
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
-Versione della centrale: **2.43**. Portale genitore: **2.21**. Progetto familiare, statico e senza backend proprietario.
+Versione della centrale: **2.44**. Portale genitore: **2.21**. Progetto familiare, statico e senza backend proprietario.
 
-## Bricks nell’Arcade (v2.43)
+## Bricks nell’Arcade (v2.44)
 
-Dopo **Muro di ghiaccio**, aprire **Laboratorio agenti → Arcade → Bricks**. I primi cinque livelli non cambiano; dal 6 al 15 si sbloccano dieci disegni: Abete, Pacco, Fiocco, Cappello, Pinguino, Bastoncino, Renna, Trenino, Castello e Stella. La galleria mostra il disegno e la difficoltà prima di giocare. Dopo il livello 5, il 6 è già disponibile se i primi cinque erano stati completati su quel browser.
+Dopo **Muro di ghiaccio**, aprire **Laboratorio agenti → Arcade → Bricks**. I primi cinque livelli non cambiano. I livelli 6–15 compaiono dal 9 dicembre 2026 alle 14:00 (ora di Roma), senza annuncio o notifica. Prima dell’orario la galleria e il contatore mostrano solo i cinque originali. Dal 6 al 15 si sbloccano dieci disegni: Abete, Pacco, Fiocco, Cappello, Pinguino, Bastoncino, Renna, Trenino, Castello e Stella. La galleria mostra il disegno e la difficoltà prima di giocare. Dopo il livello 5, il 6 è già disponibile se i primi cinque erano stati completati su quel browser.
 
 I blocchi con due tacche richiedono due colpi; al primo si crepano. La racchetta si muove trascinando sul campo, con i pulsanti o con le frecce. La sfera si rilancia senza perdere i blocchi demoliti. Il percorso della missione, la ricompensa musicale e gli altri giochi non cambiano. I progressi restano salvati nel browser; l’anteprima genitore usa un salvataggio separato.
 

@@ -3,7 +3,7 @@ import {finaleTitle,finaleBars,fragmentOrder,fragmentByMission,bonusScores,score
 import {buildCatalog,missionState,visibleMissions,createGameRegistry} from './engine.mjs?v=220';
 import {mountBricks} from './bricks.mjs?v=243';
 import {mountMemory} from './memory.mjs?v=221';
-import {LEVELS,unlockedLevel,finishLevel} from './free-levels.mjs?v=243';
+import {visibleArcadeLevels,unlockedLevel,finishLevel} from './free-levels.mjs?v=244';
 import {mountPacman} from './pacman.mjs?v=224';
 import {mountTetris} from './tetris.mjs?v=222';
 
@@ -101,10 +101,10 @@ function canFree(game){const c=context(),id=gameMissions[game],m=catalog.find(x=
 function gameTitle(game){return {bricks:'Bricks · Muro di ghiaccio',memory:'Memory · Archivio del Polo Nord',tetris:'Tetris · Magazzino dei regali',pacman:'Pac-Man · Labirinto dei biscotti'}[game];}
 function freeMenu(game){
  if(!canFree(game)||!open(gameTitle(game),'Allenamento libero · livelli di squadra · nessuna penalità narrativa'))return;
- session={id:gameMissions[game],mode:'free'};
- const n=unlockedLevel(game,freeProgress),levels=LEVELS[game];
+ const n=unlockedLevel(game,freeProgress),levels=visibleArcadeLevels(game,time());
+ session={id:gameMissions[game],mode:'free',menuCount:levels.length};
  body.append(node('p','Livelli superati: '+Math.min(n-1,levels.length)+' / '+levels.length,'mini-key'));
- const groups=game==='bricks'?
+ const groups=game==='bricks'&&levels.length>5?
   [{title:'I cinque livelli originali',first:0,last:5},{title:'I nuovi disegni di Lumi e Rudy',first:5,last:levels.length}]:
   [{first:0,last:levels.length}];
  for(const group of groups){
@@ -130,7 +130,7 @@ function freeMenu(game){
  }
 }
 function startArcade(game,level=null,verified=false){
- const free=level!==null,id=gameMissions[game],c=context(),levels=LEVELS[game];
+ const free=level!==null,id=gameMissions[game],c=context(),levels=visibleArcadeLevels(game,time(c));
  if(!c.active||(!free&&!isAvailable(id))||(free&&(!canFree(game)||!Number.isInteger(level)||level<1||level>levels.length||level>unlockedLevel(game,freeProgress))))return;
  if(!free&&game==='tetris'&&!verified){startWarehouse();return;}
  const subtitle=free?'Livello '+level+' · '+levels[level-1].name:game==='bricks'?'Agenti M e C, alternatevi ai comandi a ogni rilancio. Chi osserva può aiutare chi gioca!':game==='memory'?'Agenti M e C, alternatevi a ogni tentativo. Aiutatevi a ricordare dove avete visto le immagini!':game==='tetris'?'Uno sposta, l’altro ruota e posa. Completate cinque scaffali e scambiatevi i ruoli ogni cinque regali.':'Un agente guida, l’altro osserva e suggerisce la strada. Scambiatevi quando volete!';
@@ -142,7 +142,7 @@ function startArcade(game,level=null,verified=false){
   if(!canFree(game))return;freeProgress=finishLevel(game,level,freeProgress);saveFree();updateLabProgress();
   if(cleanup){cleanup();cleanup=null;}
   body.append(node('p','Livello '+level+' completato!','mini-reward-big'));
-  if(level<levels.length)body.append(button('Livello successivo →',()=>startArcade(game,level+1)));
+  if(level<visibleArcadeLevels(game,time()).length)body.append(button('Livello successivo →',()=>startArcade(game,level+1)));
   else body.append(node('p','Avete superato tutti i livelli di questo gioco!'));
   body.append(button('Rigioca',()=>startArcade(game,level)),button('Tutti i livelli',()=>freeMenu(game)));
  }});
@@ -340,10 +340,10 @@ const missionVisuals={
  pacman:{icon:'●',short:'Raccogliete biscotti e stelle nel labirinto.'}
 };
 
-function updateLabProgress(){
+function updateLabProgress(now=time()){
  for(const game of Object.keys(gameMissions)){
   const tile=$('free-'+game+'-open');if(!tile)continue;
-  const total=LEVELS[game].length,done=Math.min(total,unlockedLevel(game,freeProgress)-1);
+  const total=visibleArcadeLevels(game,now).length,done=Math.min(total,unlockedLevel(game,freeProgress)-1);
   updateDots(tile,done,total);
  }
  const pong=$('free-pong-open');if(pong){let done=0;try{const p=JSON.parse(localStorage.getItem('lumi-rudy:new-york-pong:'+(preview?'preview':'real')+':free')||'{}');done=Number.isInteger(p.completed)?Math.max(0,Math.min(3,p.completed)):0;}catch{}updateDots(pong,done,3);}
@@ -378,7 +378,9 @@ function sync(){
   const setter='set'+game.charAt(0).toUpperCase()+game.slice(1);
   window.ElfAgentLab?.[setter]?.(acquired);
  }
- updateLabProgress();
+ updateLabProgress(t);
+ if(session?.mode==='free'&&session.id===gameMissions.bricks&&session.menuCount!==undefined&&
+    session.menuCount!==visibleArcadeLevels('bricks',t).length&&canFree('bricks'))freeMenu('bricks');
  const key=JSON.stringify([items.map(x=>[x.mission.id,x.state]),c.keyboard,preview]);
  if(key===signature)return;signature=key;
  const section=$('mini-section'),list=$('mini-list'),archive=$('mini-archive'),rewards=$('mini-rewards');

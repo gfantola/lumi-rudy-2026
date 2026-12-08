@@ -40,3 +40,10 @@ export function finishLevel(game,level,progress){
  if(!Number.isInteger(level)||level<1||level>max||level>current)return {...progress};
  return {...progress,[game]:Math.min(max+1,Math.max(current,level+1))};
 }
+
+// Reveal in Rome time; never rewrite saved progress.
+export const BRICKS_EXPANSION_AT=Date.parse('2026-12-09T14:00:00+01:00');
+export function visibleArcadeLevels(game,now){
+ const levels=LEVELS[game];
+ return game==='bricks'&&!(now>=BRICKS_EXPANSION_AT)?levels.slice(0,5):levels;
+}

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {BRICK_COLORS,NEW_BRICKS_LEVELS} from './bricks-boards.mjs';
 import {createBricksState, stepBricks} from './bricks.mjs';
-import {LEVELS, unlockedLevel, finishLevel} from './free-levels.mjs';
+import {LEVELS, unlockedLevel, finishLevel, visibleArcadeLevels} from './free-levels.mjs';
 
 test('cinque livelli originali, missione e controlli di configurazione intatti',()=>{
  assert.deepEqual(LEVELS.bricks.slice(0,5).map(x=>Object.values(x.config)),[[4,1,116],[5,1.10,108],[5,1.22,96],[6,1.35,86],[6,1.50,76]]);
@@ -46,4 +46,14 @@ test('salvataggio precedente preservato, sblocco sequenziale, altri giochi intat
  assert.deepEqual(finishLevel('bricks',4,p),p);
  for(let i=6;i<=15;i++)p=finishLevel('bricks',i,p);
  assert.deepEqual(p,{bricks:16,memory:3});assert.equal(unlockedLevel('bricks',p),16);
+});
+
+test('espansione invisibile fino alle 14:00 di Roma senza alterare i salvataggi',()=>{
+ const before=Date.parse('2026-12-09T13:59:59.999+01:00'),after=Date.parse('2026-12-09T14:00:00+01:00');
+ const saved={bricks:9,memory:3};
+ assert.equal(visibleArcadeLevels('bricks',before).length,5);
+ assert.equal(visibleArcadeLevels('bricks',after).length,15);
+ assert.equal(unlockedLevel('bricks',saved),9);
+ assert.equal(visibleArcadeLevels('memory',before),visibleArcadeLevels('memory',after));
+ assert.deepEqual(saved,{bricks:9,memory:3});
 });
