@@ -108,12 +108,12 @@ window.ELF_DAYS = {
     "emoji": "🤒"
   },
   "12": {
-    "image": "cartolina-12-dicembre.png",
-    "imageAlt": "Lumi fa stretching sul tappetino mentre Rudy addenta un peso di marshmallow.",
+    "image": "cartolina-12-dicembre-indizio.webp",
+    "imageAlt": "Lumi fa stretching mentre Rudy addenta un peso di marshmallow. Sul ripiano della libreria, a destra, si vedono una stellina dorata e un guanto rosso.",
     "place": "base",
     "title": "Riabilitazione elfica",
     "headline": "Operazione: recupero energie",
-    "text": "Stiamo molto meglio! Il dottor Pan di Zenzero ha autorizzato la nostra ginnastica elfica. Rudy ha già mangiato uno dei pesi di marshmallow. Lumi cerca di riportare ordine in palestra. Grazie per esservi presi cura di noi, agenti!",
+    "text": "Agenti M e C, il dottor Pan di Zenzero ci ha dato il via libera! Lumi fa stretching. Rudy dice che mangiare un peso di marshmallow vale come allenamento. Prima di tornare in servizio, guardate bene l’armadio sulla destra: su un ripiano abbiamo lasciato due oggetti vicini. Teneteli a mente: dalle 14 vi serviranno nel Magazzino di Babbo Natale!",
     "emoji": "🏋️"
   },
   "13": {

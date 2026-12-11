@@ -15,7 +15,7 @@ const catalog=buildCatalog([
  {id:'valigia-rudy',game:'luggage',title:'La borsa delle racchette',description:'Rudy ha trovato qualcosa in fondo alla borsa.',unlockAt:'2026-12-17T14:00+01:00',enabled:true},
  {id:'spartito-rudy-natale',game:'score',title:'Il mistero del maestro Rudy',description:'Ricostruite lo spartito con gli otto frammenti e suonatelo insieme.',unlockAt:'2026-12-23T14:00+01:00',enabled:true,requires:Object.keys(fragmentByMission)},
  {id:'archivio-polo',game:'memory',title:'L’archivio del Polo Nord',description:'Rudy ha mescolato le schede del magazzino. Ritrovate tutte le coppie, alternandovi a ogni turno: ricordare insieme è più facile!',unlockAt:'2026-12-09T14:00+01:00',enabled:true},
- {id:'magazzino-regali',game:'tetris',title:'Il magazzino di Babbo Natale',description:'La scheda recuperata indica lo scaffale con la stella dorata. Sistemate cinque file complete di regali, collaborando ai comandi.',unlockAt:'2026-12-12T14:00+01:00',enabled:true,requires:['archivio-polo']},
+ {id:'magazzino-regali',game:'tetris',title:'Il magazzino di Babbo Natale',description:'Ritrovate nello stesso scaffale i due oggetti della cartolina, poi sistemate cinque file complete di regali.',unlockAt:'2026-12-12T14:00+01:00',enabled:true,requires:['archivio-polo']},
  {id:'labirinto-biscotti',game:'pacman',title:'Il labirinto dei biscotti',description:'Rudy ha sparpagliato le provviste nel labirinto delle lanterne. Raccogliete biscotti e stelle, evitando i pupazzi di neve e aiutandovi lungo il percorso.',unlockAt:'2026-12-18T14:00+01:00',enabled:true}
 ]);
 const registry=createGameRegistry();registry.register('bricks',mountBricks);registry.register('memory',mountMemory);registry.register('tetris',mountTetris);registry.register('pacman',mountPacman);
@@ -42,7 +42,7 @@ function close(){if(cleanup){cleanup();cleanup=null;}session=null;if(dialog?.ope
 function open(title,subtitle){setup();close();headline.textContent=title;subhead.textContent=subtitle;try{dialog.showModal();return true;}catch{return false;}}
 function reward(id){
  if(id==='muro-ghiaccio')return ['Chiave musicale e frammento',KEY_ORDER.join(' → ')];
- if(id==='archivio-polo')return ['Planimetria e frammento','Consultate la planimetria per scegliere lo scaffale giusto.'];
+ if(id==='archivio-polo')return ['Scheda del magazzino e frammento','Conservate questa scheda: vi aiuterà a interpretare la cartolina del 12 dicembre.'];
  if(id===finaleId)return [finaleTitle,'Otto frammenti, una melodia. Grazie per averla suonata insieme!'];
  if(id==='cassaforte-rudy')return ['Il segreto della cassaforte','Avete trovato il frammento F dello spartito segreto di Rudy. Lo ritrovate nell’Archivio condiviso!'];
  return ['Frammento musicale','Conservate questa battuta nell’archivio.'];
@@ -147,37 +147,64 @@ function startArcade(game,level=null,verified=false){
   body.append(button('Rigioca',()=>startArcade(game,level)),button('Tutti i livelli',()=>freeMenu(game)));
  }});
 }
-const shelves=[{id:'A',symbol:'●',label:'Cerchio'},{id:'B',symbol:'▲',label:'Triangolo'},{id:'C',symbol:'◆',label:'Rombo'},{id:'D',symbol:'★',label:'Stella dorata'},{id:'E',symbol:'■',label:'Quadrato'},{id:'F',symbol:'♥',label:'Cuore'}];
-function shelfGrid(action=null){
+const shelfMarks={
+ star:{label:'Stellina dorata',path:'M16 2l4.3 8.5 9.5 1.4-6.9 6.7 1.7 9.5L16 23.6l-8.6 4.5L9 18.6l-6.9-6.7 9.5-1.4Z',fill:'#e5af36',line:'#795019'},
+ mitten:{label:'Guanto rosso',path:'M12 14V8a6.6 6.6 0 0 1 13.2 0v9.2c0 3.8-2 6.1-3.1 7.2V29H11v-4.1l-5.8-7a3 3 0 0 1 4.5-4Z',fill:'#c83836',line:'#7a201d'},
+ bell:{label:'Campanella',shape:'●',fill:'#d28547'},
+ pine:{label:'Abete',shape:'▲',fill:'#407e59'},
+ heart:{label:'Cuore',shape:'♥',fill:'#a74d87'},
+ diamond:{label:'Rombo',shape:'◆',fill:'#437b9d'}
+};
+const shelves=[
+ {id:'A',items:['bell','heart']},{id:'B',items:['mitten','pine']},
+ {id:'C',items:['diamond','bell']},{id:'D',items:['star','heart']},
+ {id:'E',items:['star','mitten']},{id:'F',items:['pine','diamond']}
+];
+function markIcon(mark){
+ const icon=svg('svg',{viewBox:'0 0 32 32','aria-hidden':'true',class:'warehouse-mark'});
+ if(mark.path)icon.append(svg('path',{d:mark.path,fill:mark.fill,stroke:mark.line,'stroke-width':1.3,'stroke-linejoin':'round'}));
+ else icon.append(svg('text',{x:16,y:24,fill:mark.fill,'text-anchor':'middle','font-size':24},mark.shape));
+ return icon;
+}
+function shelfGrid(action){
  const grid=node('div',undefined,'warehouse-grid');
  for(const shelf of shelves){
-  const card=action?button('',()=>action(shelf.id),'warehouse-shelf'):node('div',undefined,'warehouse-shelf');
-  const icon=node('span',shelf.symbol,'warehouse-symbol'+(shelf.id==='D'?' gold':''));
-  icon.setAttribute('aria-hidden','true');
-  const packages=node('span',undefined,'warehouse-packages');packages.setAttribute('aria-hidden','true');
-  for(let i=0;i<6;i++)packages.append(node('i'));
-  card.append(node('strong','Scaffale '+shelf.id),packages,icon,node('span',shelf.label,'warehouse-label'));
-  if(action)card.setAttribute('aria-label','Scaffale '+shelf.id+', '+shelf.label);
+  const card=button('',()=>action(shelf),'warehouse-shelf');
+  const icons=node('span',undefined,'warehouse-marks');
+  const labels=shelf.items.map(key=>shelfMarks[key].label);
+  for(const key of shelf.items)icons.append(markIcon(shelfMarks[key]));
+  card.append(node('strong','Scaffale '+shelf.id),icons,node('span',labels.join(' e '),'warehouse-label'));
+  card.setAttribute('aria-label','Scaffale '+shelf.id+', '+labels.join(' e '));
   grid.append(card);
  }
  return grid;
 }
 function warehouseDocument(){
  const paper=node('article',undefined,'warehouse-document');
- paper.append(node('div','POLO NORD · DOCUMENTO RISERVATO','warehouse-meta'),node('h3','Planimetria del magazzino'),shelfGrid(),node('p','Il documento musicale è custodito nello scaffale contrassegnato dalla stella dorata.','warehouse-instruction'),node('p','Il 12 dicembre consultate questa scheda prima di scegliere lo scaffale.','warehouse-note'));
+ paper.append(node('div','POLO NORD · DOCUMENTO RISERVATO','warehouse-meta'),node('h3','Scheda del magazzino'),
+   node('p','Quando arriva la cartolina della riabilitazione elfica del 12 dicembre, osservate gli oggetti che Lumi e Rudy hanno lasciato vicini nell’armadio.','warehouse-instruction'),
+   node('p','Il magazzino ha scaffali diversi: non conta la posizione, contano i due oggetti insieme.','warehouse-note'));
  return paper;
 }
+function warehousePostcard(){
+ const day=window.ELF_DAYS?.['12'];
+ const panel=node('details',undefined,'warehouse-postcard');
+ panel.append(node('summary','Rivedi la cartolina della riabilitazione'));
+ if(day?.image){
+  const img=node('img');img.src=day.image;img.alt=day.imageAlt;img.width=1536;img.height=1024;
+  const zoom=node('a','Ingrandisci la cartolina');zoom.href=day.image;zoom.target='_blank';zoom.rel='noopener';
+  panel.append(img,zoom);
+ }else panel.append(node('p','Se la cartolina non si carica, riaprite la comunicazione del 12 dicembre dalla centrale.'));
+ return panel;
+}
 function startWarehouse(){
- if(!isAvailable('magazzino-regali')||!open('Il magazzino di Babbo Natale','Prima di sistemare i regali, individuate lo scaffale indicato nel documento recuperato.'))return;
+ if(!isAvailable('magazzino-regali')||!open('Il magazzino di Babbo Natale','Prima di sistemare i regali, trovate lo scaffale che custodisce l’indizio degli elfi.'))return;
  session={id:'magazzino-regali',mode:'mission'};
  const feedback=node('p','','warehouse-feedback');feedback.setAttribute('role','status');
- const documentPanel=node('div');documentPanel.hidden=true;
- const consult=button('Consulta la planimetria recuperata',()=>{documentPanel.hidden=!documentPanel.hidden;consult.textContent=documentPanel.hidden?'Consulta la planimetria recuperata':'Chiudi la planimetria';});
- documentPanel.append(warehouseDocument());
- body.append(node('p','Un agente consulti il documento, l’altro scelga lo scaffale corretto.'),consult,documentPanel,shelfGrid(id=>{
+ body.append(node('p','Un agente osservi l’armadio nella cartolina; l’altro cerchi lo scaffale con gli stessi due oggetti. Dovete trovarli insieme.'),warehousePostcard(),shelfGrid(shelf=>{
   if(!isAvailable('magazzino-regali'))return;
-  if(id==='D'){startArcade('tetris',null,true);return;}
-  feedback.textContent='Questo non è lo scaffale giusto. Controllate il simbolo nella planimetria e riprovate.';
+  if(shelf.items.includes('star')&&shelf.items.includes('mitten')){startArcade('tetris',null,true);return;}
+  feedback.textContent='Non è questo. Controllate che ci siano entrambi gli oggetti, poi riprovate.';
  }),feedback);
 }
 function svg(tag,attrs={},text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==undefined)e.textContent=text;return e;}
@@ -336,7 +363,7 @@ const missionVisuals={
  bricks:{icon:'❄',short:'Liberate la trasmissione congelata.'},
  score:{icon:'♫',short:'Riordinate e suonate lo spartito.'},
  memory:{icon:'✦',short:'Ritrovate tutte le coppie.'},
- tetris:{icon:'▦',short:'Sistemate cinque scaffali di regali.'},
+ tetris:{icon:'▦',short:'Seguite l’indizio della cartolina, poi sistemate cinque file di regali.'},
  pacman:{icon:'●',short:'Raccogliete biscotti e stelle nel labirinto.'}
 };
 
@@ -359,7 +386,7 @@ function documentPreview(id){
  if(fragmentByMission[id])return makeStaff(fragmentByMission[id],cards[fragmentByMission[id]],true);
  const v=node('div',undefined,'document-illustration');
  if(id==='muro-ghiaccio'){const key=node('span','C · A · D · B','document-key');v.append(key);}
- else if(id==='archivio-polo'){const sheet=node('span','★','document-sheet');v.append(sheet);}
+ else if(id==='archivio-polo'){const sheet=node('span','▤','document-sheet');v.append(sheet);}
  else v.append(node('span','✉','document-envelope'));
  return v;
 }

@@ -36,3 +36,13 @@
 .free-level-grid .bricks-level-card:disabled{opacity:.68}
 #free-bricks-open .lab-dots{flex-wrap:wrap}
 #free-bricks-open .lab-dot{flex:0 0 7px}
+
+.warehouse-marks{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}
+.warehouse-mark{width:29px;height:29px;flex:none}
+.warehouse-label{line-height:1.2}
+.warehouse-postcard{margin:.75rem 0 1rem;padding:.65rem .8rem;border:1px solid #c4cbb5;border-radius:12px;background:#fffaf0;color:#26382d}
+.warehouse-postcard summary{cursor:pointer;font-weight:700;min-height:44px;align-content:center}
+.warehouse-postcard img{display:block;width:100%;height:auto;max-width:680px;margin:.45rem auto;border-radius:8px}
+.warehouse-postcard a{display:inline-flex;align-items:center;min-height:44px;color:#245441;text-decoration:underline}
+.warehouse-marks{padding:0 2px 4px;border-bottom:2px solid #c5a471;width:min(88%,94px)}
+@media(max-width:370px){.warehouse-marks{gap:4px}.warehouse-mark{width:24px;height:24px}}
