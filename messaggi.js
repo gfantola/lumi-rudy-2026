@@ -117,12 +117,12 @@ window.ELF_DAYS = {
     "emoji": "🏋️"
   },
   "13": {
-    "image": "cartolina-13-dicembre.png",
-    "imageAlt": "Accanto al camino, Rudy mostra a Lumi un biglietto con una pallina da tennis disegnata sopra.",
+    "image": "cartolina-13-dicembre-tennis.webp",
+    "imageAlt": "Lumi e Rudy giocano a tennis di notte su un campo improvvisato davanti al camino.",
     "place": "base",
-    "title": "Un giorno di riposo",
-    "headline": "La squadra si prepara",
-    "text": "Agenti, anche le squadre speciali hanno bisogno di riposo. Oggi ricarichiamo le energie. Rudy ha trovato un biglietto con una pallina disegnata sopra: chissà che cosa significa!",
+    "title": "Tennis di mezzanotte",
+    "headline": "Doveva essere un giorno di riposo…",
+    "text": "Agenti M e C, il piano era riposarci. Poi Rudy ha trovato una pallina da tennis. Lumi ha teso un nastro in salotto e ha detto: «Solo un palleggio». Diciassette palleggi dopo ci è tornato in mente che era notte fonda. Se stamattina trovate un campo in miniatura vicino al camino… non avete visto niente! Oggi niente missione: ci riposiamo sul serio. Forse.",
     "emoji": "🎾"
   },
   "14": {

@@ -1,6 +1,10 @@
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
-Versione della centrale: **2.45**. Portale genitore: **2.28**. Progetto familiare, statico e senza backend proprietario.
+Versione della centrale: **2.46**. Portale genitore: **2.28**. Progetto familiare, statico e senza backend proprietario.
+
+## Tennis di mezzanotte (v2.46)
+
+Il 13 dicembre Lumi e Rudy raccontano la partita notturna davanti al camino. Nuova cartolina, giorno di riposo senza nuova missione e progressi invariati.
 
 ## L’indizio degli scaffali (v2.45)
 
