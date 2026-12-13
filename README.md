@@ -1,3 +1,7 @@
+## Una partenza a sorpresa (v2.47)
+
+Nel messaggio del 14 dicembre Babbo Natale affida a Lumi e Rudy una missione improvvisa a New York. Cartolina, calendario e sfida di tennis del 15 invariati.
+
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
 Versione della centrale: **2.46**. Portale genitore: **2.28**. Progetto familiare, statico e senza backend proprietario.

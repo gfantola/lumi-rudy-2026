@@ -130,8 +130,8 @@ window.ELF_DAYS = {
     "imageAlt": "Appena arrivati a Flushing Meadows, Lumi e Rudy seguono il segnale verso i campi da tennis di New York.",
     "place": "newyork",
     "title": "Oltreoceano",
-    "headline": "Missione 02 • Destinazione New York",
-    "text": "Siamo arrivati nella Grande Mela! Un segnale della Sfera dell’Intesa proviene dai campi di Flushing Meadows, dove si gioca lo US Open. Oggi esploriamo la città; domani serviranno due racchette e due agenti pronti a fare squadra!",
+    "headline": "Missione 02 • Una partenza a sorpresa",
+    "text": "Agenti M e C, ieri sera stavamo ancora arrotolando il nastro del campo quando è arrivato un messaggio urgente di Babbo Natale: «Lumi, Rudy, ho una missione importante per voi. Partite subito per New York!» Abbiamo fatto le valigie in fretta e adesso siamo a Flushing Meadows, dove si gioca lo US Open. È da qui che arriva il segnale della Sfera dell’Intesa. Oggi seguiamo la traccia; domani ci serviranno due racchette e due agenti pronti a fare squadra!",
     "emoji": "✈️"
   },
   "15": {
