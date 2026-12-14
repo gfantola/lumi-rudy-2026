@@ -1,10 +1,14 @@
+## La busta in tribuna (v2.48)
+
+Il messaggio del 16 dicembre collega la busta dorata nella cartolina al primo indizio di **Mistero in tribuna**. Gli indizi compaiono uno per volta sopra la griglia, con indicazioni più chiare sulle file. Cartolina, soluzioni, calendario e progressi sono invariati.
+
 ## Una partenza a sorpresa (v2.47)
 
 Nel messaggio del 14 dicembre Babbo Natale affida a Lumi e Rudy una missione improvvisa a New York. Cartolina, calendario e sfida di tennis del 15 invariati.
 
 # Elf Mission Control — Lumi & Rudy · Natale 2026
 
-Versione della centrale: **2.46**. Portale genitore: **2.28**. Progetto familiare, statico e senza backend proprietario.
+Versione della centrale: **2.48**. Portale genitore: **2.28**. Progetto familiare, statico e senza backend proprietario.
 
 ## Tennis di mezzanotte (v2.46)
 
