@@ -307,14 +307,14 @@ function startSafe(mission){
  draw();
 }
 function startStands(mission){
- if(!isAvailable(mission.id)||!open(mission.title,'Un agente legge l’indizio, l’altro cerca l’oggetto. Poi scambiatevi.'))return;
+ if(!isAvailable(mission.id)||!open(mission.title,'Il primo indizio è quello della busta dorata. Uno legge, l’altro cerca. Poi scambiatevi.'))return;
  session={id:mission.id,mode:'mission'};
  const seats=['🧣','🧢','🎈','🧤','📷','🎾','🧃','🎟️','🍿','🧢','🧸','📣','🥨','🎁','🧤','🔑','📷','🧣','🎟️','🎈','☕','🎾','🧢','🧃'];
  const targets=[
-  [7,'Serve per entrare. Cercatelo nella seconda fila, dalla parte sinistra.'],
-  [21,'Rimbalza sul campo. Cercatela nell’ultima fila.'],
-  [11,'Aiuta a farsi sentire. Cercatelo sul bordo destro.'],
-  [15,'Può aprire una serratura. Cercatela nella terza fila.']
+  [7,'Per entrare allo stadio lo mostri all’ingresso. Cercatelo nella seconda fila dall’alto, verso sinistra.'],
+  [21,'È tonda e rimbalza quando la colpite con la racchetta. Cercatela nell’ultima fila in basso.'],
+  [11,'Fa arrivare la vostra voce fino in fondo allo stadio. Cercatelo all’estremità destra della seconda fila dall’alto.'],
+  [15,'È piccola, di metallo e apre una serratura. Cercatela nella terza fila dall’alto.']
  ];
  const clue=node('p',undefined,'mini-key'),feedback=node('p','','mini-muted'),grid=node('div',undefined,'rudy-stands');
  clue.setAttribute('aria-live','polite');feedback.setAttribute('role','status');
