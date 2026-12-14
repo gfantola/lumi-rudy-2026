@@ -151,7 +151,7 @@ window.ELF_DAYS = {
     "place": "newyork",
     "title": "Ultimo giorno a New York",
     "headline": "Mistero in tribuna",
-    "text": "Agenti, qualcuno ha lasciato un indizio sugli spalti. Dalle 14, cercate gli oggetti nascosti in Missioni. Se la Sfera dell’Intesa aspetta ancora di essere ritrovata, potete tornare alla sfida di ieri.",
+    "text": "Agenti, vedete la busta dorata sotto il sedile? Dentro c’è il primo indizio! Dalle 14 aprite Missioni → Mistero in tribuna. Sopra la griglia dei posti troverete il messaggio della busta: uno lo legge, l’altro cerca l’oggetto. Ogni volta che ne trovate uno, apparirà il prossimo indizio. Se non avete ancora ritrovato la Sfera dell’Intesa, potete tornare alla sfida di ieri.",
     "emoji": "🗽"
   },
   "17": {
