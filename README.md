@@ -1,3 +1,7 @@
+## Due penne da agenti (v2.49)
+
+Il messaggio e la cartolina del 17 dicembre uniscono il regalo a casa (due penne con le teste degli elfi) alla mini missione **La borsa delle racchette**. Il regalo non è necessario al gioco: alle 14:00 ora italiana si apre la tasca sullo schermo per ottenere il frammento D. Gli sblocchi e i progressi delle altre missioni non cambiano.
+
 ## La busta in tribuna (v2.48)
 
 Il messaggio del 16 dicembre collega la busta dorata nella cartolina al primo indizio di **Mistero in tribuna**. Gli indizi compaiono uno per volta sopra la griglia, con indicazioni più chiare sulle file. Cartolina, soluzioni, calendario e progressi sono invariati.

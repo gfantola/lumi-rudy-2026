@@ -27,7 +27,12 @@ window.ELF_DAYS = {
     "effect": "flight",
     "image": "vienna-volo.webp",
     "imageAlt": "Lumi consulta la mappa e Rudy pilota un aereo rosso e verde sopra le Alpi innevate",
-    "communications": [{ "headline": "Comunicazione riservata", "text": "Agenti M e C, prima di partire abbiamo consegnato ai vostri genitori una busta riservata contenente il codice segreto per attivare la posta. Chiedete loro l’autorizzazione. Da oggi potrete scriverci quando siamo in missione. Tenete d’occhio la posta: potremmo avere bisogno del vostro aiuto!" }]
+    "communications": [
+      {
+        "headline": "Comunicazione riservata",
+        "text": "Agenti M e C, prima di partire abbiamo consegnato ai vostri genitori una busta riservata contenente il codice segreto per attivare la posta. Chiedete loro l’autorizzazione. Da oggi potrete scriverci quando siamo in missione. Tenete d’occhio la posta: potremmo avere bisogno del vostro aiuto!"
+      }
+    ]
   },
   "4": {
     "image": "cartolina-4-dicembre.webp",
@@ -155,12 +160,12 @@ window.ELF_DAYS = {
     "emoji": "🗽"
   },
   "17": {
-    "image": "cartolina-17-dicembre.webp",
-    "imageAlt": "Alla base, Lumi indica la tasca interna della borsa delle racchette mentre Rudy la tiene aperta.",
+    "image": "cartolina-17-dicembre-penne.webp",
+    "imageAlt": "Lumi e Rudy aprono la borsa delle racchette: dalla tasca spuntano due penne rosse con una testolina da elfo.",
     "place": "base",
     "title": "Rientro dagli Stati Uniti",
-    "headline": "Di nuovo a casa!",
-    "text": "Siamo tornati alla base! Rudy sostiene di aver svuotato la borsa delle racchette. Lui e Lumi non sono d’accordo sulla tasca interna. Dalle 14 potete dare un’occhiata in Missioni.",
+    "headline": "Due penne da agenti!",
+    "text": "Agenti M e C, siamo tornati! Rudy giurava di aver svuotato la borsa delle racchette, ma dalla tasca spuntavano due cappellini rossi. Sono le vostre penne da agenti, una per ciascuno! Usatele per annotare gli indizi. Dalle 14 aprite Missioni → La borsa delle racchette: nella tasca sullo schermo c’è ancora una sorpresa.",
     "emoji": "🏠",
     "missionComplete": "intesa",
     "missionName": "Missione 02 · New York – Sfera dell’Intesa"
