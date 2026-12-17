@@ -180,7 +180,7 @@ window.ELF_DAYS = {
     "emoji": "📸"
   },
   "19": {
-    "image": "cartolina-19-dicembre-liane.webp",
+    "image": "cartolina-19-dicembre-liane-v2.webp",
     "imageAlt": "Nel bagno di casa, Rudy si dondola su una liana di carta igienica mentre Lumi lo guarda dal bordo della vasca.",
     "place": "base",
     "title": "La giungla in bagno",

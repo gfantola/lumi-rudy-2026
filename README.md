@@ -1,3 +1,7 @@
+## Nuova cartolina delle liane (v2.53)
+
+Aggiornata l’illustrazione del 19 dicembre: il bagno diventa una foresta di carta igienica. Testi e calendario invariati.
+
 ## Nuova cartolina Polaroid (v2.52)
 
 Aggiornata l’illustrazione del 18 dicembre con Lumi e Rudy nello stile della serie; messaggio e missioni invariati.
