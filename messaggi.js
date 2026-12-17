@@ -180,13 +180,13 @@ window.ELF_DAYS = {
     "emoji": "📸"
   },
   "19": {
-    "image": "cartolina-18-dicembre.webp",
-    "imageAlt": "Alla base, Lumi e Rudy studiano una trasmissione con lanterne e una mappa.",
+    "image": "cartolina-19-dicembre-liane.webp",
+    "imageAlt": "Nel bagno di casa, Rudy si dondola su una liana di carta igienica mentre Lumi lo guarda dal bordo della vasca.",
     "place": "base",
-    "title": "Un giorno in più alla base",
-    "headline": "Le valigie possono aspettare",
-    "text": "Agenti, il segnale dell’ultimo tesoro va e viene. Restiamo alla base ancora un giorno per studiare la mappa: ci sono lanterne dappertutto! Rudy nel frattempo ha già preparato cinque sciarpe. I calzini, invece, risultano ancora dispersi.",
-    "emoji": "🗺️"
+    "title": "La giungla in bagno",
+    "headline": "Operazione Liane",
+    "text": "Agenti M e C, oggi restiamo alla base per studiare la mappa. Rudy, nel frattempo, ha trasformato il bagno in una giungla. Dice che il volo da una liana all’altra gli è riuscito benissimo. Per l’atterraggio, chiedete allo spazzolino. Firmato: Lumi.",
+    "emoji": "🧻"
   },
   "20": {
     "image": "cartolina-19-dicembre.webp",

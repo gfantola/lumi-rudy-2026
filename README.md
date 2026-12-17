@@ -1,3 +1,7 @@
+## Operazione Liane (v2.51)
+
+Sabato 19 dicembre la cartolina racconta la marachella delle liane di carta igienica. L’illustrazione riprende la disposizione del bagno senza pubblicare la foto originale. Nessuno sblocco o viaggio cambia: partenza la notte 20–21 e rientro il 23.
+
 ## Operazione Polaroid e partenza posticipata (v2.50)
 
 Il 18 dicembre introduce due Polaroid da lasciare a casa e una cartolina illustrata originale (nessuna foto dei bambini viene caricata). Il Labirinto dei biscotti resta alle 14:00 e non richiede preparativi. Gli elfi restano alla base fino al 20; arrivano a Kyoto il 21, insieme alla prova delle lanterne. Betlemme il 22 e rientro alla base il 23 restano invariati.
