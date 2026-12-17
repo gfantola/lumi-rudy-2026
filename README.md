@@ -1,3 +1,7 @@
+## Nuova cartolina Polaroid (v2.52)
+
+Aggiornata l’illustrazione del 18 dicembre con Lumi e Rudy nello stile della serie; messaggio e missioni invariati.
+
 ## Operazione Liane (v2.51)
 
 Sabato 19 dicembre la cartolina racconta la marachella delle liane di carta igienica. L’illustrazione riprende la disposizione del bagno senza pubblicare la foto originale. Nessuno sblocco o viaggio cambia: partenza la notte 20–21 e rientro il 23.

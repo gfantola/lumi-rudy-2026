@@ -171,8 +171,8 @@ window.ELF_DAYS = {
     "missionName": "Missione 02 · New York – Sfera dell’Intesa"
   },
   "18": {
-    "image": "cartolina-18-dicembre-polaroid.webp",
-    "imageAlt": "Due Polaroid illustrate sul comodino mostrano ciascuna un piccolo elfo accanto al cuscino di un agente addormentato.",
+    "image": "cartolina-18-dicembre-polaroid-v2.webp",
+    "imageAlt": "Lumi e Rudy mostrano due Polaroid: in ciascuna un elfo fa la guardia accanto al cuscino di un agente addormentato.",
     "place": "base",
     "title": "Operazione Polaroid",
     "headline": "Presi… nel sonno!",
