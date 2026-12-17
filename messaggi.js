@@ -171,31 +171,31 @@ window.ELF_DAYS = {
     "missionName": "Missione 02 · New York – Sfera dell’Intesa"
   },
   "18": {
-    "image": "cartolina-18-dicembre.webp",
-    "imageAlt": "Alla base, Lumi e Rudy ricevono una trasmissione con lanterne e un labirinto illuminato da biscotti.",
+    "image": "cartolina-18-dicembre-polaroid.webp",
+    "imageAlt": "Due Polaroid illustrate sul comodino mostrano ciascuna un piccolo elfo accanto al cuscino di un agente addormentato.",
     "place": "base",
-    "title": "Una pista misteriosa",
-    "headline": "Un messaggio da molto lontano",
-    "text": "Una nuova trasmissione è arrivata dal Polo Nord. Ci sono lanterne, una mappa e un simbolo che non riconosciamo. Rudy dice che è un biscotto, e stavolta ha ragione! Le provviste sono finite in un labirinto. Dopo le 14 vi aspetta una mini missione: uno guidi e l’altro osservi il percorso. Scambiatevi i ruoli quando volete!",
-    "emoji": "🏮"
+    "title": "Operazione Polaroid",
+    "headline": "Presi… nel sonno!",
+    "text": "Agenti M e C, stanotte abbiamo fatto un turno di guardia speciale: Lumi accanto all’agente M, Rudy accanto all’agente C. Voi non vi siete accorti di nulla, ma noi abbiamo le prove! Cercate le due Polaroid: una a testa. P.S. Rudy giura di non aver russato. Peccato che le foto non abbiano l’audio! Dalle 14 sul sito vi aspetta anche il Labirinto dei biscotti.",
+    "emoji": "📸"
   },
   "19": {
+    "image": "cartolina-18-dicembre.webp",
+    "imageAlt": "Alla base, Lumi e Rudy studiano una trasmissione con lanterne e una mappa.",
+    "place": "base",
+    "title": "Un giorno in più alla base",
+    "headline": "Le valigie possono aspettare",
+    "text": "Agenti, il segnale dell’ultimo tesoro va e viene. Restiamo alla base ancora un giorno per studiare la mappa: ci sono lanterne dappertutto! Rudy nel frattempo ha già preparato cinque sciarpe. I calzini, invece, risultano ancora dispersi.",
+    "emoji": "🗺️"
+  },
+  "20": {
     "image": "cartolina-19-dicembre.webp",
     "imageAlt": "Rudy riempie la valigia di sciarpe, mentre Lumi gli mostra il calzino che ha dimenticato.",
     "place": "base",
     "title": "Preparativi per l’Oriente",
-    "headline": "Si parte ancora!",
-    "text": "Domani raggiungeremo un luogo molto lontano, dove abbiamo captato un segnale dell’ultimo tesoro. Le valigie sono quasi pronte. Rudy ha portato cinque sciarpe e nemmeno un paio di calzini.",
+    "headline": "Stanotte si parte!",
+    "text": "Agenti, il segnale dell’ultimo tesoro adesso è forte e chiaro. Stanotte partiamo per un posto lontanissimo! Lumi ha controllato la mappa. Rudy ha finalmente trovato i calzini: erano già nella valigia, sotto la quinta sciarpa.",
     "emoji": "🧳"
-  },
-  "20": {
-    "image": "cartolina-20-dicembre.webp",
-    "imageAlt": "Tra le lanterne di Kyoto, Lumi e Rudy scorgono il riflesso di una stella in una vasca di pietra.",
-    "place": "kyoto",
-    "title": "Lanterne di Kyoto",
-    "headline": "Missione 03 • Giappone",
-    "text": "Agenti, siamo a Kyoto! Tra le lanterne e i giardini abbiamo scoperto una traccia della Stella della Meraviglia. La magia sembra rispondere a chi osserva con attenzione e si fida del compagno. Domani vi chiederemo aiuto.",
-    "emoji": "🏮"
   },
   "21": {
     "image": "cartolina-21-dicembre.webp",
@@ -203,7 +203,7 @@ window.ELF_DAYS = {
     "place": "kyoto",
     "title": "Il sentiero delle lanterne",
     "headline": "La prova della fiducia",
-    "text": "La Stella è nascosta alla fine di un sentiero. Per raggiungerla dovrete ricordare insieme la sequenza delle lanterne. Un agente osserva e guida, l’altro ricostruisce il percorso. Poi invertite i ruoli. Ogni aiuto conta!",
+    "text": "Agenti, siamo arrivati a Kyoto! Tra le lanterne del giardino abbiamo trovato la pista della Stella della Meraviglia. La Stella è nascosta alla fine del sentiero: uno di voi osserva e guida, l’altro ricostruisce la sequenza delle lanterne. Poi scambiatevi i ruoli!",
     "emoji": "⭐",
     "effect": "special-lanterns",
     "treasure": "meraviglia"
