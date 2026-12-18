@@ -290,3 +290,6 @@ Dal decimo tentativo, i simboli nella posizione esatta si illuminano e restano f
 ### v2.42 — Premio della cassaforte
 
 La Cassaforte di Rudy sblocca solo il frammento F dello spartito segreto. Il bonus Jingle Bells è rinviato e non è associato a una missione. Il premio bonus del Tetris resta invariato.
+
+### Pac-Man natalizio (v254)
+Nel Labirinto dei biscotti e in modalità libera le posizioni restano sulla griglia, ma il disegno si sposta tra le caselle a ogni fotogramma. Quando un pupazzo cattura il giocatore, la partita si ferma per 780 ms: appare «Preso!», il personaggio svanisce e parte un breve suono disattivabile con Audio. I biscotti raccolti non si perdono. Test: `node --test mini-missioni/pacman.test.mjs`.
