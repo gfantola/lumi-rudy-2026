@@ -29,3 +29,6 @@ La copia `wimbledon-pong-test.html` è collegata solo dal portale genitore. Il s
 
 ## v3.1 — Campo da tennis
 Collaudo iPad del prototipo 3.0 confermato dal genitore il 3 dicembre. Nuova tracciatura con corridoi del doppio, linee del singolare, linee e quattro rettangoli di servizio, segni centrali di fondo e rete continua. Le posizioni delle righe sono proporzionali alle misure del tennis all’interno del rettangolo Pong; il rapporto d'aspetto del campo virtuale resta quello precedente. Verificato che lo script fuori dalla funzione di disegno sia invariato: stessa fisica, input, livelli e chiave localStorage. Resta il collaudo visivo della 3.1 su iPad.
+
+### Palleggi ripetitivi (v256)
+La missione, l’allenamento e la pagina di collaudo usano lo stesso controllo. Se le racchette restano ferme e la palla torna nella stessa zona, al primo rimbalzo ripetuto l’angolo varia di poco, a velocità invariata. Il resto dei colpi e gli obiettivi 12/20/30 non cambiano. Per prove in locale, aprire la pagina tramite un server HTTP statico. Test: `node --test pong-rally.test.mjs`.
