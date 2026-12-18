@@ -4,7 +4,7 @@ import {buildCatalog,missionState,visibleMissions,createGameRegistry} from './en
 import {mountBricks} from './bricks.mjs?v=243';
 import {mountMemory} from './memory.mjs?v=221';
 import {visibleArcadeLevels,unlockedLevel,finishLevel} from './free-levels.mjs?v=244';
-import {mountPacman} from './pacman.mjs?v=254';
+import {mountPacman} from './pacman.mjs?v=255';
 import {mountTetris} from './tetris.mjs?v=222';
 
 const catalog=buildCatalog([

@@ -46,3 +46,17 @@
 .warehouse-postcard a{display:inline-flex;align-items:center;min-height:44px;color:#245441;text-decoration:underline}
 .warehouse-marks{padding:0 2px 4px;border-bottom:2px solid #c5a471;width:min(88%,94px)}
 @media(max-width:370px){.warehouse-marks{gap:4px}.warehouse-mark{width:24px;height:24px}}
+
+/* Tablet: let the square board use the space formerly occupied by sidebars. */
+@media (min-width:700px) and (pointer:coarse) {
+ .pac-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;align-items:start;max-width:740px}
+ .pac-layout canvas{grid-column:1/-1;grid-row:1;justify-self:center;width:min(100%,680px,calc(100dvh - 230px));max-height:none;object-fit:initial}
+ .pac-layout>.pac-side{grid-row:2;gap:7px}
+ .pac-layout>.pac-side:first-child{grid-column:1;justify-self:end;width:min(100%,246px)}
+ .pac-layout>.pac-side:last-child{grid-column:2;justify-self:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,246px)}
+ .pac-layout>.pac-side:last-child strong,.pac-layout>.pac-side:last-child [data-swap]{grid-column:1/-1}
+ .pac-layout>.pac-side p{display:none}
+ .pac-dpad{max-width:224px;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pac-dpad button{min-height:60px;font-size:26px}
+ .pac-layout>.pac-side:last-child button{min-height:48px}
+}

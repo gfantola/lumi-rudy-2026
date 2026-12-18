@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createMazeState,chooseDirection,stepMaze,respawnMaze,mountPacman,CAPTURE_MS} from './pacman.mjs';
+import {createMazeState,chooseDirection,stepMaze,respawnMaze,mountPacman,CAPTURE_MS,shieldExpiring} from './pacman.mjs';
 
 test('cattura, respawn protetto e stelle',()=>{
  const s=createMazeState({snowCount:1,snowEvery:99});s.grace=0;s.snow[0].x=8;s.snow[0].y=13;
@@ -16,7 +16,7 @@ test('cattura, respawn protetto e stelle',()=>{
 
 test('movimento intermedio, dissolvenza, stacco, suono e pausa',()=>{
  class El extends EventTarget{setAttribute(){} replaceChildren(){}}
- const ctx={globalAlpha:1, fillRect(){},strokeRect(){},drawImage(){},beginPath(){},moveTo(){},lineTo(){},closePath(){},fillText(){},fill(){},stroke(){},arc(x,y,r){if(r===12)player={x,y,alpha:this.globalAlpha};}};
+ const ctx={globalAlpha:1, scale(){},fillRect(){},strokeRect(){},drawImage(){},beginPath(){},moveTo(){},lineTo(){},closePath(){},fillText(){},fill(){},stroke(){},arc(x,y,r){if(r===12)player={x,y,alpha:this.globalAlpha};}};
  let player,time=0,nextId=0,pending=new Map(),notes=0;
  const canvas=new El();canvas.width=450;canvas.height=450;canvas.getContext=()=>ctx;
  const nodes=Object.fromEntries(['.pac-status','[data-pause]','[data-audio]','[data-swap]','[data-driver]','[data-guide]'].map(k=>[k,new El()]));
@@ -43,4 +43,15 @@ test('movimento intermedio, dissolvenza, stacco, suono e pausa',()=>{
  tick(Math.ceil(CAPTURE_MS/20)+2);
  assert.match(nodes['.pac-status'].textContent,/Ripartenza protetta/);assert.equal(player.x,225);assert.equal(player.y,405);
  again();assert.equal(pending.size,0);
+});
+
+test('avviso nell’ultimo tratto della stella, a velocità diverse',()=>{
+ for(const playerMs of [95,170,260]){
+  const s=createMazeState({playerMs});
+  s.shield=24;assert.equal(shieldExpiring(s),false);
+  s.shield=Math.ceil(1250/playerMs);
+  assert.equal(shieldExpiring(s,s.shield*playerMs-1250),true);
+  s.shield=1;assert.equal(shieldExpiring(s),true);
+  s.shield=0;assert.equal(shieldExpiring(s),false);
+ }
 });

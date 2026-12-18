@@ -18,6 +18,8 @@ export const MAZE=[
 ];
 const DIRS=[[1,0],[0,1],[-1,0],[0,-1]],HOME=[7,13],SNOW_HOMES=[[7,7],[1,1],[13,1],[7,1]];
 export const CAPTURE_MS=780;
+export const SHIELD_WARNING_MS=1250;
+export function shieldExpiring(s,acc=0){return s.shield>0&&s.shield*s.playerMs-acc<=SHIELD_WARNING_MS;}
 const key=(x,y)=>x+','+y;
 const xy=({x,y})=>({x,y});
 export function openTile(x,y){return Number.isInteger(x)&&Number.isInteger(y)&&MAZE[y]?.[x]!==undefined&&MAZE[y][x]!=='#';}
@@ -57,7 +59,7 @@ export function stepMaze(s){
 }
 export function mountPacman({root,onComplete,config={}}){
  const s=createMazeState(config),ac=new AbortController(),signal=ac.signal;
- root.innerHTML='<div class="pac-status" role="status"></div><div class="pac-layout"><div class="pac-side"><strong>Agente <span data-driver>M</span> · guida</strong><div class="pac-dpad"><button data-dir="3" aria-label="Su">▲</button><button data-dir="2" aria-label="Sinistra">◀</button><button data-dir="1" aria-label="Giù">▼</button><button data-dir="0" aria-label="Destra">▶</button></div></div><canvas width="450" height="450" aria-label="Labirinto dei biscotti e dei pupazzi di neve"></canvas><div class="pac-side"><strong>Agente <span data-guide>C</span> · osserva</strong><p>Indica la strada al compagno!</p><button data-swap type="button">Scambio ruoli ↔</button><button data-pause type="button">Inizia</button><button data-audio type="button" aria-pressed="true">Audio</button></div></div><p class="mini-muted pac-tip">Raccogli tutti i biscotti e le quattro stelle. Le stelle consentono di attraversare i pupazzi per qualche secondo. Se li incontri, torni alla partenza senza perdere i biscotti. Usa frecce, pulsanti o scorri sul labirinto.</p>';
+ root.innerHTML='<div class="pac-status" role="status"></div><div class="pac-layout"><div class="pac-side"><strong>Agente <span data-driver>M</span> · guida</strong><div class="pac-dpad"><button data-dir="3" aria-label="Su">▲</button><button data-dir="2" aria-label="Sinistra">◀</button><button data-dir="1" aria-label="Giù">▼</button><button data-dir="0" aria-label="Destra">▶</button></div></div><canvas width="900" height="900" aria-label="Labirinto dei biscotti e dei pupazzi di neve"></canvas><div class="pac-side"><strong>Agente <span data-guide>C</span> · osserva</strong><p>Indica la strada al compagno!</p><button data-swap type="button">Scambio ruoli ↔</button><button data-pause type="button">Inizia</button><button data-audio type="button" aria-pressed="true">Audio</button></div></div><p class="mini-muted pac-tip">Raccogli tutti i biscotti e le quattro stelle. Le stelle consentono di attraversare i pupazzi per qualche secondo. Se li incontri, torni alla partenza senza perdere i biscotti. Usa frecce, pulsanti o scorri sul labirinto.</p>';
  const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d'),status=root.querySelector('.pac-status'),pause=root.querySelector('[data-pause]'),swap=root.querySelector('[data-swap]');
  const audioButton=root.querySelector('[data-audio]'),reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  let running=false,stopped=false,raf=0,last=null,acc=0,clock=0,hitAt=null,driver=0,reported=false,oldStatus='',touch=null,audio=null,sound=true;
@@ -65,6 +67,7 @@ export function mountPacman({root,onComplete,config={}}){
  let playerMotion=fixed(s.player),snowMotion=s.snow.map(fixed);
  const drawBoard=document.createElement('canvas');drawBoard.width=canvas.width;drawBoard.height=canvas.height;
  const board=drawBoard.getContext('2d'),cell=30;
+ ctx.scale(canvas.width/450,canvas.height/450);board.scale(drawBoard.width/450,drawBoard.height/450);
  board.fillStyle='#102c2e';board.fillRect(0,0,450,450);
  MAZE.forEach((row,y)=>[...row].forEach((v,x)=>{if(v==='#'){board.fillStyle='#39666a';board.fillRect(x*cell+1,y*cell+1,28,28);board.strokeStyle='#8cc6c6';board.strokeRect(x*cell+2,y*cell+2,26,26);}}));
  function point(m){const t=Math.max(0,Math.min(1,(clock-m.start)/m.duration));return {x:m.from.x+(m.to.x-m.from.x)*t,y:m.from.y+(m.to.y-m.from.y)*t};}
@@ -79,9 +82,10 @@ export function mountPacman({root,onComplete,config={}}){
  }
  const on=(el,event,fn,opts={})=>el.addEventListener(event,fn,{...opts,signal});
  function paint(){
-  ctx.drawImage(drawBoard,0,0);
+  ctx.drawImage(drawBoard,0,0,450,450);
+  const warning=shieldExpiring(s,acc),blink=warning&&!reduce&&Math.floor((s.shield*s.playerMs-acc)/200)%2===0;
   for(const [k,v] of s.gifts){const [x,y]=k.split(',').map(Number);ctx.beginPath();ctx.fillStyle=v==='star'?'#ffde72':'#dfad72';ctx.arc(x*cell+15,y*cell+15,v==='star'?8:4,0,Math.PI*2);ctx.fill();if(v==='star'){ctx.fillStyle='#fff9da';ctx.font='14px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('★',x*cell+15,y*cell+15);}}
-  for(const m of snowMotion){const g=point(m),x=g.x*cell+15,y=g.y*cell+15;ctx.globalAlpha=s.shield?.45:1;ctx.fillStyle='#f4f9fa';ctx.beginPath();ctx.arc(x,y+5,9,0,Math.PI*2);ctx.arc(x,y-5,6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#cc7160';ctx.fillRect(x-7,y-1,14,3);ctx.fillStyle='#233b42';ctx.fillRect(x-3,y-7,2,2);ctx.fillRect(x+2,y-7,2,2);ctx.globalAlpha=1;}
+  for(const m of snowMotion){const g=point(m),x=g.x*cell+15,y=g.y*cell+15;ctx.globalAlpha=s.shield?(blink?.91:.45):1;if(warning){ctx.strokeStyle='#ffdc78';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.stroke();ctx.lineWidth=1;}ctx.fillStyle='#f4f9fa';ctx.beginPath();ctx.arc(x,y+5,9,0,Math.PI*2);ctx.arc(x,y-5,6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#cc7160';ctx.fillRect(x-7,y-1,14,3);ctx.fillStyle='#233b42';ctx.fillRect(x-3,y-7,2,2);ctx.fillRect(x+2,y-7,2,2);ctx.globalAlpha=1;}
   const p=s.player,visual=point(playerMotion),x=visual.x*cell+15,y=visual.y*cell+15,angle=(p.dir<0?0:p.dir)*Math.PI/2,hitAge=hitAt===null?null:clock-hitAt,fade=hitAge===null?0:Math.max(0,Math.min(1,(hitAge-95)/500)),mouth=hitAge!==null?.18+fade*2.7:(p.dir<0||reduce)?.18:.16+.18*(.5+.5*Math.sin(clock/45));
   ctx.globalAlpha=hitAge!==null?1-fade:(s.grace&&s.bumps&&!reduce)?.68+.32*(.5+.5*Math.cos(clock/65)):1;ctx.fillStyle=s.shield?'#fff5ba':'#f1cb62';ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,12,angle+mouth,angle+Math.PI*2-mouth);ctx.closePath();ctx.fill();ctx.fillStyle='#b94f4d';ctx.beginPath();ctx.moveTo(x-11,y-6);ctx.lineTo(x+8,y-7);ctx.lineTo(x+1,y-17);ctx.closePath();ctx.fill();ctx.fillStyle='#fff9ea';ctx.beginPath();ctx.arc(x+1,y-17,3,0,Math.PI*2);ctx.fill();
   ctx.globalAlpha=1;
@@ -90,7 +94,7 @@ export function mountPacman({root,onComplete,config={}}){
    ctx.strokeStyle='#ffe27e';ctx.lineWidth=2;ctx.globalAlpha=.95-.55*fade;
    ctx.beginPath();ctx.arc(hx,hy,reduce?17:13+fade*15,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;ctx.lineWidth=1;
   }
-  const text='Biscotti e stelle: '+s.collected+' / '+s.total+(s.hit?' · Preso! Si riparte…':s.shield?' · Stella magica attiva':s.grace&&s.bumps?' · Ripartenza protetta':'')+(s.won?' · Labirinto completato!':running?'':' · In pausa');if(text!==oldStatus){status.textContent=text;oldStatus=text;}pause.textContent=running?'Pausa':s.step?'Riprendi':'Inizia';pause.disabled=s.won;
+  const text='Biscotti e stelle: '+s.collected+' / '+s.total+(s.hit?' · Preso! Si riparte…':warning?' · La stella sta per finire!':s.shield?' · Stella magica attiva':s.grace&&s.bumps?' · Ripartenza protetta':'')+(s.won?' · Labirinto completato!':running?'':' · In pausa');if(text!==oldStatus){status.textContent=text;oldStatus=text;}pause.textContent=running?'Pausa':s.step?'Riprendi':'Inizia';pause.disabled=s.won;
  }
  function frame(t){
   raf=0;if(stopped||!running)return;

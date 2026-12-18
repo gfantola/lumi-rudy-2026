@@ -293,3 +293,6 @@ La Cassaforte di Rudy sblocca solo il frammento F dello spartito segreto. Il bon
 
 ### Pac-Man natalizio (v254)
 Nel Labirinto dei biscotti e in modalità libera le posizioni restano sulla griglia, ma il disegno si sposta tra le caselle a ogni fotogramma. Quando un pupazzo cattura il giocatore, la partita si ferma per 780 ms: appare «Preso!», il personaggio svanisce e parte un breve suono disattivabile con Audio. I biscotti raccolti non si perdono. Test: `node --test mini-missioni/pacman.test.mjs`.
+
+### Pac-Man su iPad e fine della stella (v255)
+Nell’ultimo secondo circa della stella i pupazzi lampeggiano e compare un avviso; con movimento ridotto resta un contorno dorato fisso. Su tablet touch il labirinto è più grande, con tasti direzionali da almeno 60 px sotto e comandi di partita affiancati.
