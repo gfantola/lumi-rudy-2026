@@ -189,13 +189,13 @@ window.ELF_DAYS = {
     "emoji": "🧻"
   },
   "20": {
-    "image": "cartolina-19-dicembre.webp",
-    "imageAlt": "Rudy riempie la valigia di sciarpe, mentre Lumi gli mostra il calzino che ha dimenticato.",
+    "image": "cartolina-20-dicembre-peluche.webp",
+    "imageAlt": "Lumi e Rudy tengono una riunione segreta con un gruppo di peluche davanti alla finestra, di notte.",
     "place": "base",
-    "title": "Preparativi per l’Oriente",
-    "headline": "Stanotte si parte!",
-    "text": "Agenti, il segnale dell’ultimo tesoro adesso è forte e chiaro. Stanotte partiamo per un posto lontanissimo! Lumi ha controllato la mappa. Rudy ha finalmente trovato i calzini: erano già nella valigia, sotto la quinta sciarpa.",
-    "emoji": "🧳"
+    "title": "Il consiglio dei peluche",
+    "headline": "Riunione segreta alla finestra",
+    "text": "Agenti M e C, stanotte abbiamo convocato tutti i peluche davanti alla finestra. Avevamo una domanda importante: cosa si mette in valigia per un viaggio così lungo? L’orsetto ha votato per una coperta, il coniglio per i biscotti. Rudy ha chiesto se si potesse votare due volte per i biscotti. La lista è pronta: stasera si parte! P.S. Se i peluche sono ancora tutti lì, è perché nessuno ha detto «riunione finita».",
+    "emoji": "🧸"
   },
   "21": {
     "image": "cartolina-21-dicembre.webp",

@@ -1,3 +1,7 @@
+## Il consiglio dei peluche (v2.57)
+
+Il 20 dicembre, nuova cartolina illustrata e messaggio sulla riunione notturna dei peluche davanti alla finestra. Partenza la sera del 20, arrivo a Kyoto il 21 e ritorno il 23 invariati; nessuna missione aggiunta.
+
 ## Nuova cartolina delle liane (v2.53)
 
 Aggiornata l’illustrazione del 19 dicembre: il bagno diventa una foresta di carta igienica. Testi e calendario invariati.
