@@ -1,6 +1,6 @@
-## Il consiglio dei peluche (v2.57)
+## Il consiglio dei peluche (v2.60)
 
-Il 20 dicembre, nuova cartolina illustrata e messaggio sulla riunione notturna dei peluche davanti alla finestra. Partenza la sera del 20, arrivo a Kyoto il 21 e ritorno il 23 invariati; nessuna missione aggiunta.
+Il 20 dicembre, nuova cartolina illustrata e messaggio sulla riunione notturna dei peluche davanti alla finestra. Partenza la sera del 20, arrivo a Kyoto il 21 e ritorno il 23 invariati; nessuna missione aggiunta. Il P.S. della cartolina racconta il ritrovamento della chiave dello Spartito segretissimo n. 01 nella vecchia valigia, senza svelare la melodia né cambiare la missione del 23.
 
 ## Nuova cartolina delle liane (v2.53)
 
