@@ -194,7 +194,7 @@ window.ELF_DAYS = {
     "place": "base",
     "title": "Il consiglio dei peluche",
     "headline": "Riunione segreta alla finestra",
-    "text": "Agenti M e C, stanotte abbiamo convocato tutti i peluche davanti alla finestra. Avevamo una domanda importante: cosa si mette in valigia per un viaggio così lungo? L’orsetto ha votato per una coperta, il coniglio per i biscotti. Rudy ha chiesto se si potesse votare due volte per i biscotti. La lista è pronta: stasera si parte! Se i peluche sono ancora tutti lì, è perché nessuno ha detto «riunione finita». P.S. Poco prima di partire, nella tasca della vecchia valigia abbiamo trovato la chiave dello Spartito segretissimo n. 01! Rudy aveva scritto le note partendo dall’ultima. Provate a suonarle dall’ultima alla prima: riconoscete la melodia?",
+    "text": "Agenti M e C, stanotte abbiamo convocato tutti i peluche davanti alla finestra. Avevamo una domanda importante: cosa si mette in valigia per un viaggio così lungo? L’orsetto ha votato per una coperta, il coniglio per i biscotti. Rudy ha chiesto se si potesse votare due volte per i biscotti. La lista è pronta: stasera si parte! Se i peluche sono ancora tutti lì, è perché nessuno ha detto «riunione finita».\n\nP.S. Poco prima di partire, nella tasca della vecchia valigia abbiamo trovato la chiave dello Spartito segretissimo n. 01! Rudy aveva scritto le note partendo dall’ultima. Provate a suonarle dall’ultima alla prima: riconoscete la melodia?",
     "emoji": "🧸"
   },
   "21": {
