@@ -194,7 +194,7 @@ window.ELF_DAYS = {
     "place": "base",
     "title": "Il consiglio dei peluche",
     "headline": "Riunione segreta alla finestra",
-    "text": "Agenti M e C, stanotte abbiamo convocato tutti i peluche davanti alla finestra. Avevamo una domanda importante: cosa si mette in valigia per un viaggio così lungo? L’orsetto ha votato per una coperta, il coniglio per i biscotti. Rudy ha chiesto se si potesse votare due volte per i biscotti. La lista è pronta: stasera si parte! Se i peluche sono ancora tutti lì, è perché nessuno ha detto «riunione finita».\n\nP.S. Poco prima di partire, nella tasca della vecchia valigia abbiamo trovato la chiave dello Spartito segretissimo n. 01! Rudy aveva scritto le note partendo dall’ultima. Provate a suonarle dall’ultima alla prima: riconoscete la melodia?",
+    "text": "Agenti M e C, stanotte abbiamo convocato tutti i peluche davanti alla finestra. Avevamo una domanda importante: cosa si mette in valigia per un viaggio così lungo? L’orsetto ha votato per una coperta, il coniglio per i biscotti. Rudy ha chiesto se si potesse votare due volte per i biscotti. La lista è pronta: stasera si parte! P.S. Se i peluche sono ancora tutti lì, è perché nessuno ha detto «riunione finita».",
     "emoji": "🧸"
   },
   "21": {
@@ -203,7 +203,7 @@ window.ELF_DAYS = {
     "place": "kyoto",
     "title": "Il sentiero delle lanterne",
     "headline": "La prova della fiducia",
-    "text": "Agenti, siamo arrivati a Kyoto! Tra le lanterne del giardino abbiamo trovato la pista della Stella della Meraviglia. La Stella è nascosta alla fine del sentiero: uno di voi osserva e guida, l’altro ricostruisce la sequenza delle lanterne. Poi scambiatevi i ruoli!",
+    "text": "Agenti, siamo arrivati a Kyoto! Tra le lanterne del giardino abbiamo trovato la pista della Stella della Meraviglia. La Stella è nascosta alla fine del sentiero: uno di voi osserva e guida, l’altro ricostruisce la sequenza delle lanterne. Poi scambiatevi i ruoli!\n\nP.S. Poco prima di partire, nella tasca della vecchia valigia abbiamo trovato la chiave dello Spartito segretissimo n. 01! Rudy aveva scritto le note partendo dall’ultima. Provate a suonarle dall’ultima alla prima: riconoscete la melodia?",
     "emoji": "⭐",
     "effect": "special-lanterns",
     "treasure": "meraviglia"
