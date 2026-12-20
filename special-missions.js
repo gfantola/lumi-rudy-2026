@@ -30,8 +30,8 @@
   const row=document.createElement('div');row.className='lantern-row';sequence.forEach((_,i)=>{const el=document.createElement('span');el.textContent=entered[i]||'·';row.append(el);});body.append(row);
   const controls=document.createElement('div');controls.className='lantern-buttons';
   symbols.forEach(x=>{const b=button(x,()=>{if(entered.length<sequence.length){entered.push(x);draw();}});b.setAttribute('aria-label',names[x]);b.disabled=entered.length===sequence.length;controls.append(b);});body.append(controls);
-  const verify=button('Verifica percorso',()=>{if(entered.join('')===sequence.join('')){stage++;phase='observe';entered=[];draw();}else{phase='observe';entered=[];draw();body.prepend(p('Non è ancora il sentiero giusto: provate a guidarvi di nuovo.','special-progress'));}});verify.disabled=entered.length!==sequence.length;
-  body.append(button('Cancella ultima',()=>{entered.pop();draw();}),button('Rivedi percorso',()=>{phase='observe';entered=[];draw();}),verify);
+  const verify=button('Verifica percorso',()=>{if(entered.join('')===sequence.join('')){stage++;phase='observe';entered=[];draw();}else{entered=[];draw();const feedback=p('Non è ancora il sentiero giusto. Riprovate con le indicazioni di chi guida.','special-progress');feedback.setAttribute('role','status');body.prepend(feedback);}});verify.disabled=entered.length!==sequence.length;
+  body.append(button('Cancella ultima',()=>{entered.pop();draw();}),verify);
  }
  function mount(selected,n){const c=context();day=selected;const slot=$('special-slot');if(!slot)return;slot.replaceChildren();if(!c.active||selected>n||![15,21].includes(selected))return;const pong=selected===15,won=pong?c.pong:c.lanterns;
   const panel=document.createElement('section');panel.className='special-panel';panel.append(p(won?'Tesoro recuperato ✓':'Missione speciale · '+(pong?'12 / 20 / 30 palleggi':'Tre percorsi di fiducia'),'special-progress'),button(won?'Rigioca la prova':pong?'Entra in campo':'Apri il sentiero',()=>pong?launchPong():startLanterns()));slot.append(panel);}

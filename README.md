@@ -300,3 +300,6 @@ Nel Labirinto dei biscotti e in modalità libera le posizioni restano sulla grig
 
 ### Pac-Man su iPad e fine della stella (v255)
 Nell’ultimo secondo circa della stella i pupazzi lampeggiano e compare un avviso; con movimento ridotto resta un contorno dorato fisso. Su tablet touch il labirinto è più grande, con tasti direzionali da almeno 60 px sotto e comandi di partita affiancati.
+
+### Kyoto: sequenze senza indizi a vista
+Nel Sentiero delle lanterne, ogni sequenza è visibile solo nella fase di osservazione. Dopo «Nascondi il percorso», si resta nella ricostruzione anche se il tentativo non è corretto. La sequenza successiva appare solo dopo aver verificato quella corrente; i ruoli si scambiano a ogni percorso. Tre percorsi, premio, cartolina e sblocco del 21 dicembre invariati. Test: `node --test special-lanterns.test.mjs`.
