@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import {createRallyGuard} from './pong-rally.mjs';
 for(const file of ['new-york-pong.html','wimbledon-pong-test.html']){
  test(file+' spezza il ciclo fisico a entrambi i bordi',()=>{
-  let src=readFileSync(new URL(file,import.meta.url),'utf8').match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^\s*import[^\n]+/,'');
+  let src=readFileSync(new URL(file,import.meta.url),'utf8').match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^import[^\n]+\n/gm,'');
   const at=src.indexOf('function frame(t)');
   src=src.slice(0,at)+`
   for(const mirror of [false,true]){

@@ -32,3 +32,10 @@ Collaudo iPad del prototipo 3.0 confermato dal genitore il 3 dicembre. Nuova tra
 
 ### Palleggi ripetitivi (v256)
 La missione, l’allenamento e la pagina di collaudo usano lo stesso controllo. Se le racchette restano ferme e la palla torna nella stessa zona, al primo rimbalzo ripetuto l’angolo varia di poco, a velocità invariata. Il resto dei colpi e gli obiettivi 12/20/30 non cambiano. Per prove in locale, aprire la pagina tramite un server HTTP statico. Test: `node --test pong-rally.test.mjs`.
+
+### Torneo degli Elfi (v258)
+Dal Laboratorio Agenti, aprire **New York Pong** e scegliere **Torneo degli Elfi**. La missione originale e l’allenamento cooperativo (12/20/30 palleggi) restano invariati. Nel torneo i due agenti si sfidano: quarti a 3, semifinale a 5 con racchette più corte, finale a 7 con due punti di vantaggio e pallina che accelera durante lo scambio. Al vincitore della finale spetta la Coppa di Natale, senza effetti su missioni o tesori.
+
+Non ci sono comando di pausa né tasti P/Esc per sospendere il torneo. Fra due punti il servizio riparte automaticamente. Uscire, mettere l’app in background o ruotare il dispositivo in verticale interrompe la partita in corso: si riparte dallo stesso turno sullo 0–0. I turni conclusi e il vincitore sono salvati sul dispositivo, separati dai progressi della missione, dell’allenamento e della modalità anteprima. È possibile azzerare solo il torneo dal suo menu.
+
+Test: `node --test pong-tournament.test.mjs pong-rally.test.mjs pong-integration.test.mjs`.
