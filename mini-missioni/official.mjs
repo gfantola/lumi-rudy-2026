@@ -24,7 +24,7 @@ const cards=Object.fromEntries(fragmentOrder.map((id,i)=>[id,[finaleBars[i]]]));
 const finaleId='spartito-rudy-natale';
 const pongId='premio-pong';
 const $=id=>document.getElementById(id);
-const preview=new URLSearchParams(location.search).has('anteprima');
+const query=new URLSearchParams(location.search),preview=query.has('anteprima'),parentUnlock=preview&&query.has('tutte-missioni');
 const storage='elf-mini-missions-v1:'+ (preview?'preview':'real');
 const freeStorage='elf-free-levels-v1:'+(preview?'preview':'real');
 let freeProgress={};try{const saved=JSON.parse(localStorage.getItem(freeStorage)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))freeProgress=saved;}catch{}
@@ -37,7 +37,7 @@ function button(text,action,cls='mini-button'){const b=node('button',text,cls);b
 function context(){return window.ElfMiniContext?.()||{active:false,day:0,simulated:false,keyboard:false};}
 function time(c=context()){if(c.simulated){const day=String(c.day).padStart(2,'0'),h=$('mini-preview-time')?.value||'14:00';return Date.parse('2026-12-'+day+'T'+h+'+01:00');}return Date.now();}
 let replayId=null;
-function archiveOpen(){return !preview&&context().active&&new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())>='2026-12-26';}
+function archiveOpen(){return context().active&&(parentUnlock||!preview&&new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())>='2026-12-26');}
 function isAvailable(id){const c=context(),m=catalog.find(m=>m.id===id);if(archiveOpen()&&replayId===id&&m)return true;return c.active&&m&&missionState(m,effectiveProgress(c),time(c))==='available'&&(m.game!=='score'||c.keyboard);}
 function setup(){if(dialog)return;dialog=node('dialog');dialog.id='mini-dialog';dialog.setAttribute('aria-labelledby','mini-dialog-title');const header=node('div',undefined,'mini-dialog-head');const group=node('div');group.append(node('div','Centro di Controllo','eyebrow'));headline=node('h2','');headline.id='mini-dialog-title';group.append(headline);closeButton=button('Chiudi ✕',()=>{replayId=null;close()});header.append(group,closeButton);subhead=node('p','','mini-muted');body=node('div');body.id='mini-game-body';dialog.append(header,subhead,body);document.body.append(dialog);dialog.addEventListener('cancel',e=>{e.preventDefault();replayId=null;close();});dialog.addEventListener('close',()=>{if(!dialog.open&&cleanup){cleanup();cleanup=null;}});}
 function close(){if(cleanup){cleanup();cleanup=null;}session=null;if(dialog?.open)dialog.close();body?.replaceChildren();}
@@ -449,10 +449,10 @@ function renderReplayList(){
  if(section){section.hidden=false;return;}
  section=node('section',undefined,'arcade-replay-panel');section.id='arcade-replay-panel';
  section.style.cssText='margin:12px 0;padding:16px;border:1px solid #d5c795;border-radius:16px;background:#173d3c;color:#fff0ca';
- section.append(node('h2','Rigioca le missioni del 2026'),node('p','Tutte le prove, senza date e senza cambiare i risultati originali.'));
+ section.append(node('h2',parentUnlock?'Tutte le missioni · Anteprima genitore':'Rigioca le missioni del 2026'),node('p',parentUnlock?'Puoi provare ogni missione senza attendere la data o ottenere gli indizi precedenti. Nessun risultato reale viene modificato.':'Tutte le prove, senza date e senza cambiare i risultati originali.'));
  const grid=node('div',undefined,'mission-grid');
  for(const m of catalog.filter(m=>m.game!=='pong-reward')){
-  const card=node('article',undefined,'mini-card mission-ready');card.append(node('strong',m.title),button('Rigioca ›',()=>launchMission(m,true)));grid.append(card);
+  const card=node('article',undefined,'mini-card mission-ready');card.append(node('strong',m.title),button(parentUnlock?'Avvia missione ›':'Rigioca ›',()=>launchMission(m,true)));grid.append(card);
  }
  section.append(grid);container.prepend(section);
 }
