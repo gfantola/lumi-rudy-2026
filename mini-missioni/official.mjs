@@ -36,8 +36,10 @@ function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefi
 function button(text,action,cls='mini-button'){const b=node('button',text,cls);b.type='button';b.onclick=action;return b;}
 function context(){return window.ElfMiniContext?.()||{active:false,day:0,simulated:false,keyboard:false};}
 function time(c=context()){if(c.simulated){const day=String(c.day).padStart(2,'0'),h=$('mini-preview-time')?.value||'14:00';return Date.parse('2026-12-'+day+'T'+h+'+01:00');}return Date.now();}
-function isAvailable(id){const c=context(),m=catalog.find(m=>m.id===id);return c.active&&m&&missionState(m,effectiveProgress(c),time(c))==='available'&&(m.game!=='score'||c.keyboard);}
-function setup(){if(dialog)return;dialog=node('dialog');dialog.id='mini-dialog';dialog.setAttribute('aria-labelledby','mini-dialog-title');const header=node('div',undefined,'mini-dialog-head');const group=node('div');group.append(node('div','Centro di Controllo','eyebrow'));headline=node('h2','');headline.id='mini-dialog-title';group.append(headline);closeButton=button('Chiudi ✕',close);header.append(group,closeButton);subhead=node('p','','mini-muted');body=node('div');body.id='mini-game-body';dialog.append(header,subhead,body);document.body.append(dialog);dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('close',()=>{if(!dialog.open&&cleanup){cleanup();cleanup=null;}});}
+let replayId=null;
+function archiveOpen(){return !preview&&context().active&&new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())>='2026-12-26';}
+function isAvailable(id){const c=context(),m=catalog.find(m=>m.id===id);if(archiveOpen()&&replayId===id&&m)return true;return c.active&&m&&missionState(m,effectiveProgress(c),time(c))==='available'&&(m.game!=='score'||c.keyboard);}
+function setup(){if(dialog)return;dialog=node('dialog');dialog.id='mini-dialog';dialog.setAttribute('aria-labelledby','mini-dialog-title');const header=node('div',undefined,'mini-dialog-head');const group=node('div');group.append(node('div','Centro di Controllo','eyebrow'));headline=node('h2','');headline.id='mini-dialog-title';group.append(headline);closeButton=button('Chiudi ✕',()=>{replayId=null;close()});header.append(group,closeButton);subhead=node('p','','mini-muted');body=node('div');body.id='mini-game-body';dialog.append(header,subhead,body);document.body.append(dialog);dialog.addEventListener('cancel',e=>{e.preventDefault();replayId=null;close();});dialog.addEventListener('close',()=>{if(!dialog.open&&cleanup){cleanup();cleanup=null;}});}
 function close(){if(cleanup){cleanup();cleanup=null;}session=null;if(dialog?.open)dialog.close();body?.replaceChildren();}
 function open(title,subtitle){setup();close();headline.textContent=title;subhead.textContent=subtitle;try{dialog.showModal();return true;}catch{return false;}}
 function reward(id){
@@ -95,7 +97,7 @@ function effectiveProgress(c){
  if(c.pong)progress.add(pongId);
  return progress;
 }
-function complete(id){if(!isAvailable(id))return;completed.add(id);persist();signature='';sync();showReward(id);}
+function complete(id){if(!isAvailable(id))return;if(archiveOpen()&&replayId===id){replayId=null;if(!open('Missione completata!','Partita libera: il diario originale rimane intatto.'))return;body.append(button('Torna alle missioni',close));return;}completed.add(id);persist();signature='';sync();showReward(id);}
 const gameMissions={bricks:'muro-ghiaccio',memory:'archivio-polo',tetris:'magazzino-regali',pacman:'labirinto-biscotti'};
 function canFree(game){const c=context(),id=gameMissions[game],m=catalog.find(x=>x.id===id);return Boolean(c.active&&m&&completed.has(id)&&time(c)>=Date.parse(m.unlockAt));}
 function gameTitle(game){return {bricks:'Bricks · Muro di ghiaccio',memory:'Memory · Archivio del Polo Nord',tetris:'Tetris · Magazzino dei regali',pacman:'Pac-Man · Labirinto dei biscotti'}[game];}
@@ -234,7 +236,8 @@ function makeStaff(label,bars,eighths=false){
  }
  return out;
 }
-function launchMission(mission){
+function launchMission(mission,replay=false){
+ replayId=replay?mission.id:null;
  if(mission.game==='score')return startScore();
  if(mission.game==='safe')return startSafe(mission);
  if(mission.game==='stands')return startStands(mission);
@@ -398,7 +401,8 @@ function makeDocument(m){
 }
 function sync(){
  const c=context(),t=time(c);
- if(!c.active){close();window.ElfAgentLab?.setBricks(false);window.ElfAgentLab?.setMemory(false);window.ElfAgentLab?.setTetris(false);window.ElfAgentLab?.setPacman?.(false);if($('mini-section'))$('mini-section').hidden=true;if($('mini-archive'))$('mini-archive').hidden=true;signature='';return;}
+ renderReplayList();
+ if(!c.active){replayId=null;close();window.ElfAgentLab?.setBricks(false);window.ElfAgentLab?.setMemory(false);window.ElfAgentLab?.setTetris(false);window.ElfAgentLab?.setPacman?.(false);if($('mini-section'))$('mini-section').hidden=true;if($('mini-archive'))$('mini-archive').hidden=true;signature='';return;}
  const items=visibleMissions(catalog,effectiveProgress(c),t);
  for(const [game,id] of Object.entries(gameMissions)){
   const acquired=items.some(x=>x.mission.id===id&&x.state==='completed');
@@ -413,7 +417,7 @@ function sync(){
  const section=$('mini-section'),list=$('mini-list'),archive=$('mini-archive'),rewards=$('mini-rewards');
  if(!section||!list||!archive||!rewards)return;
  const active=items.filter(x=>x.state!=='completed'&&x.mission.id!==pongId),docs=items.filter(x=>x.state==='completed');
- section.hidden=active.length===0;archive.hidden=docs.length===0;list.replaceChildren();rewards.replaceChildren();
+ section.hidden=archiveOpen()||active.length===0;archive.hidden=docs.length===0;list.replaceChildren();rewards.replaceChildren();
  const available=active.filter(x=>x.state==='available'&&(x.mission.game!=='score'||c.keyboard)).length;
  const count=$('mini-active-count');if(count)count.textContent=available+' '+(available===1?'disponibile':'disponibili');
  const archiveCount=$('mini-doc-count');if(archiveCount)archiveCount.textContent=docs.length+' '+(docs.length===1?'documento':'documenti');
@@ -438,7 +442,21 @@ function sync(){
  if(session?.mode==='free'&&!canFree(Object.keys(gameMissions).find(k=>gameMissions[k]===session.id)))close();
  if(session?.mode==='reward'&&!docs.some(x=>x.mission.id===session.id))close();
 }
-window.ElfMiniMissions={sync,close};
+function renderReplayList(){
+ const container=$('control-mission-pane');if(!container)return;
+ let section=$('arcade-replay-panel');
+ if(!archiveOpen()){if(section)section.hidden=true;return;}
+ if(section){section.hidden=false;return;}
+ section=node('section',undefined,'arcade-replay-panel');section.id='arcade-replay-panel';
+ section.style.cssText='margin:12px 0;padding:16px;border:1px solid #d5c795;border-radius:16px;background:#173d3c;color:#fff0ca';
+ section.append(node('h2','Rigioca le missioni del 2026'),node('p','Tutte le prove, senza date e senza cambiare i risultati originali.'));
+ const grid=node('div',undefined,'mission-grid');
+ for(const m of catalog.filter(m=>m.game!=='pong-reward')){
+  const card=node('article',undefined,'mini-card mission-ready');card.append(node('strong',m.title),button('Rigioca ›',()=>launchMission(m,true)));grid.append(card);
+ }
+ section.append(grid);container.prepend(section);
+}
+window.ElfMiniMissions={sync,close(){replayId=null;close();}};
 window.addEventListener('storage',e=>{if(e.key?.startsWith('lumi-rudy:new-york-pong:'))updateLabProgress();});
 $('free-bricks-open').onclick=()=>freeMenu('bricks');if($('free-memory-open'))$('free-memory-open').onclick=()=>freeMenu('memory');if($('free-tetris-open'))$('free-tetris-open').onclick=()=>freeMenu('tetris');if($('free-pacman-open'))$('free-pacman-open').onclick=()=>freeMenu('pacman');
 $('mini-preview-time')?.addEventListener('change',()=>{close();window.ElfAgentLab?.close();signature='';sync();});

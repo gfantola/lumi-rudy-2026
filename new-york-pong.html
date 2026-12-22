@@ -13,7 +13,7 @@ import {createRallyGuard} from './pong-rally.mjs?v=256';
 (()=>{
 const $=id=>document.getElementById(id),game=$('game'),intro=$('intro'),canvas=$('court'),ctx=canvas.getContext('2d');
 const LEVELS=[{goal:12,name:'RISCALDAMENTO',speed:235,rate:1.045,cap:390},{goal:20,name:'SEMIFINALE',speed:295,rate:1.027,cap:490},{goal:30,name:'FINALE',speed:365,rate:1.022,cap:610}];
-const preview=new URLSearchParams(location.search).has('anteprima');const free=new URLSearchParams(location.search).has('libero');const STORAGE='lumi-rudy:new-york-pong:'+(preview?'preview':'real')+(free?':free':':mission'), W=760,H=420,P=100,R=8, PAD=460;
+const preview=new URLSearchParams(location.search).has('anteprima');const free=new URLSearchParams(location.search).has('libero');const STORAGE='lumi-rudy:new-york-pong:'+(preview?'preview':new URLSearchParams(location.search).has('archivio')?'archive-2026':'real')+(free?':free':':mission'), W=760,H=420,P=100,R=8, PAD=460;
 const TOURNAMENT_STORAGE=STORAGE+':torneo:v1';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rallyGuard=createRallyGuard({lo:12+R,hi:H-12-R,span:W-2*(36+R)});

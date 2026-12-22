@@ -303,3 +303,14 @@ Nell’ultimo secondo circa della stella i pupazzi lampeggiano e compare un avvi
 
 ### Kyoto: sequenze senza indizi a vista
 Nel Sentiero delle lanterne, ogni sequenza è visibile solo nella fase di osservazione. Dopo «Nascondi il percorso», si resta nella ricostruzione anche se il tentativo non è corretto. La sequenza successiva appare solo dopo aver verificato quella corrente; i ruoli si scambiano a ogni percorso. Tre percorsi, premio, cartolina e sblocco del 21 dicembre invariati. Test: `node --test special-lanterns.test.mjs`.
+
+## v2.63 — Sala Giochi, dal 26 dicembre 2026
+
+Il 26 dicembre, secondo la data di Roma, il Centro di Controllo apre per impostazione predefinita la Sala Giochi agli agenti già autenticati. Fino alla fine del 25 dicembre e nella modalità anteprima genitore l'interfaccia resta quella precedente. Il calendario originale, le cartoline, i messaggi, le missioni e i documenti originali restano consultabili. I replay delle mini missioni non scrivono più lo storico natalizio; la tastiera libera è disponibile dopo la festa. Il vecchio Pong usa un salvataggio separato quando rigiocato dal 26 dicembre. I nuovi arcade non utilizzano Firebase, non caricano dati del diario e non alterano le chiavi dei risultati ufficiali.
+
+- Tetris: 10×20, schermo verticale, difficoltà progressiva ogni 10 righe, colori per livello, lampeggio delle righe, comandi touch/keyboard e record locale.
+- Pong: partita a due, 5 difficoltà, racchette progressivamente più corte, penalità reversibili e bonus temporanei; pausa non disponibile durante la competizione.
+- Bricks: 20 livelli; Memory, Pac-Man, Cassaforte, Sentiero delle lanterne e Cerca l'intruso: 10 livelli ciascuno, sblocco progressivo. Salvataggi arcade locali e separati dal Natale 2026.
+- Il diario rimane sulla pagina principale (tab Diario 2026), le missioni originali nella tab Missioni; i documenti acquisiti rimangono nel rispettivo archivio.
+
+Percorso arcade diretto: `arcade/index.html`. I moduli originali restano disponibili per la storia. Test logici dei motori eseguiti; controllo touch su iPad reale da completare con il genitore.
