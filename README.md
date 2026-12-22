@@ -314,3 +314,7 @@ Il 26 dicembre, secondo la data di Roma, il Centro di Controllo apre per imposta
 - Il diario rimane sulla pagina principale (tab Diario 2026), le missioni originali nella tab Missioni; i documenti acquisiti rimangono nel rispettivo archivio.
 
 Percorso arcade diretto: `arcade/index.html`. I moduli originali restano disponibili per la storia. Test logici dei motori eseguiti; controllo touch su iPad reale da completare con il genitore.
+
+### v2.64 — Tetris classico NES europeo
+
+La Sala Giochi offre ora le modalità Nintendo A (maratona, livello 0–19 selezionabile, avanzamento indefinito) e B (25 righe a velocità fissa; altezze 0–5, cioè 0/3/5/8/10/12 righe iniziali con buchi). Velocità da tabella PAL a 50 Hz: 36 fotogrammi/casella al livello 0, 1 fotogramma dal 19; livelli e punteggi originali (40/100/300/1200 × livello+1), bonus B, palette ciclica di dieci colori ispirati al classico e cancellazione dal centro verso i bordi con breve evidenza. Rotazione in entrambe le direzioni, pausa e cronometro del tempo attivo. Gli aiuti moderni (anteprima della posizione di caduta e posa rapida) sono facoltativi e hanno record separati; non modificano i record natalizi né il precedente arcade. Riferimenti: [manuale Nintendo NES](https://www.retrogames.cz/manualy/NES/Tetris_%28Nintendo%29_-_NES_-_Manual.pdf) e [disassemblato, tabelle PAL e animazione](https://github.com/CelestialAmber/TetrisNESDisasm/blob/master/main.asm). Non è un emulatore bit per bit: interfaccia e controllo touch sono originali per la web app.
