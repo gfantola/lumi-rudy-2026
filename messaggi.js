@@ -231,10 +231,10 @@ window.ELF_DAYS = {
   "24": {
     "image": "cartolina-24-dicembre.webp",
     "imageAlt": "Accanto all’albero di Natale, Lumi e Rudy salutano gli agenti con i tre tesori riuniti.",
-    "place": "base",
+    "place": "polo",
     "title": "La vigilia di Natale",
     "headline": "Due agenti, una squadra",
-    "text": "Oggi è la vigilia! Abbiamo scoperto tantissime cose con voi: ascoltare, fidarsi, aiutarsi e donare. Grazie per ogni gesto di cura e per tutte le volte che avete scelto di fare squadra.",
+    "text": "Agenti M e C, siamo ripartiti stanotte per il Polo Nord: oggi aiuteremo Babbo Natale a preparare e consegnare i regali! Abbiamo scoperto tantissime cose con voi: ascoltare, fidarsi, aiutarsi e donare. Grazie per ogni gesto di cura e per tutte le volte che avete scelto di fare squadra.\n\nP.S. Abbiamo un ultimo regalo per voi: la vostra Centrale Operativa resterà attiva anche dopo Natale, con tutti i giochi e le missioni che vi abbiamo lasciato. E durante l’anno torneremo ogni tanto, di nascosto, per migliorarla e lasciarvi nuove sorprese. Buon Natale, agenti! Lumi e Rudy.",
     "emoji": "🎄"
   }
 };
