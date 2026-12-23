@@ -234,7 +234,7 @@ window.ELF_DAYS = {
     "place": "polo",
     "title": "La vigilia di Natale",
     "headline": "Due agenti, una squadra",
-    "text": "Agenti M e C, siamo ripartiti stanotte per il Polo Nord: oggi aiuteremo Babbo Natale a preparare e consegnare i regali! Abbiamo scoperto tantissime cose con voi: ascoltare, fidarsi, aiutarsi e donare. Grazie per ogni gesto di cura e per tutte le volte che avete scelto di fare squadra.\n\nP.S. Abbiamo un ultimo regalo per voi: la vostra Centrale Operativa resterà attiva anche dopo Natale, con tutti i giochi e le missioni che vi abbiamo lasciato. E durante l’anno torneremo ogni tanto, di nascosto, per migliorarla e lasciarvi nuove sorprese. Buon Natale, agenti! Lumi e Rudy.",
+    "text": "Oggi è la vigilia! Abbiamo scoperto tantissime cose con voi: ascoltare, fidarsi, aiutarsi e donare. Grazie per ogni gesto di cura e per tutte le volte che avete scelto di fare squadra.\n\nStanotte siamo ripartiti per il Polo Nord: oggi aiuteremo Babbo Natale a preparare e consegnare i regali.\n\nMa prima di partire vi abbiamo lasciato un ultimo regalo: la vostra Centrale Operativa resterà attiva tutto l’anno! Potrete tornare a giocare e rivivere le nostre missioni. E ogni tanto torneremo a migliorarla e a lasciarvi qualche nuova sorpresa.\n\nBuon Natale, agenti M e C!\nLumi e Rudy",
     "emoji": "🎄"
   }
 };
