@@ -9,6 +9,9 @@
 <div class="game"><div class="well"><canvas id="board" width="300" height="600" aria-label="Campo 10 per 20"></canvas><div class="setup" id="setup"><h2>Modalità di gioco</h2><label>Modalità<select id="type"><option value="A">A · Classica</option><option value="B">B · Sfida 25 righe</option></select></label><label>Livello iniziale<select id="start-level"></select></label><label id="height-row" hidden>Altezza iniziale<select id="height"></select></label><label class="check"><input type="checkbox" id="assist">Aiuti moderni (ombra e posa rapida)</label><p id="setup-tip">Maratona: il livello avanza completando le righe.</p><button id="start">Gioca</button></div><div class="overlay" id="overlay" hidden><h2 id="heading">Pronto?</h2><p id="subtitle">Completa 10 righe per salire di livello.</p><button id="activate">Gioca</button></div></div><aside class="side"><strong>Prossimo</strong><canvas id="next" width="100" height="100" aria-label="Prossimo pezzo"></canvas><span id="theme">Tema 0</span><span id="goal">10 righe al livello 1</span><span>Caduta <span id="speed">720</span> ms/casella</span></aside></div>
 <div class="controls"><button data-act="left" aria-label="Sinistra">◀<small>Sinistra</small></button><button data-act="right" aria-label="Destra">▶<small>Destra</small></button><button data-act="ccw" aria-label="Ruota antiorario">↶<small>Ruota</small></button><button data-act="cw" aria-label="Ruota orario">↻<small>Ruota</small></button><button data-act="down" aria-label="Scendi">▼<small>Scendi</small></button><button data-act="drop" aria-label="Caduta rapida" hidden>⏬<small>Posa</small></button></div><div class="actions"><button id="pause">Pausa</button><button id="restart">Nuova partita</button></div><div class="foot">Frecce per spostare e scendere · Z/X o ↑ per ruotare · P pausa. Opzione aiuti: spazio per posa rapida.</div></main>
 <script type="module">
+const previewParams=new URLSearchParams(location.search),parentPreview=previewParams.has('anteprima')&&previewParams.has('tutte-missioni');
+if(parentPreview)document.querySelectorAll('a[href]').forEach(a=>{const url=new URL(a.href,location.href);for(const [k,v] of previewParams)if(['anteprima','tutte-missioni','giorno','ora'].includes(k))url.searchParams.set(k,v);a.href=url.href});
+
 // Nintendo NES PAL timing (50 Hz), level numbering 0+, two original game types.
 // Original ROM tables: CelestialAmber/TetrisNESDisasm/main.asm (framesPerDropTable,
 // typeBBlankInitCountByHeightTable, updateLineClearingAnimation, updatePaletteForLevel).
@@ -25,7 +28,7 @@ const THEMES=[
 ['Arancione','#a34a15','#ffb538'],['Grigio','#646d8a','#c8d0ef'],['Rosso','#bf4032','#ed946d'],['Giallo','#a58b19','#e6cb51']];
 const W=10,H=20,$=id=>document.getElementById(id),ctx=$('board').getContext('2d'),nc=$('next').getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let board,piece,next,lastPiece=-1,level=0,lines=0,score=0,record=0,status='setup',pending=[],flashUntil=0,flashStart=0,entryUntil=0,stamp=null,acc=0,gameClock=0,elapsed=0,held=new Map(),swipe=null,mode='A',startLevel=0,height=0,assist=false,downPoints=0;
-const recordKey=()=> 'elf-arcade-tetris-nes-pal-v2:'+mode+':'+startLevel+':'+(mode==='B'?height:0)+':'+(assist?'assist':'classic');
+const recordKey=()=> 'elf-arcade-tetris-nes-pal-v2:'+(parentPreview?'preview:':'')+mode+':'+startLevel+':'+(mode==='B'?height:0)+':'+(assist?'assist':'classic');
 const empty=()=>Array.from({length:H},()=>Array(W).fill(0));
 const frames=l=>PAL_FRAMES[Math.min(PAL_FRAMES.length-1,Math.max(0,l))];
 const interval=()=>frames(level)*20;
