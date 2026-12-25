@@ -21,9 +21,9 @@
  function refresh(){
   if(secure.hidden){if(wasActive){wasActive=false;select('centrale',false,false);}return;}
   wasActive=true;const t=tokens();
-  dot('home-dot','control-home',t.centrale.some(k=>!seen.has(k)),'Centrale');
+  dot('home-dot','control-home',t.centrale.some(k=>!seen.has(k)),document.body.classList.contains('elf-post-christmas')?'Cartoline':'Centrale');
   dot('mission-dot','control-missions',t.missioni.some(k=>!seen.has(k)),'Missioni');
-  dot('lab-dot','control-lab',t.laboratorio.some(k=>!seen.has(k)),'Laboratorio agenti');
+  dot('lab-dot','control-lab',t.laboratorio.some(k=>!seen.has(k)),document.body.classList.contains('elf-post-christmas')?'Sala Giochi':'Laboratorio agenti');
   $('missions-empty').hidden=!($('special-section').hidden&&$('mini-section').hidden);
   $('lab-empty').hidden=!( $('agent-lab').hidden&&$('mini-archive').hidden );
  }
